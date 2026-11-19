@@ -1,5 +1,5 @@
 {
-  "name": "com.vorwerk.cookidoo",
+  "name": "com.gb.bimby",
   "version": "0.1.0",
   "description": "Cookidoo / Thermomix integration for Homey Pro",
   "main": "app.js",

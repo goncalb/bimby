@@ -5,7 +5,7 @@ A Homey Pro app (SDK3) that brings **Cookidoo**, the Thermomix recipe platform, 
 > **Status: early alpha (0.1.0).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is experimental and not yet verified end to end from a Homey.
 > Not affiliated with, endorsed by or supported by Vorwerk. Cookidoo, Thermomix and Bimby are trademarks of Vorwerk.
 
-App id: `com.vorwerk.cookidoo` · Homey compatibility `>=12.3.0` (needed for widgets) · Homey Pro only (`platforms: ["local"]`).
+App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) · Homey Pro only (`platforms: ["local"]`).
 
 ---
 
