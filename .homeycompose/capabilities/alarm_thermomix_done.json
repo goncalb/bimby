@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Cooking finished"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/alarm_done.svg",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Finished"
+  },
+  "insightsTitleFalse": {
+    "en": "Not finished"
+  }
+}

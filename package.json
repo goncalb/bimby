@@ -1,0 +1,22 @@
+{
+  "name": "com.vorwerk.cookidoo",
+  "version": "0.1.0",
+  "description": "Cookidoo / Thermomix integration for Homey Pro",
+  "main": "app.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "validate": "homey app validate --level publish",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@eneris/push-receiver": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4"
+  }
+}

@@ -1,0 +1,54 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.locale.title">Your Cookidoo country</h1>
+  <p class="homey-subtitle" data-i18n="pair.locale.subtitle">Pick the country and language of your Cookidoo account. It decides which Cookidoo site and recipe language are used.</p>
+</header>
+
+<fieldset class="homey-form-fieldset">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="country">Country</label>
+    <select class="homey-form-select" id="country"></select>
+  </div>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="language">Language</label>
+    <select class="homey-form-select" id="language"></select>
+  </div>
+</fieldset>
+
+<button class="homey-button-primary-full" id="next">Next</button>
+
+<script type="application/javascript">
+  (async function () {
+    const countryEl = document.getElementById('country');
+    const languageEl = document.getElementById('language');
+    const names = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' });
+    const list = await Homey.emit('get_localizations');
+    const byCountry = {};
+    list.forEach((l) => { (byCountry[l.country_code] = byCountry[l.country_code] || []).push(l.language); });
+
+    Object.keys(byCountry)
+      .map((code) => ({ code, name: (() => { try { return names.of(code.toUpperCase()); } catch (e) { return code; } })() }))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .forEach(({ code, name }) => countryEl.add(new Option(name, code)));
+
+    function fillLanguages() {
+      languageEl.innerHTML = '';
+      byCountry[countryEl.value].forEach((lang) => languageEl.add(new Option(lang, lang)));
+    }
+    countryEl.addEventListener('change', fillLanguages);
+
+    const guess = (navigator.language || '').split('-')[1];
+    if (guess && byCountry[guess.toLowerCase()]) countryEl.value = guess.toLowerCase();
+    fillLanguages();
+    const exact = byCountry[countryEl.value].find((l) => l.toLowerCase() === (navigator.language || '').toLowerCase());
+    if (exact) languageEl.value = exact;
+
+    document.getElementById('next').addEventListener('click', async () => {
+      try {
+        await Homey.emit('set_localization', { country_code: countryEl.value, language: languageEl.value });
+        Homey.nextView();
+      } catch (err) {
+        Homey.alert(err.message || String(err));
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,11 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Meals this week"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/meals_week.svg",
+  "decimals": 0
+}

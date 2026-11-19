@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Remaining"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tm_remaining.svg",
+  "decimals": 0,
+  "units": {
+    "en": "min"
+  },
+  "insights": true
+}

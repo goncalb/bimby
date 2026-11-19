@@ -1,0 +1,36 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Subscription"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/subscription.svg",
+  "values": [
+    {
+      "id": "premium",
+      "title": {
+        "en": "Premium"
+      }
+    },
+    {
+      "id": "trial",
+      "title": {
+        "en": "Trial"
+      }
+    },
+    {
+      "id": "free",
+      "title": {
+        "en": "Free"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Unknown"
+      }
+    }
+  ]
+}

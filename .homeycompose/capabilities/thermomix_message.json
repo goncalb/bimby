@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Appliance message"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tm_message.svg"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Needs attention"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tm_message.svg",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Needs attention"
+  },
+  "insightsTitleFalse": {
+    "en": "OK"
+  }
+}

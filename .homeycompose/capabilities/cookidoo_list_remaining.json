@@ -1,0 +1,12 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Shopping list left"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/list_remaining.svg",
+  "decimals": 0,
+  "insights": true
+}

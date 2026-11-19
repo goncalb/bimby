@@ -1,0 +1,17 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Online"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tm_online.svg",
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Online"
+  },
+  "insightsTitleFalse": {
+    "en": "Offline"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; --fg: #16181C; --muted: #5A606B; --line: #ECEEF1; --accent: #1F7A4D; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #F2F3F5; --muted: #A6ACB5; --line: #2A2E35; --accent: #5FD4A0; } }
+    body { margin: 0; padding: 14px 16px; font-family: -apple-system, system-ui, sans-serif; color: var(--fg); }
+    h1 { font-size: 16px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    body { text-align: center; }
+    h1 { justify-content: space-between; text-align: left; }
+    .state { font-size: 13px; color: #E07B1F; }
+    svg { display: block; margin: 4px auto; }
+    .recipe { font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Thermomix <span class="state" id="state">–</span></h1>
+  <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Remaining time">
+    <circle cx="70" cy="70" r="60" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"></circle>
+    <circle id="arc" cx="70" cy="70" r="60" fill="none" stroke="#E07B1F" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 70 70)"></circle>
+    <text id="time" x="70" y="78" text-anchor="middle" fill="currentColor" font-size="28" font-weight="700">–</text>
+  </svg>
+  <div class="recipe" id="recipe"></div>
+  <div class="muted" id="detail"></div>
+  <script>
+    let total = null;
+    function render(t) {
+      if (!t) { document.getElementById('recipe').textContent = 'No Thermomix added'; return; }
+      document.getElementById('state').textContent = t.state || '–';
+      document.getElementById('recipe').textContent = t.recipe && t.recipe !== '—' ? t.recipe : '';
+      document.getElementById('detail').textContent = [t.step !== '—' ? t.step : '', t.temperature != null ? `${t.temperature} → ${t.target ?? '–'} °C` : ''].filter(Boolean).join(' · ');
+      const running = t.state === 'running' || t.state === 'paused';
+      document.getElementById('time').textContent = running && t.remaining != null ? `${t.remaining} min` : (t.state === 'done' ? 'Done' : '–');
+      if (running && t.remaining != null) total = Math.max(total || 0, t.remaining);
+      const frac = running && total ? 1 - t.remaining / total : (t.state === 'done' ? 1 : 0);
+      document.getElementById('arc').setAttribute('stroke-dashoffset', String(377 * (1 - frac)));
+    }
+    function onHomeyReady(Homey) {
+      Homey.on('thermomix.update', render);
+      Homey.api('GET', '/').then(render).catch(() => render(null)).finally(() => Homey.ready());
+    }
+  </script>
+</body>
+</html>

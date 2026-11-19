@@ -1,0 +1,54 @@
+{
+  "name": { "en": "Thermomix TM7" },
+  "class": "other",
+  "platforms": ["local"],
+  "connectivity": ["cloud"],
+  "capabilities": [
+    "thermomix_state",
+    "thermomix_recipe",
+    "thermomix_step",
+    "thermomix_remaining",
+    "measure_temperature",
+    "thermomix_target_temperature",
+    "thermomix_message",
+    "alarm_thermomix_attention",
+    "alarm_thermomix_done",
+    "thermomix_online",
+    "button.reregister"
+  ],
+  "capabilitiesOptions": {
+    "measure_temperature": { "title": { "en": "Bowl temperature" } },
+    "button.reregister": {
+      "title": { "en": "Reconnect live status" },
+      "desc": { "en": "Registers a new push connection with Cookidoo remote monitoring." },
+      "maintenanceAction": true
+    }
+  },
+  "images": {
+    "small": "/drivers/thermomix/assets/images/small.jpg",
+    "large": "/drivers/thermomix/assets/images/large.jpg",
+    "xlarge": "/drivers/thermomix/assets/images/xlarge.jpg"
+  },
+  "pair": [
+    { "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } },
+    { "id": "add_devices", "template": "add_devices" }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": { "en": "Monitoring" },
+      "children": [
+        { "id": "almost_done_minutes", "type": "number", "label": { "en": "\"Almost done\" threshold" }, "value": 5, "min": 1, "max": 60, "units": { "en": "min" } },
+        { "id": "done_alarm_minutes", "type": "number", "label": { "en": "Clear finished alarm after" }, "value": 10, "min": 1, "max": 240, "units": { "en": "min" } }
+      ]
+    },
+    {
+      "type": "group",
+      "label": { "en": "Status" },
+      "children": [
+        { "id": "status_model", "type": "label", "label": { "en": "Model" }, "value": "" },
+        { "id": "status_push", "type": "label", "label": { "en": "Push" }, "value": "" }
+      ]
+    }
+  ]
+}

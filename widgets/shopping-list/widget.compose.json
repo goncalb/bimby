@@ -1,0 +1,22 @@
+{
+  "name": {
+    "en": "Shopping list"
+  },
+  "height": 360,
+  "api": {
+    "get": {
+      "method": "GET",
+      "path": "/"
+    },
+    "add": {
+      "method": "POST",
+      "path": "/items"
+    },
+    "owned": {
+      "method": "PUT",
+      "path": "/items/:id"
+    }
+  },
+  "settings": [],
+  "transparent": false
+}

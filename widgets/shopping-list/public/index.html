@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; --fg: #16181C; --muted: #5A606B; --line: #ECEEF1; --accent: #1F7A4D; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #F2F3F5; --muted: #A6ACB5; --line: #2A2E35; --accent: #5FD4A0; } }
+    body { margin: 0; padding: 14px 16px; font-family: -apple-system, system-ui, sans-serif; color: var(--fg); }
+    h1 { font-size: 16px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .row { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .row input { width: 20px; height: 20px; accent-color: var(--accent); }
+    .pill { font-size: 12px; font-weight: 600; background: var(--accent); color: #fff; border-radius: 10px; padding: 2px 8px; }
+    form { display: flex; gap: 8px; margin-top: 10px; }
+    form input { flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid var(--line); padding: 0 10px; background: transparent; color: var(--fg); }
+    form button { width: 44px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Shopping list <span class="pill" id="count">–</span></h1>
+  <div id="items"></div>
+  <form id="add"><label for="name" style="position:absolute;left:-9999px">Add item</label><input id="name" placeholder="Add item…"><button aria-label="Add">+</button></form>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function render(s) {
+      const open = [...s.recipes.flatMap((r) => r.ingredients), ...s.additional].filter((i) => !i.isOwned);
+      document.getElementById('count').textContent = `${open.length} left`;
+      document.getElementById('items').innerHTML = open.slice(0, 12).map((i) => `<label class="row"><input type="checkbox" data-id="${esc(i.id)}"> ${esc(i.name)}</label>`).join('')
+        || '<p class="muted">All done.</p>';
+    }
+    function onHomeyReady(Homey) {
+      const load = () => Homey.api('GET', '/').then(render);
+      document.getElementById('items').addEventListener('change', (e) => {
+        if (e.target.dataset.id) { Homey.hapticFeedback(); Homey.api('PUT', `/items/${encodeURIComponent(e.target.dataset.id)}`, { isOwned: true }).then(render); }
+      });
+      document.getElementById('add').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const el = document.getElementById('name');
+        if (el.value.trim()) Homey.api('POST', '/items', { name: el.value.trim() }).then((s) => { el.value = ''; render(s); });
+      });
+      Homey.on('cookidoo.update', (a) => render(a.shopping));
+      load().catch(() => { document.getElementById('items').innerHTML = '<p class="muted">Add the Cookidoo account device first.</p>'; }).finally(() => Homey.ready());
+    }
+  </script>
+</body>
+</html>

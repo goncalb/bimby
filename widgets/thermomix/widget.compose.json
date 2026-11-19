@@ -1,0 +1,14 @@
+{
+  "name": {
+    "en": "Thermomix live"
+  },
+  "height": "100%",
+  "api": {
+    "get": {
+      "method": "GET",
+      "path": "/"
+    }
+  },
+  "settings": [],
+  "transparent": false
+}

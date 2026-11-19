@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Subscription days left"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/subscription.svg",
+  "decimals": 0,
+  "units": {
+    "en": "days"
+  }
+}

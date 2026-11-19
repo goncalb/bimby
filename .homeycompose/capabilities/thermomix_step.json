@@ -1,0 +1,10 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Step"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tm_step.svg"
+}

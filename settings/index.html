@@ -1,0 +1,171 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    :root { --green: #1F7A4D; --muted: #5A606B; --line: #E3E5E9; --soft: #F4F5F7; }
+    body { font-family: -apple-system, system-ui, sans-serif; color: #16181C; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 12px; }
+    .tab { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid #D5D8DD; background: #fff; font-weight: 600; white-space: nowrap; }
+    .tab[aria-selected="true"] { background: #16181C; color: #fff; border-color: #16181C; }
+    .panel { display: none; } .panel.active { display: block; }
+    .card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .hero { background: #E6F4EC; border: 0; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+    .big { font-size: 22px; font-weight: 700; margin: 4px 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #ECEEF1; }
+    .row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); }
+    .row.owned span { color: #8A9099; text-decoration: line-through; }
+    .day { display: flex; gap: 12px; align-items: center; min-height: 46px; padding: 0 10px; border-radius: 12px; background: #F7F8FA; margin-bottom: 6px; }
+    .day.today { background: #E6F4EC; }
+    .day b { width: 92px; font-size: 13px; color: var(--muted); }
+    .log { background: var(--soft); border-radius: 12px; padding: 12px; font: 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 320px; overflow: auto; }
+    .add { display: flex; gap: 8px; margin-top: 12px; }
+    .add input { flex: 1; min-height: 44px; }
+    .alert { background: #FDE7E5; color: #8A1C12; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title">Cookidoo</h1>
+    <p class="homey-subtitle" id="subtitle">Loading…</p>
+  </header>
+
+  <div class="alert" id="authAlert">Sign-in failed. Open the Cookidoo account device and use Repair to sign in again.</div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="tab" role="tab" data-tab="list" aria-selected="false">Shopping list</button>
+    <button class="tab" role="tab" data-tab="week" aria-selected="false">Week</button>
+    <button class="tab" role="tab" data-tab="thermomix" aria-selected="false">Thermomix</button>
+    <button class="tab" role="tab" data-tab="account" aria-selected="false">Account</button>
+  </div>
+
+  <section class="panel active" id="overview">
+    <div class="card hero">
+      <div class="eyebrow">Today's meal</div>
+      <div class="big" id="mealToday">—</div>
+      <div class="muted" id="mealTomorrow"></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="muted">Shopping list left</div><div class="big" id="remaining">—</div></div>
+      <div class="card"><div class="muted">Additional purchases</div><div class="big" id="additional">—</div></div>
+      <div class="card"><div class="muted">Thermomix</div><div class="big" id="tmShort">—</div></div>
+      <div class="card"><div class="muted">Subscription</div><div class="big" id="sub">—</div><div class="muted" id="subDays"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="list">
+    <div id="listBody"></div>
+    <div class="add">
+      <label for="newItem" class="homey-form-label" style="position:absolute;left:-9999px">New item</label>
+      <input id="newItem" class="homey-form-input" placeholder="Add item…">
+      <button class="homey-button-primary" id="addBtn">Add</button>
+    </div>
+    <button class="homey-button-danger-full" id="clearBtn" style="margin-top:12px">Clear shopping list</button>
+  </section>
+
+  <section class="panel" id="week"><div id="weekBody"></div></section>
+
+  <section class="panel" id="thermomix"><div id="tmBody"></div></section>
+
+  <section class="panel" id="account">
+    <div class="card">
+      <div class="eyebrow">Account</div>
+      <div id="accountInfo" class="muted">—</div>
+    </div>
+    <div class="grid">
+      <button class="homey-button-secondary-full" id="syncBtn">Sync now</button>
+      <button class="homey-button-secondary-full" id="pushBtn">Reconnect live status</button>
+    </div>
+    <p class="eyebrow" style="margin-top:16px">Diagnostics</p>
+    <div class="log" id="log"></div>
+  </section>
+
+  <script type="text/javascript">
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let H;
+    const api = (method, path, body) => new Promise((res, rej) => H.api(method, path, body || null, (err, out) => (err ? rej(err) : res(out))));
+
+    function renderAccount(a) {
+      if (!a) { $('subtitle').textContent = 'Add the Cookidoo account device to get started.'; return; }
+      $('subtitle').textContent = `${a.account} · ${a.market}` + (a.at ? ` · synced ${new Date(a.at).toLocaleTimeString()}` : '');
+      $('authAlert').style.display = a.authProblem ? 'block' : 'none';
+      $('mealToday').textContent = a.mealToday || '—';
+      $('mealTomorrow').textContent = a.mealTomorrow && a.mealTomorrow !== '—' ? `Tomorrow: ${a.mealTomorrow} · ${a.mealsWeek} meals this week` : `${a.mealsWeek ?? 0} meals this week`;
+      $('remaining').textContent = a.remaining ?? '—';
+      $('additional').textContent = a.additional ?? '—';
+      $('sub').textContent = a.subscription ? a.subscription[0].toUpperCase() + a.subscription.slice(1) : '—';
+      $('subDays').textContent = a.subscriptionDays != null ? `${a.subscriptionDays} days left` : '';
+      $('accountInfo').innerHTML = `${esc(a.account)}<br>${esc(a.market)}<br>Credentials are kept on the account device. Change them with Repair.`;
+      renderList(a.shopping);
+      renderWeek(a.week);
+    }
+
+    function item(i) {
+      return `<label class="row ${i.isOwned ? 'owned' : ''}"><input type="checkbox" data-id="${esc(i.id)}" ${i.isOwned ? 'checked' : ''}>`
+        + `<span>${esc(i.description ? `${i.description} ` : '')}${esc(i.name)}</span></label>`;
+    }
+
+    function renderList(s) {
+      let html = '';
+      s.recipes.forEach((r) => { html += `<p class="eyebrow">${esc(r.name)}</p>` + r.ingredients.map(item).join(''); });
+      if (s.additional.length) html += '<p class="eyebrow">Additional purchases</p>' + s.additional.map(item).join('');
+      $('listBody').innerHTML = html || '<p class="muted">The shopping list is empty.</p>';
+    }
+
+    function renderWeek(week) {
+      const today = new Date().toISOString().slice(0, 10);
+      $('weekBody').innerHTML = week.slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' }))}</b>`
+        + `<span>${d.recipes.length ? d.recipes.map((r) => `<a href="#" data-url="${esc(r.url)}">${esc(r.name)}</a>`).join(' + ') : '<span class="muted">—</span>'}</span></div>`).join('')
+        || '<p class="muted">No plan for this week.</p>';
+    }
+
+    function renderThermomix(list) {
+      const tm = list[0];
+      $('tmShort').textContent = tm ? `${tm.state}${tm.remaining != null && tm.state === 'running' ? ` · ${tm.remaining} min` : ''}` : '—';
+      $('tmBody').innerHTML = list.length ? list.map((t) => `<div class="card"><div class="eyebrow">${esc(t.name)} · ${esc(t.push || '')}</div>`
+        + `<div class="big">${esc(t.recipe && t.recipe !== '—' ? t.recipe : t.state)}</div>`
+        + `<div class="muted">${esc(t.step || '')} ${t.remaining != null ? `· ${t.remaining} min left` : ''} ${t.temperature != null ? `· ${t.temperature} → ${t.target ?? '—'} °C` : ''}</div>`
+        + `${t.message && t.message !== '—' ? `<p>${esc(t.message)}</p>` : ''}</div>`).join('')
+        : '<p class="muted">No Thermomix added. Add a “Thermomix TM7” device after the account.</p>';
+    }
+
+    async function refresh() {
+      const status = await api('GET', '/status');
+      renderAccount(status.account);
+      renderThermomix(status.thermomix);
+      $('log').textContent = (await api('GET', '/log')).join('\n');
+    }
+
+    function onHomeyReady(Homey) {
+      H = Homey;
+      document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === t.dataset.tab));
+      }));
+      $('listBody').addEventListener('change', (e) => {
+        if (e.target.dataset.id) api('PUT', `/shopping/items/${encodeURIComponent(e.target.dataset.id)}`, { isOwned: e.target.checked }).then(refresh).catch((err) => Homey.alert(err.message));
+      });
+      $('weekBody').addEventListener('click', (e) => { if (e.target.dataset.url) { e.preventDefault(); Homey.openURL(e.target.dataset.url); } });
+      $('addBtn').addEventListener('click', () => {
+        const name = $('newItem').value.trim();
+        if (name) api('POST', '/shopping/items', { name }).then(() => { $('newItem').value = ''; return refresh(); }).catch((err) => Homey.alert(err.message));
+      });
+      $('clearBtn').addEventListener('click', () => Homey.confirm('Clear the whole shopping list?', 'warning', (err, ok) => {
+        if (ok) api('DELETE', '/shopping').then(refresh).catch((e) => Homey.alert(e.message));
+      }));
+      $('syncBtn').addEventListener('click', () => api('POST', '/sync').then(refresh).catch((e) => Homey.alert(e.message)));
+      $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(refresh).catch((e) => Homey.alert(e.message)));
+      Homey.on('cookidoo.update', (a) => renderAccount(a));
+      Homey.on('thermomix.update', () => api('GET', '/thermomix').then(renderThermomix));
+
+      refresh().catch((err) => { $('subtitle').textContent = err.message || String(err); }).finally(() => Homey.ready());
+    }
+  </script>
+</body>
+</html>

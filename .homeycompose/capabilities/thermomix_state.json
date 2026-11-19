@@ -1,0 +1,48 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Status"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/tm_state.svg",
+  "values": [
+    {
+      "id": "idle",
+      "title": {
+        "en": "Idle"
+      }
+    },
+    {
+      "id": "running",
+      "title": {
+        "en": "Running"
+      }
+    },
+    {
+      "id": "paused",
+      "title": {
+        "en": "Paused"
+      }
+    },
+    {
+      "id": "done",
+      "title": {
+        "en": "Done"
+      }
+    },
+    {
+      "id": "acknowledged",
+      "title": {
+        "en": "Acknowledged"
+      }
+    },
+    {
+      "id": "stale",
+      "title": {
+        "en": "No update"
+      }
+    }
+  ]
+}

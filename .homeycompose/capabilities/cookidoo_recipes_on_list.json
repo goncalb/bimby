@@ -1,0 +1,11 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Recipes on list"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/recipes_on_list.svg",
+  "decimals": 0
+}

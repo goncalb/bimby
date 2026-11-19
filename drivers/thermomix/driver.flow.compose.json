@@ -1,0 +1,190 @@
+{
+  "triggers": [
+    {
+      "id": "cooking_started",
+      "title": {
+        "en": "Cooking started"
+      },
+      "tokens": [
+        {
+          "name": "recipe",
+          "type": "string",
+          "title": {
+            "en": "Recipe"
+          },
+          "example": "Mushroom risotto"
+        }
+      ]
+    },
+    {
+      "id": "cooking_paused",
+      "title": {
+        "en": "Cooking paused"
+      },
+      "tokens": [
+        {
+          "name": "recipe",
+          "type": "string",
+          "title": {
+            "en": "Recipe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cooking_resumed",
+      "title": {
+        "en": "Cooking resumed"
+      },
+      "tokens": [
+        {
+          "name": "recipe",
+          "type": "string",
+          "title": {
+            "en": "Recipe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "step_changed",
+      "title": {
+        "en": "Step changed"
+      },
+      "tokens": [
+        {
+          "name": "step",
+          "type": "string",
+          "title": {
+            "en": "Step"
+          },
+          "example": "7 of 12"
+        },
+        {
+          "name": "remaining",
+          "type": "number",
+          "title": {
+            "en": "Minutes remaining"
+          },
+          "example": 12
+        },
+        {
+          "name": "recipe",
+          "type": "string",
+          "title": {
+            "en": "Recipe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "almost_done",
+      "title": {
+        "en": "Almost done"
+      },
+      "hint": {
+        "en": "Fires once per cook when the remaining time drops below the threshold in the device settings."
+      },
+      "tokens": [
+        {
+          "name": "recipe",
+          "type": "string",
+          "title": {
+            "en": "Recipe"
+          }
+        },
+        {
+          "name": "remaining",
+          "type": "number",
+          "title": {
+            "en": "Minutes remaining"
+          },
+          "example": 5
+        }
+      ]
+    },
+    {
+      "id": "cooking_finished",
+      "title": {
+        "en": "Cooking finished"
+      },
+      "tokens": [
+        {
+          "name": "recipe",
+          "type": "string",
+          "title": {
+            "en": "Recipe"
+          }
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "title": {
+            "en": "Duration (min)"
+          },
+          "example": 32
+        }
+      ]
+    },
+    {
+      "id": "message_received",
+      "title": {
+        "en": "Appliance message received"
+      },
+      "tokens": [
+        {
+          "name": "title",
+          "type": "string",
+          "title": {
+            "en": "Title"
+          }
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "title": {
+            "en": "Message"
+          },
+          "example": "Add the parmesan"
+        },
+        {
+          "name": "criticality",
+          "type": "string",
+          "title": {
+            "en": "Criticality"
+          },
+          "example": "WARNING"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_cooking",
+      "title": {
+        "en": "Thermomix !{{is|isn't}} cooking"
+      }
+    },
+    {
+      "id": "remaining_less_than",
+      "title": {
+        "en": "Remaining time !{{is|isn't}} less than…"
+      },
+      "titleFormatted": {
+        "en": "Remaining time !{{is|isn't}} less than [[minutes]] min"
+      },
+      "args": [
+        {
+          "type": "number",
+          "name": "minutes",
+          "min": 0,
+          "step": 1,
+          "placeholder": {
+            "en": "10"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": []
+}
