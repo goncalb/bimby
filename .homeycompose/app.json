@@ -75,6 +75,14 @@
       "method": "PUT",
       "path": "/shopping/items/:id"
     },
+    "removeItem": {
+      "method": "DELETE",
+      "path": "/shopping/items/:id"
+    },
+    "removeRecipe": {
+      "method": "DELETE",
+      "path": "/shopping/recipes/:id"
+    },
     "clearShopping": {
       "method": "DELETE",
       "path": "/shopping"

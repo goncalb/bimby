@@ -2,358 +2,713 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
   <style>
-    :root { --green: #1F7A4D; --muted: #5A606B; --line: #E3E5E9; --soft: #F4F5F7; }
-    body { font-family: -apple-system, system-ui, sans-serif; color: #16181C; }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: none; }
-    /* Homey's settings CSS styles every <button>; reset ours completely. */
-    button.tab { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #D5D8DD; background: #fff; color: #16181C; font: 600 14px -apple-system, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
-    button.tab[aria-selected="true"] { background: var(--green); border-color: var(--green); color: #fff; }
-    button.tab:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-    .panel { display: none; } .panel.active { display: block; }
-    .card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
-    .hero { background: #E6F4EC; border: 0; }
-    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin: 14px 0 6px; }
-    .card .eyebrow { margin-top: 0; }
-    .big { font-size: 22px; font-weight: 700; margin: 4px 0; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .recipe { display: flex; align-items: center; gap: 14px; margin: 18px 0 10px; }
-    .recipe img, .recipe .ph { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; flex-shrink: 0; background: var(--soft); }
-    .recipe .t { font-size: 17px; font-weight: 700; line-height: 1.3; }
-    .recipe .c { font-size: 13px; color: var(--muted); margin-top: 2px; }
-    /* Homey's CSS uppercases <label>; undo it for list rows. */
-    label.item { display: flex !important; align-items: center; gap: 14px; min-height: 56px; padding: 6px 12px; margin: 0 0 6px !important; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px #ECEEF1;
-      text-transform: none !important; letter-spacing: normal !important; font: 400 16px -apple-system, system-ui, sans-serif !important; color: #16181C !important; cursor: pointer; }
-    .item .ic { width: 40px; height: 40px; border-radius: 20px; object-fit: contain; flex-shrink: 0; background: var(--soft); display: flex; align-items: center; justify-content: center; color: #9AA0AA; font-size: 15px; font-weight: 600; }
-    .item .nm { flex: 1; }
-    .item .q { color: var(--muted); margin-left: 6px; }
-    .item.owned .nm { color: #8A9099; text-decoration: line-through; }
-    input.check { appearance: none; -webkit-appearance: none; width: 26px; height: 26px; margin: 0; flex-shrink: 0; border: 1.5px solid #B8BDC4; border-radius: 7px; background: #fff; cursor: pointer; }
-    input.check:checked { background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; border-color: var(--green); }
-    .kv { display: flex; justify-content: space-between; gap: 12px; min-height: 36px; align-items: center; border-bottom: 1px solid #ECEEF1; font-size: 14px; }
-    .day { display: flex; gap: 12px; align-items: center; min-height: 64px; padding: 8px 10px; border-radius: 12px; background: #F7F8FA; margin-bottom: 8px; }
-    .day.today { background: #E6F4EC; }
-    .day b { width: 64px; font-size: 13px; color: var(--muted); flex-shrink: 0; }
-    .day.today b { color: var(--green); }
-    .meal { display: flex; align-items: center; gap: 10px; color: #16181C; text-decoration: none; font-size: 15px; }
-    .meal img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
-    .meals { display: flex; flex-direction: column; gap: 6px; }
-    .log { background: var(--soft); border-radius: 12px; padding: 12px; font: 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 320px; overflow: auto; }
-    .add { display: flex; gap: 8px; margin-top: 12px; }
-    .add input { flex: 1; min-height: 44px; }
-    .alert { background: #FDE7E5; color: #8A1C12; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: none; }
-    .signedout .needs-account { display: none; }
-    .hidden { display: none; }
-    .btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    /* ---- Design language: "calm kitchen, live machine" ---------------------------------
+       Leaf = Cookidoo, Ember = Thermomix cooking. Flat, hairlines, no gradients.
+       Homey's settings CSS styles <button>, <label> and inputs globally, so every element
+       we draw lives under .ck and resets what it needs. */
+    :root {
+      --leaf-700: #1F7A4D; --leaf-500: #2E9E6A; --leaf-50: #E8F5EE; --leaf-100: #CFE8D9;
+      --ember-600: #E07B1F; --ember-50: #FDF0E3; --ember-text: #9A4A0B; --ember-200: #F6D9BC;
+      --ink: #16181C; --muted: #5A606B; --faint: #8A9099; --line: #E6E8EB; --canvas: #F6F7F5; --surface: #FFFFFF;
+      --danger: #B42318; --danger-50: #FDE7E5; --danger-line: #F1C4C0; --seg: #EEF0EC;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    }
+    .ck { font-family: var(--font); color: var(--ink); padding: 4px 0 96px; -webkit-font-smoothing: antialiased; }
+    .ck * { box-sizing: border-box; }
+    .ck button, .ck label { all: unset; box-sizing: border-box; cursor: pointer; font-family: var(--font); }
+    .ck button:focus-visible, .ck .check:focus-visible { outline: 2px solid var(--leaf-500); outline-offset: 2px; }
+    .ck .hidden { display: none !important; }
+
+    .ck .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .ck .title { font-size: 28px; font-weight: 700; line-height: 1.15; }
+    .ck .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .ck .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: var(--seg); color: var(--muted); white-space: nowrap; transition: background .3s; }
+    .ck .chip.leaf { background: var(--leaf-50); color: var(--leaf-700); }
+    .ck .chip.ember { background: var(--ember-50); color: var(--ember-text); }
+    .ck .chip.danger { background: var(--danger-50); color: var(--danger); }
+    .ck .chip.white { background: var(--surface); color: var(--ink); font-weight: 500; }
+    .ck .chip.flash { background: var(--leaf-100); }
+
+    .ck .alert { display: flex; gap: 10px; align-items: center; background: var(--danger-50); color: var(--danger); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; font-weight: 500; }
+
+    .ck .seg { display: flex; gap: 2px; background: var(--seg); border-radius: 999px; padding: 4px; margin-bottom: 18px; }
+    .ck .seg button { flex: 1; text-align: center; min-height: 38px; line-height: 38px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .ck .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px var(--line); }
+
+    .ck .panel { display: none; } .ck .panel.active { display: block; }
+    .ck h2 { font-size: 16px; font-weight: 700; margin: 20px 0 10px; }
+    .ck .muted { color: var(--muted); font-size: 14px; }
+    .ck .empty { color: var(--muted); font-size: 15px; text-align: center; padding: 32px 8px; }
+
+    /* Today */
+    .ck .hero { border-radius: 20px; overflow: hidden; background: var(--leaf-50); }
+    .ck .hero .pic { height: 168px; background: var(--leaf-100) center/cover no-repeat; }
+    .ck .hero .body { padding: 14px 16px 16px; }
+    .ck .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--leaf-700); }
+    .ck .hero .name { font-size: 20px; font-weight: 700; line-height: 1.3; margin: 4px 0 8px; }
+    .ck .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ck .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .ck .tile { background: var(--canvas); border-radius: 16px; padding: 12px 14px; min-width: 0; }
+    .ck .tile.ember { background: var(--ember-50); color: var(--ember-text); }
+    .ck .tile .k { font-size: 13px; color: inherit; opacity: .8; }
+    .ck .tile .v { font-size: 24px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Rows shared by Today, Week, List */
+    .ck .day { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px; border-radius: 16px; background: var(--canvas); margin-bottom: 8px; }
+    .ck .day.today { background: var(--leaf-50); }
+    .ck .date { width: 44px; flex-shrink: 0; text-align: center; }
+    .ck .date .d { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .ck .day.today .date .d { color: var(--leaf-700); }
+    .ck .date .n { font-size: 20px; font-weight: 700; }
+    .ck .meal { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ck .meal .ph { width: 52px; height: 52px; border-radius: 12px; background: var(--leaf-100) center/cover no-repeat; flex-shrink: 0; }
+    .ck .meal .t { font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .ck .meal .m { font-size: 13px; color: var(--muted); }
+    .ck .nothing { font-size: 14px; color: var(--faint); }
+
+    /* Shopping list */
+    .ck .add { display: flex; gap: 8px; }
+    .ck .add input { flex: 1; min-height: 48px !important; border: 1px solid var(--line) !important; border-radius: 14px !important; padding: 0 14px !important; font: 15px var(--font) !important; background: var(--canvas) !important; color: var(--ink) !important; margin: 0 !important; }
+    .ck .add button { width: 48px; height: 48px; border-radius: 14px; background: var(--leaf-700); color: #fff; font-size: 24px; text-align: center; line-height: 48px; }
+    .ck .filters { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+    .ck .filters button { font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: var(--seg); color: var(--muted); }
+    .ck .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .ck .group { margin-top: 16px; position: relative; }
+    .ck .ghead { display: flex; align-items: center; gap: 12px; padding-bottom: 8px; }
+    .ck .ghead .ph { width: 56px; height: 56px; border-radius: 12px; background: var(--seg) center/cover no-repeat; flex-shrink: 0; }
+    .ck .ghead .t { font-size: 16px; font-weight: 700; line-height: 1.3; }
+    .ck .ghead .c { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .ck .ghead .grow { flex: 1; min-width: 0; }
+    .ck .icon-btn { width: 40px; height: 40px; border-radius: 20px; display: inline-flex !important; align-items: center; justify-content: center; color: var(--muted); }
+    .ck .icon-btn:active { background: var(--seg); }
+    .ck .chev { transition: transform .2s; }
+    .ck .group.collapsed .chev { transform: rotate(-90deg); }
+    .ck .group.collapsed .items { display: none; }
+    .ck .menu { position: absolute; right: 0; top: 52px; z-index: 5; background: var(--surface); border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(22, 24, 28, .12); padding: 6px; min-width: 220px; }
+    .ck .menu button { display: block; width: 100%; padding: 12px; border-radius: 10px; font-size: 15px; }
+    .ck .menu button.danger { color: var(--danger); }
+    .ck .menu button:active { background: var(--canvas); }
+    .ck .item { display: flex !important; align-items: center; gap: 14px; min-height: 56px; padding: 6px 8px 6px 12px; border-radius: 14px; background: var(--canvas); margin-bottom: 6px; }
+    .ck .item .ic { width: 38px; height: 38px; border-radius: 19px; background: var(--surface) center/contain no-repeat; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: var(--leaf-700); }
+    .ck .item .nm { flex: 1; font-size: 16px; font-weight: 500; min-width: 0; }
+    .ck .item .q { font-weight: 400; color: var(--muted); margin-left: 4px; }
+    .ck .item .src { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+    .ck .item.owned .nm, .ck .item.owned .q { color: var(--faint); text-decoration: line-through; }
+    .ck .item.owned .ic { color: var(--faint); }
+    .ck .check { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin: 0 6px 0 0 !important; flex-shrink: 0; border: 1.5px solid #B8BDC4; border-radius: 8px; background: var(--surface); cursor: pointer; }
+    .ck .check:checked { background: var(--leaf-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; border-color: var(--leaf-700); }
+
+    /* Thermomix */
+    .ck .live { background: var(--ember-50); border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 14px; }
+    .ck .live.idle { background: var(--canvas); }
+    .ck .live .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; text-align: left; }
+    .ck .live .nm { font-size: 16px; font-weight: 700; color: var(--ember-text); }
+    .ck .live.idle .nm { color: var(--ink); }
+    .ck .live .recipe { font-size: 18px; font-weight: 700; margin: 6px 0 10px; }
+    .ck .live .chips { justify-content: center; }
+    .ck .msg { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px #F3D2B0; margin-bottom: 14px; text-align: left; }
+    .ck .msg .t { font-size: 15px; font-weight: 600; }
+
+    /* Account */
+    .ck .profile { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 20px; background: var(--canvas); }
+    .ck .avatar { width: 52px; height: 52px; border-radius: 26px; background: var(--leaf-500); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; flex-shrink: 0; }
+    .ck .profile .e { font-size: 16px; font-weight: 600; word-break: break-all; }
+    .ck .section-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 0 6px 4px; }
+    .ck .list { border-radius: 16px; box-shadow: 0 0 0 1px var(--line); padding: 0 14px; }
+    .ck .kv { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid #F0F1F3; font-size: 15px; }
+    .ck .kv:last-child { border-bottom: 0; }
+    .ck .kv .h { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ck .kv .val { color: var(--muted); text-align: right; }
+    .ck .kv .val.leaf { color: var(--leaf-700); font-weight: 500; }
+    .ck .kv input, .ck .kv select { width: 120px; min-height: 36px !important; margin: 0 !important; border: 1px solid var(--line) !important; border-radius: 10px !important; padding: 0 10px !important; font: 15px var(--font) !important; background: var(--canvas) !important; color: var(--ink) !important; text-align: right; }
+    .ck .kv input[type="time"] { width: 132px; }
+    .ck .kv input.toggle { width: 22px; height: 22px; min-height: 0 !important; accent-color: var(--leaf-700); }
+    .ck .btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+    .ck .btn { display: block; text-align: center; min-height: 48px; line-height: 48px; border-radius: 14px; font-size: 15px; font-weight: 600; }
+    .ck .btn.primary { background: var(--leaf-700); color: #fff; }
+    .ck .btn.secondary { background: var(--leaf-50); color: var(--leaf-700); }
+    .ck .btn.danger { background: var(--surface); color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger-line); }
+    .ck .btn.full { width: 100%; margin-top: 12px; }
+    .ck .btn[disabled] { opacity: .6; }
+    .ck .form .field { margin-bottom: 12px; }
+    .ck .form .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px 4px; }
+    .ck .form input, .ck .form select { width: 100%; min-height: 48px !important; margin: 0 !important; border: 1px solid var(--line) !important; border-radius: 14px !important; padding: 0 14px !important; font: 16px var(--font) !important; background: var(--canvas) !important; color: var(--ink) !important; }
+    .ck details { margin-top: 16px; border-radius: 14px; background: var(--canvas); padding: 0 14px; }
+    .ck summary { min-height: 48px; line-height: 48px; font-size: 15px; cursor: pointer; }
+    .ck .log { font: 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 320px; overflow: auto; padding-bottom: 14px; color: #2B2F36; }
+
+    /* Undo snackbar */
+    .ck .snack { position: fixed; left: 16px; right: 16px; bottom: 20px; z-index: 10; display: flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 8px 12px 16px; font-size: 15px; box-shadow: 0 8px 24px rgba(22, 24, 28, .25); transform: translateY(160%); opacity: 0; visibility: hidden; transition: transform .25s, opacity .25s, visibility .25s; }
+    .ck .snack.show { transform: translateY(0); opacity: 1; visibility: visible; }
+    .ck .snack .txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ck .snack button { color: #8BE3BC; font-weight: 700; padding: 8px 12px; border-radius: 10px; }
   </style>
 </head>
 <body>
-  <header class="homey-header">
-    <h1 class="homey-title">Cookidoo</h1>
-    <p class="homey-subtitle" id="subtitle">Loading…</p>
-  </header>
-
-  <div class="alert" id="authAlert">Cookidoo sign-in failed. Open the Account tab and sign in again.</div>
-
-  <div class="tabs" role="tablist" id="tabs">
-    <button class="tab needs-account" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-    <button class="tab needs-account" role="tab" data-tab="list" aria-selected="false">Shopping list</button>
-    <button class="tab needs-account" role="tab" data-tab="week" aria-selected="false">Week</button>
-    <button class="tab needs-account" role="tab" data-tab="thermomix" aria-selected="false">Thermomix</button>
-    <button class="tab" role="tab" data-tab="account" aria-selected="false">Account</button>
+<div class="ck" id="app">
+  <div class="head">
+    <div>
+      <div class="title">Cookidoo</div>
+      <div class="sub" id="sub">Loading…</div>
+    </div>
+    <span class="chip" id="syncChip" role="status">…</span>
   </div>
 
-  <section class="panel active" id="overview">
-    <div class="card hero" style="display:flex;gap:14px;align-items:center">
-      <img id="mealImg" alt="" style="width:84px;height:84px;border-radius:14px;object-fit:cover;display:none">
-      <div>
-        <div class="eyebrow">Today's meal</div>
-        <div class="big" id="mealToday">—</div>
-        <div class="muted" id="mealTomorrow"></div>
-      </div>
+  <div class="alert hidden" id="authAlert" role="alert">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+    <span>Cookidoo sign-in failed. Sign in again on the Account tab.</span>
+  </div>
+
+  <div class="seg" role="tablist" id="tabs">
+    <button role="tab" data-tab="today" aria-selected="true">Today</button>
+    <button role="tab" data-tab="list" aria-selected="false">List</button>
+    <button role="tab" data-tab="week" aria-selected="false">Week</button>
+    <button role="tab" data-tab="tm" aria-selected="false">TM7</button>
+    <button role="tab" data-tab="account" aria-selected="false">Account</button>
+  </div>
+
+  <!-- TODAY -->
+  <section class="panel active" id="today">
+    <div class="hero" id="hero"></div>
+    <div class="tiles">
+      <div class="tile"><div class="k">To buy</div><div class="v" id="tToBuy">–</div></div>
+      <div class="tile"><div class="k">Recipes</div><div class="v" id="tRecipes">–</div></div>
+      <div class="tile" id="tTmTile"><div class="k">TM7</div><div class="v" id="tTm" style="font-size: 18px; padding-top: 4px">–</div></div>
     </div>
-    <div class="grid">
-      <div class="card"><div class="muted">Shopping list left</div><div class="big" id="remaining">—</div></div>
-      <div class="card"><div class="muted">Additional purchases</div><div class="big" id="additional">—</div></div>
-      <div class="card"><div class="muted">Thermomix</div><div class="big" id="tmShort">—</div></div>
-      <div class="card"><div class="muted">Recipes on the list</div><div class="big" id="recipesOnList">—</div></div>
-    </div>
+    <h2>Coming up</h2>
+    <div id="upcoming"></div>
   </section>
 
+  <!-- LIST -->
   <section class="panel" id="list">
-    <div id="listBody"></div>
-    <div class="add">
-      <label for="newItem" style="position:absolute;left:-9999px">New item</label>
-      <input id="newItem" class="homey-form-input" placeholder="Add item…">
-      <button class="homey-button-primary" id="addBtn">Add</button>
+    <form class="add" id="addForm">
+      <input id="newItem" placeholder="Add an item…" aria-label="Add an item" autocomplete="off">
+      <button type="submit" aria-label="Add item">+</button>
+    </form>
+    <div class="filters" role="group" aria-label="View">
+      <button data-mode="recipe" aria-pressed="true">By recipe</button>
+      <button data-mode="all" aria-pressed="false">All items</button>
+      <button id="hideTicked" aria-pressed="false">Hide ticked</button>
     </div>
-    <button class="homey-button-danger-full" id="clearBtn" style="margin-top:12px">Clear shopping list</button>
+    <div id="groups"></div>
+    <button class="btn danger full" id="clearBtn">Clear shopping list</button>
   </section>
 
-  <section class="panel" id="week"><div id="weekBody"></div></section>
+  <!-- WEEK -->
+  <section class="panel" id="week">
+    <div id="weekDays"></div>
+  </section>
 
-  <section class="panel" id="thermomix"><div id="tmBody"></div></section>
+  <!-- THERMOMIX -->
+  <section class="panel" id="tm">
+    <div id="tmCards"></div>
+    <button class="btn secondary full" id="pushBtn">Reconnect live status</button>
+  </section>
 
+  <!-- ACCOUNT -->
   <section class="panel" id="account">
-    <!-- Signed in -->
     <div id="accountIn" class="hidden">
-      <div class="card">
-        <div class="eyebrow">Signed in</div>
-        <div class="kv"><span>Email</span><span id="accEmail"></span></div>
-        <div class="kv"><span>Country · language</span><span id="accMarket"></span></div>
-        <div class="kv"><span>Subscription</span><span id="accSub"></span></div>
-        <div class="kv"><span>Last sync</span><span id="accSync"></span></div>
+      <div class="profile">
+        <div class="avatar" id="avatar">?</div>
+        <div style="flex: 1; min-width: 0">
+          <div class="e" id="accEmail"></div>
+          <div class="muted" id="accMarket"></div>
+        </div>
+        <span class="chip leaf" id="accPlan">–</span>
       </div>
-      <div class="eyebrow">Machines on this account</div>
-      <div class="card" id="machines"></div>
-      <div class="btns">
-        <button class="homey-button-secondary-full" id="reloginBtn">Sign in again</button>
-        <button class="homey-button-danger-full" id="logoutBtn">Log out</button>
+
+      <div class="section-title">Subscription &amp; machines</div>
+      <div class="list" id="machines"></div>
+
+      <div class="section-title">Preferences</div>
+      <div class="list" id="prefsList">
+        <div class="kv"><div><label for="pPoll">Sync every (seconds)</label></div><input id="pPoll" type="number" min="30" max="600" inputmode="numeric"></div>
+        <div class="kv"><div><label for="pMeal">Today's meal trigger</label><div class="h">Fires the “Meal planned for today” flow</div></div><input id="pMeal" type="time"></div>
+        <div class="kv"><div><label for="pSep">List as text: separator</label></div><select id="pSep"><option value="comma">Comma</option><option value="newline">New line</option></select></div>
+        <div class="kv"><div><label for="pQty">List as text: quantities</label></div><input id="pQty" class="toggle" type="checkbox"></div>
+        <div class="kv"><div><label for="pWarn">Subscription reminder (days before)</label></div><input id="pWarn" type="number" min="1" max="90" inputmode="numeric"></div>
       </div>
-    </div>
 
-    <!-- Sign-in form (signed out, or "sign in again") -->
-    <div id="loginForm" class="hidden">
-      <p class="muted" id="loginIntro">Sign in once here, or while adding a Thermomix. Every device and flow card uses this account.</p>
-      <fieldset class="homey-form-fieldset">
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="country">Country</label>
-          <select class="homey-form-select" id="country"></select>
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="language">Language</label>
-          <select class="homey-form-select" id="language"></select>
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="email">Cookidoo email</label>
-          <input class="homey-form-input" id="email" type="email" autocomplete="username">
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="password">Password</label>
-          <input class="homey-form-input" id="password" type="password" autocomplete="current-password">
-        </div>
-      </fieldset>
-      <button class="homey-button-primary-full" id="loginBtn">Sign in</button>
-      <button class="homey-button-transparent-full hidden" id="cancelLogin">Cancel</button>
-    </div>
-
-    <div class="needs-account">
-      <div class="eyebrow">Preferences</div>
-      <fieldset class="homey-form-fieldset">
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="pPoll">Poll interval (seconds)</label>
-          <input class="homey-form-input" id="pPoll" type="number" min="30" max="600">
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="pMeal">“Meal planned for today” time</label>
-          <input class="homey-form-input" id="pMeal" type="time">
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="pSep">Shopping list text separator</label>
-          <select class="homey-form-select" id="pSep"><option value="comma">Comma</option><option value="newline">New line</option></select>
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-checkbox"><input class="homey-form-checkbox-input" id="pQty" type="checkbox"><span class="homey-form-checkbox-checkmark"></span><span class="homey-form-checkbox-text">Include quantities in the list text</span></label>
-        </div>
-        <div class="homey-form-group">
-          <label class="homey-form-label" for="pWarn">Warn before subscription ends (days)</label>
-          <input class="homey-form-input" id="pWarn" type="number" min="1" max="90">
-        </div>
-      </fieldset>
-      <button class="homey-button-secondary-full" id="prefsBtn">Save preferences</button>
+      <div class="section-title">Connection</div>
+      <div class="list">
+        <div class="kv"><span>Last sync</span><span class="val" id="accSync">–</span></div>
+        <div class="kv"><span>Live status</span><span class="val" id="accPush">–</span></div>
+      </div>
 
       <div class="btns">
-        <button class="homey-button-secondary-full" id="syncBtn">Sync now</button>
-        <button class="homey-button-secondary-full" id="pushBtn">Reconnect live status</button>
+        <button class="btn secondary" id="syncBtn">Sync now</button>
+        <button class="btn secondary" id="reloginBtn">Sign in again</button>
       </div>
+      <button class="btn danger full" id="logoutBtn">Log out</button>
     </div>
 
-    <div class="eyebrow">Diagnostics</div>
-    <div class="log" id="log"></div>
+    <form class="form hidden" id="loginForm">
+      <p class="muted" style="margin: 0 0 14px">Sign in once. Every Thermomix and flow card in Homey uses this account.</p>
+      <div class="field"><label class="lab" for="country">Country</label><select id="country"></select></div>
+      <div class="field"><label class="lab" for="language">Language</label><select id="language"></select></div>
+      <div class="field"><label class="lab" for="email">Cookidoo email</label><input id="email" type="email" autocomplete="username"></div>
+      <div class="field"><label class="lab" for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+      <button type="submit" class="btn primary full" id="loginBtn">Sign in</button>
+      <button type="button" class="btn full hidden" id="cancelLogin" style="color: var(--muted)">Cancel</button>
+    </form>
+
+    <details>
+      <summary>Diagnostics log</summary>
+      <div class="log" id="log"></div>
+    </details>
   </section>
 
-  <script type="text/javascript">
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    let H;
-    let locs = null;
-    let editingLogin = false;
-    const api = (method, path, body) => new Promise((res, rej) => H.api(method, path, body || null, (err, out) => (err ? rej(err) : res(out))));
-    const fail = (err) => H.alert(err && err.message ? err.message : String(err));
+  <div class="snack" id="snack" role="status" aria-live="polite"><span class="txt" id="snackText"></span><button id="snackUndo">Undo</button></div>
+</div>
 
-    function showTab(name) {
-      document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === name)));
-      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === name));
-    }
+<script type="text/javascript">
+  // ---------------------------------------------------------------- helpers
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cssUrl = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')` : '');
+  const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const dateParts = (key) => { const d = new Date(`${key}T12:00:00`); return { dow: d.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', ''), num: d.getDate() }; };
+  const hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '–');
+  const ICON_DOTS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+  const ICON_CHEV = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const ICON_X = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
-    async function fillLocales(country, language) {
-      if (!locs) locs = await api('GET', '/localizations');
-      const byCountry = {};
-      locs.forEach((l) => { (byCountry[l.country_code] = byCountry[l.country_code] || []).push(l.language); });
-      const names = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' });
-      const label = (c) => { try { return names.of(c.toUpperCase()); } catch (e) { return c; } };
-      if (!$('country').options.length) {
-        Object.keys(byCountry).sort((a, b) => label(a).localeCompare(label(b))).forEach((c) => $('country').add(new Option(label(c), c)));
-        $('country').addEventListener('change', () => fillLang());
+  let H;
+  let state = null; // last /status payload
+  let tmList = [];
+  let editingLogin = false;
+  let locs = null;
+  const ui = { mode: 'recipe', hideTicked: false, collapsed: new Set(), openMenu: null };
+  const pending = new Map(); // item id -> optimistic isOwned
+
+  const api = (method, path, body) => new Promise((res, rej) => H.api(method, path, body || null, (err, out) => (err ? rej(err) : res(out))));
+  const fail = (err) => H.alert(err && err.message ? err.message : String(err));
+  const confirmAsk = (text) => new Promise((res) => H.confirm(text, 'warning', (err, ok) => res(!err && ok)));
+
+  /**
+   * Update a container in place: children are keyed by data-key; a child is only
+   * replaced when its HTML changed, so scroll position, focus and open menus survive.
+   */
+  function patch(container, entries) {
+    [...container.children].forEach((el) => { if (!el.dataset.key) el.remove(); });
+    const existing = new Map([...container.children].map((el) => [el.dataset.key, el]));
+    let prev = null;
+    for (const { key, html } of entries) {
+      let el = existing.get(key);
+      if (!el || el.dataset.html !== html) {
+        const tpl = document.createElement('template');
+        tpl.innerHTML = html.trim();
+        const fresh = tpl.content.firstElementChild;
+        fresh.dataset.key = key;
+        fresh.dataset.html = html;
+        if (el) el.replaceWith(fresh); else container.insertBefore(fresh, prev ? prev.nextSibling : container.firstChild);
+        el = fresh;
+      } else if (prev ? prev.nextSibling !== el : container.firstChild !== el) {
+        container.insertBefore(el, prev ? prev.nextSibling : container.firstChild);
       }
-      const guess = ((navigator.language || '').split('-')[1] || '').toLowerCase();
-      $('country').value = country || (byCountry[guess] ? guess : $('country').value);
-      function fillLang(want) {
-        $('language').innerHTML = '';
-        byCountry[$('country').value].forEach((l) => $('language').add(new Option(l, l)));
-        const exact = want || byCountry[$('country').value].find((l) => l.toLowerCase() === (navigator.language || '').toLowerCase());
-        if (exact) $('language').value = exact;
+      existing.delete(key);
+      prev = el;
+    }
+    existing.forEach((el) => el.remove());
+  }
+
+  function emptyState(container, text) {
+    container.innerHTML = `<div class="empty">${text}</div>`;
+  }
+
+  function showTab(name) {
+    document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === name));
+    if (ui.openMenu) { ui.openMenu = null; renderList(); }
+  }
+
+  // --------------------------------------------------------------- sync chip
+  function setChip(kind, text, flash) {
+    const chip = $('syncChip');
+    chip.className = `chip ${kind}`;
+    chip.textContent = text;
+    if (flash) { chip.classList.add('flash'); setTimeout(() => chip.classList.remove('flash'), 600); }
+  }
+
+  // ------------------------------------------------------------------ render
+  function render(s, { flash = false } = {}) {
+    state = s;
+    const a = s.account;
+    document.querySelectorAll('#tabs button:not([data-tab="account"])').forEach((b) => b.classList.toggle('hidden', !a.signedIn));
+    if (!a.signedIn) {
+      $('sub').textContent = 'Not signed in';
+      setChip('', 'Signed out');
+      $('authAlert').classList.add('hidden');
+      showTab('account');
+      if (!editingLogin) showLogin(a);
+      return;
+    }
+    $('sub').textContent = `${a.country.toUpperCase()} · ${a.language}`;
+    $('authAlert').classList.toggle('hidden', !a.authProblem);
+    if (a.authProblem) setChip('danger', 'Sign in again');
+    else setChip('leaf', `Synced ${hhmm(s.at)}`, flash);
+
+    renderToday(s);
+    renderList();
+    renderWeek(s);
+    renderAccount(s);
+    if (a.authProblem && !editingLogin) showLogin(a);
+  }
+
+  function renderToday(s) {
+    const today = (s.week || []).find((d) => d.day === todayKey());
+    const meal = today && today.recipes[0];
+    const p = today ? dateParts(today.day) : null;
+    const html = meal
+      ? `${meal.image ? `<div class="pic" style="${cssUrl(meal.image)}"></div>` : ''}<div class="body"><div class="eyebrow">Today · ${esc(p.dow)} ${p.num}</div>`
+        + `<div class="name">${esc(meal.name)}</div><div class="chips">${meal.totalTime ? `<span class="chip white">${Math.round(meal.totalTime / 60)} min</span>` : ''}`
+        + `<button class="chip white" data-url="${esc(meal.url)}">Open in Cookidoo</button></div></div>`
+      : '<div class="body"><div class="eyebrow">Today</div><div class="name">Nothing planned</div><div class="muted">Plan a recipe in Cookidoo or with the “Plan a recipe” flow card.</div></div>';
+    if ($('hero').dataset.html !== html) { $('hero').innerHTML = html; $('hero').dataset.html = html; }
+    $('tToBuy').textContent = s.remaining;
+    $('tRecipes').textContent = s.recipesOnList;
+    const up = (s.week || []).filter((d) => d.day > todayKey()).slice(0, 3);
+    if (up.length) patch($('upcoming'), up.map((d) => ({ key: d.day, html: dayRow(d) })));
+    else emptyState($('upcoming'), 'Nothing planned for the next days.');
+  }
+
+  function dayRow(d) {
+    const p = dateParts(d.day);
+    const meals = d.recipes.length
+      ? d.recipes.map((r) => `<button class="meal" data-url="${esc(r.url)}"><span class="ph" style="${cssUrl(r.image)}"></span><span><span class="t">${esc(r.name)}</span>${r.totalTime ? `<span class="m" style="display:block">${Math.round(r.totalTime / 60)} min</span>` : ''}</span></button>`).join('')
+      : '<span class="nothing">Nothing planned</span>';
+    return `<div class="day ${d.day === todayKey() ? 'today' : ''}"><div class="date"><div class="d">${esc(p.dow)}</div><div class="n">${p.num}</div></div><div style="display:flex;flex-direction:column;gap:8px;min-width:0">${meals}</div></div>`;
+  }
+
+  function renderWeek(s) {
+    const days = (s.week || []).filter((d) => d.day >= todayKey()).slice(0, 7);
+    if (days.length) patch($('weekDays'), days.map((d) => ({ key: d.day, html: dayRow(d) })));
+    else emptyState($('weekDays'), 'No meal plan for the coming days.');
+  }
+
+  // ----------------------------------------------------------- shopping list
+  const owned = (i) => (pending.has(i.id) ? pending.get(i.id) : i.isOwned);
+
+  function itemRow(i, src) {
+    const own = owned(i);
+    const icon = i.image ? `<span class="ic" style="${cssUrl(i.image)}" aria-hidden="true"></span>` : `<span class="ic" aria-hidden="true">${esc(String(i.name || '?').trim().charAt(0).toUpperCase())}</span>`;
+    const del = i.kind === 'additional' ? `<button class="icon-btn" data-del="${esc(i.id)}" aria-label="Delete ${esc(i.name)}">${ICON_X}</button>` : '';
+    return `<label class="item ${own ? 'owned' : ''}">${icon}<span class="nm">${esc(i.name)}${i.description ? `<span class="q">${esc(i.description)}</span>` : ''}${src ? `<span class="src">${esc(src)}</span>` : ''}</span>`
+      + `${del}<input type="checkbox" class="check" data-id="${esc(i.id)}" ${own ? 'checked' : ''} aria-label="${esc(i.name)}"></label>`;
+  }
+
+  function groupHtml(key, title, image, items, { menu, srcFor, photo = true } = {}) {
+    const left = items.filter((i) => !owned(i)).length;
+    const shown = ui.hideTicked ? items.filter((i) => !owned(i)) : items;
+    const collapsed = ui.collapsed.has(key);
+    const menuHtml = ui.openMenu === key && menu ? `<div class="menu" role="menu">${menu}</div>` : '';
+    return `<div class="group ${collapsed ? 'collapsed' : ''}"><div class="ghead">`
+      + `${photo ? `<span class="ph" style="${cssUrl(image)}"></span>` : ''}`
+      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left</div></div>`
+      + `${menu ? `<button class="icon-btn" data-menu="${esc(key)}" aria-label="More for ${esc(title)}" aria-haspopup="menu">${ICON_DOTS}</button>` : ''}`
+      + `<button class="icon-btn" data-toggle="${esc(key)}" aria-label="Show or hide ${esc(title)}" aria-expanded="${!collapsed}">${ICON_CHEV}</button></div>`
+      + `${menuHtml}<div class="items">${shown.map((i) => itemRow(i, srcFor && srcFor(i))).join('') || '<div class="muted" style="padding:4px 4px 8px">All ticked.</div>'}</div></div>`;
+  }
+
+  function renderList() {
+    if (!state || !state.account.signedIn) return;
+    const sh = state.shopping;
+    const entries = [];
+    if (ui.mode === 'recipe') {
+      sh.recipes.forEach((r) => {
+        const items = r.ingredients.map((i) => ({ ...i, kind: 'ingredient' }));
+        entries.push({
+          key: `r:${r.id}`,
+          html: groupHtml(`r:${r.id}`, r.name, r.image, items, {
+            menu: `<button role="menuitem" class="danger" data-remove-recipe="${esc(r.id)}">Remove recipe and its ingredients</button>`,
+          }),
+        });
+      });
+      if (sh.additional.length) {
+        entries.push({ key: 'additional', html: groupHtml('additional', 'Additional purchases', null, sh.additional.map((i) => ({ ...i, kind: 'additional' })), { photo: false }) });
       }
-      fillLang(language);
+    } else {
+      const all = [
+        ...sh.recipes.flatMap((r) => r.ingredients.map((i) => ({ ...i, kind: 'ingredient', recipe: r.name }))),
+        ...sh.additional.map((i) => ({ ...i, kind: 'additional', recipe: 'Additional purchase' })),
+      ].sort((x, y) => Number(owned(x)) - Number(owned(y)) || x.name.localeCompare(y.name));
+      if (all.length) entries.push({ key: 'all', html: groupHtml('all', 'Everything', null, all, { srcFor: (i) => i.recipe, photo: false }) });
     }
+    if (entries.length) patch($('groups'), entries);
+    else emptyState($('groups'), 'Your shopping list is empty.');
+    $('clearBtn').classList.toggle('hidden', !entries.length);
+  }
 
-    function showLogin(account) {
-      editingLogin = true;
-      $('loginForm').classList.remove('hidden');
-      $('accountIn').classList.add('hidden');
-      $('cancelLogin').classList.toggle('hidden', !account.signedIn);
-      if (account.signedIn) $('email').value = account.email;
-      fillLocales(account.country, account.language).catch(fail);
+  // ---------------------------------------------------------------- undo
+  let snackTimer = null;
+  let undoFn = null;
+  function snack(text, undo) {
+    $('snackText').textContent = text;
+    undoFn = undo || null;
+    $('snackUndo').classList.toggle('hidden', !undo);
+    $('snack').classList.add('show');
+    clearTimeout(snackTimer);
+    snackTimer = setTimeout(() => $('snack').classList.remove('show'), 5000);
+  }
+
+  async function setOwned(id, isOwned, name) {
+    pending.set(id, isOwned);
+    renderList();
+    try {
+      const shopping = await api('PUT', `/shopping/items/${encodeURIComponent(id)}`, { isOwned });
+      pending.delete(id);
+      state.shopping = shopping;
+      renderList();
+    } catch (err) {
+      pending.delete(id);
+      renderList();
+      fail(err);
+      return;
     }
+    if (name) snack(`${isOwned ? 'Ticked' : 'Unticked'} ${name}`, () => setOwned(id, !isOwned));
+  }
 
-    function render(s) {
-      const a = s.account;
-      document.body.classList.toggle('signedout', !a.signedIn);
-      if (!a.signedIn) {
-        $('subtitle').textContent = 'Sign in to your Cookidoo account to get started.';
-        $('authAlert').style.display = 'none';
-        showTab('account');
-        showLogin(a);
+  // ----------------------------------------------------------- thermomix
+  function tmRemaining(t) {
+    if (t.remainingSeconds == null) return t.remaining != null ? t.remaining * 60 : null;
+    const elapsed = t.state === 'running' && t.activityAt ? (Date.now() - t.activityAt) / 1000 : 0;
+    return Math.max(0, Math.round(t.remainingSeconds - elapsed));
+  }
+  const mmss = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  const isLive = (t) => t.state === 'running' || t.state === 'paused';
+
+  function renderTm() {
+    const cards = tmList.map((t) => {
+      const live = isLive(t);
+      const rem = tmRemaining(t);
+      t.total = live ? Math.max(rem || 0, t.total || 0) : 0;
+      const frac = live && t.total ? 1 - rem / t.total : (t.state === 'done' ? 1 : 0);
+      const ring = `<svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Time left"><circle cx="95" cy="95" r="80" fill="none" stroke="${live ? 'var(--ember-200)' : 'var(--line)'}" stroke-width="14"/>`
+        + `<circle data-ring cx="95" cy="95" r="80" fill="none" stroke="var(--ember-600)" stroke-width="14" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="${(503 * (1 - frac)).toFixed(1)}" transform="rotate(-90 95 95)"/>`
+        + `<text data-time x="95" y="100" text-anchor="middle" fill="var(--ink)" font-size="38" font-weight="700" font-family="inherit">${live && rem != null ? mmss(rem) : (t.state === 'done' ? 'Done' : '–')}</text>`
+        + `<text x="95" y="126" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="inherit">${live ? 'left' : esc(t.state || '')}</text></svg>`;
+      const chips = [t.stepText || (t.step && t.step !== '—' ? t.step : ''), t.temperature != null ? `${t.temperature} → ${t.target ?? '–'} °C` : ''].filter(Boolean)
+        .map((c) => `<span class="chip white">${esc(c)}</span>`).join('');
+      const msg = t.message && t.message !== '—' ? `<div class="msg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ember-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM9 9h6M9 12h4"/></svg><div class="t">${esc(t.message)}</div></div>` : '';
+      const badge = live ? (t.state === 'paused' ? 'Paused' : 'Cooking') : (t.online === false ? 'Offline' : 'Idle');
+      return {
+        key: t.id,
+        html: `<div><div class="live ${live ? '' : 'idle'}" data-tm="${esc(t.id)}"><div class="top"><span class="nm">${esc(t.name)}</span><span class="chip ${live ? 'ember' : ''}">${badge}</span></div>`
+          + `${ring}${t.recipe && t.recipe !== '—' ? `<div class="recipe">${esc(t.recipe)}</div>` : ''}<div class="chips">${chips}</div></div>${msg}</div>`,
+      };
+    });
+    if (cards.length) patch($('tmCards'), cards);
+    else emptyState($('tmCards'), 'No Thermomix added yet.<br>In Homey: Add device › Cookidoo › Thermomix TM7.');
+    const t = tmList[0];
+    $('tTmTile').className = `tile ${t && isLive(t) ? 'ember' : ''}`;
+    $('tTm').textContent = !t ? 'None' : isLive(t) ? mmss(tmRemaining(t) || 0) : (t.state === 'done' ? 'Done' : 'Idle');
+    $('accPush').textContent = t ? (t.push || '–') : 'No TM7 added';
+  }
+
+  // Smooth countdown between push messages: only touches the time text and ring.
+  setInterval(() => {
+    tmList.forEach((t) => {
+      if (t.state !== 'running') return;
+      const el = document.querySelector(`[data-tm="${CSS.escape(t.id)}"]`);
+      const rem = tmRemaining(t);
+      if (!el || rem == null) return;
+      el.querySelector('[data-time]').textContent = mmss(rem);
+      if (t.total) el.querySelector('[data-ring]').setAttribute('stroke-dashoffset', (503 * (rem / t.total)).toFixed(1));
+    });
+    const t = tmList[0];
+    if (t && t.state === 'running') $('tTm').textContent = mmss(tmRemaining(t) || 0);
+  }, 1000);
+
+  // ------------------------------------------------------------- account
+  function renderAccount(s) {
+    const a = s.account;
+    if (!editingLogin) { $('accountIn').classList.remove('hidden'); $('loginForm').classList.add('hidden'); }
+    $('avatar').textContent = (a.email || '?').charAt(0).toUpperCase();
+    $('accEmail').textContent = a.email;
+    $('accMarket').textContent = `${a.country.toUpperCase()} · ${a.language}`;
+    $('accPlan').textContent = s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '–';
+    $('accSync').textContent = s.at ? new Date(s.at).toLocaleString() : '–';
+    const rows = [`<div class="kv"><span>Cookidoo</span><span class="val">${esc(s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '–')}${s.subscriptionDays != null ? ` · ${s.subscriptionDays} days left` : ''}</span></div>`]
+      .concat((a.machines || []).map((m) => `<div class="kv"><span>Thermomix ${esc(m)}</span><span class="val ${String(m).toUpperCase() === 'TM7' ? 'leaf' : ''}">${String(m).toUpperCase() === 'TM7' ? 'Live status' : 'No live status'}</span></div>`));
+    const html = rows.join('');
+    if ($('machines').dataset.html !== html) { $('machines').innerHTML = html; $('machines').dataset.html = html; }
+  }
+
+  function renderPrefs(p) {
+    if (!p) return;
+    if (document.activeElement && document.activeElement.closest('#prefsList')) return; // don't fight the user mid-edit
+    $('pPoll').value = p.pollInterval;
+    $('pMeal').value = p.mealTriggerTime;
+    $('pSep').value = p.listSeparator;
+    $('pQty').checked = !!p.listIncludeQty;
+    $('pWarn').value = p.subscriptionWarnDays;
+  }
+
+  async function fillLocales(country, language) {
+    if (!locs) locs = await api('GET', '/localizations');
+    const byCountry = {};
+    locs.forEach((l) => { (byCountry[l.country_code] = byCountry[l.country_code] || []).push(l.language); });
+    const names = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' });
+    const label = (c) => { try { return names.of(c.toUpperCase()); } catch (e) { return c; } };
+    const sel = $('country');
+    const fillLang = (want) => {
+      $('language').innerHTML = '';
+      byCountry[sel.value].forEach((l) => $('language').add(new Option(l, l)));
+      const pick = want || byCountry[sel.value].find((l) => l.toLowerCase() === (navigator.language || '').toLowerCase());
+      if (pick) $('language').value = pick;
+    };
+    if (!sel.options.length) {
+      Object.keys(byCountry).sort((x, y) => label(x).localeCompare(label(y))).forEach((c) => sel.add(new Option(label(c), c)));
+      sel.addEventListener('change', () => fillLang());
+    }
+    const guess = ((navigator.language || '').split('-')[1] || '').toLowerCase();
+    sel.value = country || (byCountry[guess] ? guess : sel.value);
+    fillLang(language);
+  }
+
+  function showLogin(a) {
+    editingLogin = true;
+    $('loginForm').classList.remove('hidden');
+    $('accountIn').classList.add('hidden');
+    $('cancelLogin').classList.toggle('hidden', !a.signedIn);
+    if (a.email) $('email').value = a.email;
+    fillLocales(a.country, a.language).catch(fail);
+  }
+
+  // ---------------------------------------------------------------- data
+  async function refresh({ flash = false } = {}) {
+    const s = await api('GET', '/status');
+    const totals = new Map(tmList.map((t) => [t.id, t.total]));
+    tmList = (s.thermomix || []).map((t) => ({ ...t, total: totals.get(t.id) || 0 }));
+    render(s, { flash });
+    renderPrefs(s.prefs);
+    renderTm();
+    $('log').textContent = (await api('GET', '/log')).join('\n');
+  }
+
+  let prefsTimer = null;
+  function savePrefsSoon() {
+    clearTimeout(prefsTimer);
+    prefsTimer = setTimeout(() => api('PUT', '/prefs', {
+      pollInterval: $('pPoll').value, mealTriggerTime: $('pMeal').value, listSeparator: $('pSep').value, listIncludeQty: $('pQty').checked, subscriptionWarnDays: $('pWarn').value,
+    }).then((p) => { state.prefs = p; snack('Preferences saved'); }).catch(fail), 600);
+  }
+
+  // ---------------------------------------------------------------- wiring
+  function onHomeyReady(Homey) {
+    H = Homey;
+
+    $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) showTab(b.dataset.tab); });
+
+    document.querySelector('.filters').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.mode) {
+        ui.mode = b.dataset.mode;
+        document.querySelectorAll('.filters [data-mode]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === ui.mode)));
+      } else {
+        ui.hideTicked = !ui.hideTicked;
+        b.setAttribute('aria-pressed', String(ui.hideTicked));
+      }
+      renderList();
+    });
+
+    $('groups').addEventListener('click', async (e) => {
+      const t = e.target.closest('[data-toggle],[data-menu],[data-remove-recipe],[data-del]');
+      if (!t) {
+        if (ui.openMenu) { ui.openMenu = null; renderList(); }
         return;
       }
-      $('subtitle').textContent = `${a.email} · ${a.country.toUpperCase()} · ${a.language}` + (s.at ? ` · synced ${new Date(s.at).toLocaleTimeString()}` : '');
-      $('authAlert').style.display = a.authProblem ? 'block' : 'none';
-      if (a.authProblem && !editingLogin) showLogin(a);
-      else if (!editingLogin) {
-        $('loginForm').classList.add('hidden');
-        $('accountIn').classList.remove('hidden');
+      e.preventDefault();
+      if (t.dataset.toggle) {
+        if (ui.collapsed.has(t.dataset.toggle)) ui.collapsed.delete(t.dataset.toggle); else ui.collapsed.add(t.dataset.toggle);
+        renderList();
+      } else if (t.dataset.menu) {
+        ui.openMenu = ui.openMenu === t.dataset.menu ? null : t.dataset.menu;
+        renderList();
+      } else if (t.dataset.removeRecipe) {
+        ui.openMenu = null;
+        renderList();
+        const r = state.shopping.recipes.find((x) => x.id === t.dataset.removeRecipe);
+        if (!r) return;
+        if (!(await confirmAsk(`Remove “${r.name}” and its ${r.ingredients.length} ingredients from the shopping list?`))) return;
+        api('DELETE', `/shopping/recipes/${encodeURIComponent(r.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(`Removed ${r.name}`); }).catch(fail);
+      } else if (t.dataset.del) {
+        const it = state.shopping.additional.find((x) => x.id === t.dataset.del);
+        if (!it) return;
+        if (!(await confirmAsk(`Delete “${it.name}” from additional purchases?`))) return;
+        api('DELETE', `/shopping/items/${encodeURIComponent(it.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(`Deleted ${it.name}`); }).catch(fail);
       }
-      $('accEmail').textContent = a.email;
-      $('accMarket').textContent = `${a.country.toUpperCase()} · ${a.language}`;
-      $('accSync').textContent = a.lastSync ? new Date(a.lastSync).toLocaleString() : '—';
-      $('machines').innerHTML = (a.machines || []).length
-        ? a.machines.map((m) => `<div class="kv"><span>Thermomix ${esc(m)}</span><span class="muted">${String(m).toUpperCase() === 'TM7' ? 'Live status' : 'No live status'}</span></div>`).join('')
-        : '<span class="muted">No machines paired to this account.</span>';
+    });
 
-      $('mealToday').textContent = s.mealToday || '—';
-      $('mealImg').style.display = s.mealTodayImage ? 'block' : 'none';
-      if (s.mealTodayImage) $('mealImg').src = s.mealTodayImage;
-      $('mealTomorrow').textContent = `${s.mealTomorrow ? `Tomorrow: ${s.mealTomorrow} · ` : ''}${s.mealsWeek} ${s.mealsWeek === 1 ? 'meal' : 'meals'} in the next 7 days`;
-      $('remaining').textContent = s.remaining;
-      $('additional').textContent = s.additional;
-      $('recipesOnList').textContent = s.recipesOnList;
-      $('accSub').textContent = s.subscription
-        ? `${s.subscription[0].toUpperCase()}${s.subscription.slice(1)}${s.subscriptionDays != null ? ` · ${s.subscriptionDays} days left` : ''}`
-        : '—';
-      renderList(s.shopping);
-      renderWeek(s.week);
-    }
+    $('groups').addEventListener('change', (e) => {
+      const id = e.target.dataset.id;
+      if (!id) return;
+      const all = [...state.shopping.recipes.flatMap((r) => r.ingredients), ...state.shopping.additional];
+      const it = all.find((x) => x.id === id);
+      setOwned(id, e.target.checked, it ? it.name : '');
+    });
 
-    function renderPrefs(p) {
-      $('pPoll').value = p.pollInterval;
-      $('pMeal').value = p.mealTriggerTime;
-      $('pSep').value = p.listSeparator;
-      $('pQty').checked = !!p.listIncludeQty;
-      $('pWarn').value = p.subscriptionWarnDays;
-    }
+    $('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('newItem').value.trim();
+      if (!name) return;
+      $('newItem').value = '';
+      api('POST', '/shopping/items', { name }).then((sh) => { state.shopping = sh; renderList(); snack(`Added ${name}`); }).catch((err) => { $('newItem').value = name; fail(err); });
+    });
 
-    const initial = (name) => esc(String(name || '?').trim().charAt(0).toUpperCase());
+    $('clearBtn').addEventListener('click', async () => {
+      if (!(await confirmAsk(`Clear the whole shopping list (${state.remaining} items left)? This also removes the recipes from it.`))) return;
+      api('DELETE', '/shopping').then(() => refresh()).then(() => snack('Shopping list cleared')).catch(fail);
+    });
 
-    function item(i) {
-      const icon = i.image ? `<img class="ic" src="${esc(i.image)}" alt="" loading="lazy">` : `<span class="ic" aria-hidden="true">${initial(i.name)}</span>`;
-      return `<label class="item ${i.isOwned ? 'owned' : ''}">${icon}`
-        + `<span class="nm">${esc(i.name)}${i.description ? `<span class="q">${esc(i.description)}</span>` : ''}</span>`
-        + `<input type="checkbox" class="check" data-id="${esc(i.id)}" ${i.isOwned ? 'checked' : ''} aria-label="${esc(i.name)}"></label>`;
-    }
+    document.addEventListener('click', (e) => {
+      const u = e.target.closest('[data-url]');
+      if (u && u.dataset.url) { e.preventDefault(); Homey.openURL(u.dataset.url); }
+    });
 
-    function recipeHeader(title, image, items) {
-      const left = items.filter((x) => !x.isOwned).length;
-      const pic = image ? `<img src="${esc(image)}" alt="" loading="lazy">` : '<span class="ph" aria-hidden="true"></span>';
-      return `<div class="recipe">${pic}<div><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left</div></div></div>`;
-    }
+    $('snackUndo').addEventListener('click', () => { $('snack').classList.remove('show'); const fn = undoFn; undoFn = null; if (fn) fn(); });
 
-    function renderList(s) {
-      let html = '';
-      s.recipes.forEach((r) => { html += recipeHeader(r.name, r.image, r.ingredients) + r.ingredients.map(item).join(''); });
-      if (s.additional.length) html += recipeHeader('Additional purchases', null, s.additional) + s.additional.map(item).join('');
-      $('listBody').innerHTML = html || '<p class="muted">The shopping list is empty.</p>';
-    }
+    ['pPoll', 'pMeal', 'pSep', 'pQty', 'pWarn'].forEach((id) => $(id).addEventListener('change', savePrefsSoon));
 
-    function renderWeek(week) {
-      const today = new Date().toISOString().slice(0, 10);
-      $('weekBody').innerHTML = week.filter((d) => d.day >= today).slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' }))}</b>`
-        + `<div class="meals">${d.recipes.length ? d.recipes.map((r) => `<a href="#" class="meal" data-url="${esc(r.url)}">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : ''}<span>${esc(r.name)}</span></a>`).join('') : '<span class="muted">—</span>'}</div></div>`).join('')
-        || '<p class="muted">Nothing planned for the coming days.</p>';
-    }
+    $('syncBtn').addEventListener('click', () => {
+      setChip('', 'Syncing…');
+      api('POST', '/sync').then(() => refresh({ flash: true })).catch((err) => { refresh(); fail(err); });
+    });
+    $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(() => { snack('Reconnecting live status…'); return refresh(); }).catch(fail));
+    $('reloginBtn').addEventListener('click', () => showLogin(state.account));
+    $('cancelLogin').addEventListener('click', () => { editingLogin = false; render(state); });
+    $('logoutBtn').addEventListener('click', async () => {
+      if (!(await confirmAsk('Log out of Cookidoo? Your Thermomix stays in Homey but stops updating until you sign in again.'))) return;
+      api('POST', '/account/logout').then(() => { editingLogin = false; return refresh(); }).catch(fail);
+    });
+    $('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('loginBtn').disabled = true;
+      $('loginBtn').textContent = 'Signing in…';
+      api('POST', '/account/login', {
+        email: $('email').value.trim(), password: $('password').value, country_code: $('country').value, language: $('language').value,
+      }).then(() => { $('password').value = ''; editingLogin = false; showTab('today'); return refresh({ flash: true }); })
+        .catch(fail)
+        .finally(() => { $('loginBtn').disabled = false; $('loginBtn').textContent = 'Sign in'; });
+    });
 
-    function renderThermomix(list) {
-      const tm = list[0];
-      $('tmShort').textContent = tm ? `${tm.state}${tm.remaining != null && tm.state === 'running' ? ` · ${tm.remaining} min` : ''}` : '—';
-      $('tmBody').innerHTML = list.length ? list.map((t) => `<div class="card"><div class="eyebrow">${esc(t.name)} · ${esc(t.push || '')}</div>`
-        + `<div class="big">${esc(t.recipe && t.recipe !== '—' ? t.recipe : t.state)}</div>`
-        + `<div class="muted">${esc(t.step && t.step !== '—' ? t.step : '')} ${t.remaining != null ? `· ${t.remaining} min left` : ''} ${t.temperature != null ? `· ${t.temperature} → ${t.target ?? '—'} °C` : ''}</div>`
-        + `${t.message && t.message !== '—' ? `<p>${esc(t.message)}</p>` : ''}</div>`).join('')
-        : '<p class="muted">No Thermomix added yet. In Homey, add a device: Cookidoo › Thermomix TM7.</p>';
-    }
+    // Live updates from the app: patch in place, never reload the page.
+    Homey.on('cookidoo.update', (s) => {
+      render({ ...state, ...s }, { flash: true });
+      api('GET', '/log').then((l) => { $('log').textContent = l.join('\n'); }).catch(() => null);
+    });
+    Homey.on('thermomix.update', () => api('GET', '/thermomix').then((list) => {
+      const totals = new Map(tmList.map((t) => [t.id, t.total]));
+      tmList = list.map((t) => ({ ...t, total: totals.get(t.id) || 0 }));
+      renderTm();
+    }).catch(() => null));
 
-    async function refresh() {
-      const s = await api('GET', '/status');
-      render(s);
-      renderPrefs(s.prefs);
-      renderThermomix(s.thermomix);
-      $('log').textContent = (await api('GET', '/log')).join('\n');
-    }
-
-    function onHomeyReady(Homey) {
-      H = Homey;
-      document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
-      $('listBody').addEventListener('change', (e) => {
-        if (e.target.dataset.id) api('PUT', `/shopping/items/${encodeURIComponent(e.target.dataset.id)}`, { isOwned: e.target.checked }).then(refresh).catch(fail);
-      });
-      $('weekBody').addEventListener('click', (e) => {
-        const a = e.target.closest('[data-url]');
-        if (a) { e.preventDefault(); Homey.openURL(a.dataset.url); }
-      });
-      $('addBtn').addEventListener('click', () => {
-        const name = $('newItem').value.trim();
-        if (name) api('POST', '/shopping/items', { name }).then(() => { $('newItem').value = ''; return refresh(); }).catch(fail);
-      });
-      $('clearBtn').addEventListener('click', () => Homey.confirm('Clear the whole shopping list?', 'warning', (err, ok) => {
-        if (ok) api('DELETE', '/shopping').then(refresh).catch(fail);
-      }));
-
-      $('loginBtn').addEventListener('click', () => {
-        $('loginBtn').disabled = true;
-        $('loginBtn').textContent = 'Signing in…';
-        api('POST', '/account/login', {
-          email: $('email').value.trim(), password: $('password').value, country_code: $('country').value, language: $('language').value,
-        }).then(() => { $('password').value = ''; editingLogin = false; showTab('overview'); return refresh(); })
-          .catch(fail)
-          .finally(() => { $('loginBtn').disabled = false; $('loginBtn').textContent = 'Sign in'; });
-      });
-      $('reloginBtn').addEventListener('click', () => api('GET', '/status').then((s) => showLogin(s.account)).catch(fail));
-      $('cancelLogin').addEventListener('click', () => { editingLogin = false; $('loginForm').classList.add('hidden'); $('accountIn').classList.remove('hidden'); });
-      $('logoutBtn').addEventListener('click', () => Homey.confirm('Log out of Cookidoo? Your Thermomix devices stay in Homey but stop updating until you sign in again.', 'warning', (err, ok) => {
-        if (ok) api('POST', '/account/logout').then(refresh).catch(fail);
-      }));
-      $('prefsBtn').addEventListener('click', () => api('PUT', '/prefs', {
-        pollInterval: $('pPoll').value, mealTriggerTime: $('pMeal').value, listSeparator: $('pSep').value, listIncludeQty: $('pQty').checked, subscriptionWarnDays: $('pWarn').value,
-      }).then((p) => { renderPrefs(p); Homey.alert('Preferences saved'); }).catch(fail));
-      $('syncBtn').addEventListener('click', () => api('POST', '/sync').then(refresh).catch(fail));
-      $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(refresh).catch(fail));
-
-      Homey.on('cookidoo.update', (s) => render(s));
-      Homey.on('thermomix.update', () => api('GET', '/thermomix').then(renderThermomix));
-
-      refresh().catch((err) => { $('subtitle').textContent = err.message || String(err); }).finally(() => Homey.ready());
-    }
-  </script>
+    refresh().catch((err) => { $('sub').textContent = err.message || String(err); }).finally(() => Homey.ready());
+  }
+</script>
 </body>
 </html>

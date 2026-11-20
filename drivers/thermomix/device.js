@@ -41,6 +41,7 @@ class ThermomixDevice extends Homey.Device {
   async handle(a) {
     const prev = this.activity;
     this.activity = a;
+    this.activityAt = Date.now();
     const state = STATES[a.state] || 'idle';
     const prevState = prev ? STATES[prev.state] || 'idle' : this.getCapabilityValue('thermomix_state');
     const remainingMin = a.remainingSeconds !== null ? Math.ceil(a.remainingSeconds / 60) : null;

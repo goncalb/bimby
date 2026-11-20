@@ -44,6 +44,16 @@ module.exports = {
     return c(homey).publicSnapshot().shopping;
   },
 
+  async removeRecipe({ homey, params }) {
+    await c(homey).removeRecipeFromList(params.id);
+    return c(homey).publicSnapshot().shopping;
+  },
+
+  async removeItem({ homey, params }) {
+    await c(homey).removeItem(params.id);
+    return c(homey).publicSnapshot().shopping;
+  },
+
   async clearShopping({ homey }) {
     await c(homey).clearList();
     return true;
