@@ -15,7 +15,7 @@ test('normalizeHref maps discovered HAL hrefs onto our templates', () => {
 
 test('ingredient text combines quantity and unit', () => {
   const i = CookidooClient.ingredient({ id: 'a', ingredientNotation: 'rice', isOwned: false, quantity: { value: 320 }, unitNotation: 'g' });
-  assert.deepStrictEqual(i, { id: 'a', name: 'rice', isOwned: false, description: '320 g' });
+  assert.deepStrictEqual(i, { id: 'a', name: 'rice', isOwned: false, description: '320 g', image: null });
 });
 
 test('push payload is decoded from flat and nested shapes', () => {
