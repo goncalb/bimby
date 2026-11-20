@@ -2,7 +2,7 @@
   "name": {
     "en": "Thermomix live"
   },
-  "height": "100%",
+  "height": 300,
   "api": {
     "get": {
       "method": "GET",

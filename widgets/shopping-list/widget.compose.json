@@ -2,7 +2,7 @@
   "name": {
     "en": "Shopping list"
   },
-  "height": 360,
+  "height": 380,
   "api": {
     "get": {
       "method": "GET",

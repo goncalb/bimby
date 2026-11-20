@@ -3,31 +3,83 @@
 <head>
   <meta charset="utf-8">
   <style>
-    :root { color-scheme: light dark; --fg: #16181C; --muted: #5A606B; --line: #ECEEF1; --accent: #1F7A4D; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #F2F3F5; --muted: #A6ACB5; --line: #2A2E35; --accent: #5FD4A0; } }
-    body { margin: 0; padding: 14px 16px; font-family: -apple-system, system-ui, sans-serif; color: var(--fg); }
-    h1 { font-size: 16px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    /* Leaf (Cookidoo) / Ember (Thermomix live) — same language as the settings page. */
+    :root {
+      color-scheme: light dark;
+      --leaf-700: #1F7A4D; --leaf-50: #E8F5EE; --leaf-100: #CFE8D9;
+      --ember-600: #E07B1F; --ember-50: #FDF0E3; --ember-text: #9A4A0B; --ember-200: #F6D9BC;
+      --ink: #16181C; --muted: #5A606B; --faint: #8A9099; --row: #F6F7F5; --line: #E6E8EB; --surface: #FFFFFF; --seg: #EEF0EC;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --leaf-700: #5FD4A0; --leaf-50: #17302A; --leaf-100: #1F3D33;
+        --ember-600: #F5A35C; --ember-50: #3A2A1A; --ember-text: #FFC891; --ember-200: #5A3E22;
+        --ink: #F2F3F5; --muted: #A6ACB5; --faint: #7D838C; --row: #22262B; --line: #2E333A; --surface: #2A2E35; --seg: #22262B;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: transparent; }
+    body { font-family: var(--font); color: var(--ink); padding: 14px 14px 12px; -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .hd .t { font-size: 17px; font-weight: 700; }
+    .chip { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--seg); color: var(--muted); white-space: nowrap; }
+    .chip.leaf { background: var(--leaf-50); color: var(--leaf-700); }
+    .chip.ember { background: var(--ember-50); color: var(--ember-text); }
     .muted { color: var(--muted); font-size: 13px; }
-
-    .day { display: flex; gap: 12px; align-items: center; min-height: 42px; border-radius: 10px; padding: 0 10px; }
-    .day.today { background: rgba(46, 158, 106, .15); }
-    .day b { width: 40px; font-size: 13px; color: var(--muted); }
-    .day.today b { color: var(--accent); }
+    .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 6px; }
+    .hero { display: flex; gap: 12px; align-items: center; background: var(--leaf-50); border-radius: 16px; padding: 8px; margin-bottom: 8px; }
+    .hero .ph { width: 76px; height: 76px; border-radius: 12px; background: var(--leaf-100) center/cover no-repeat; flex-shrink: 0; }
+    .hero .ey { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--leaf-700); }
+    .hero .nm { font-size: 16px; font-weight: 700; line-height: 1.25; margin-top: 2px; }
+    .hero .m { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .day { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px; border-radius: 12px; background: var(--row); margin-bottom: 6px; }
+    .date { width: 34px; text-align: center; flex-shrink: 0; }
+    .date .d { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .date .n { font-size: 16px; font-weight: 700; line-height: 1.1; }
+    .th { width: 34px; height: 34px; border-radius: 8px; background: var(--leaf-100) center/cover no-repeat; flex-shrink: 0; }
+    .meal { font-size: 14px; font-weight: 500; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .none { font-size: 13px; color: var(--faint); }
   </style>
 </head>
 <body>
-  <h1>This week</h1>
-  <div id="days"></div>
+  <div class="hd"><span class="t">Meal plan</span><span class="chip leaf" id="count">–</span></div>
+  <div id="body"></div>
   <script>
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    function render(week) {
-      const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('days').innerHTML = week.filter((d) => d.day >= today).slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short' }))}</b>`
-        + `<span class="${d.recipes.length ? '' : 'muted'}">${d.recipes.length ? esc(d.recipes.map((r) => r.name).join(' + ')) : '—'}</span></div>`).join('');
+    const bg = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')` : '');
+    const keyOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    function days(week, n) {
+      const byDay = new Map((week || []).map((d) => [d.day, d]));
+      return Array.from({ length: n }, (_, i) => { const d = new Date(); d.setDate(d.getDate() + i); const k = keyOf(d); return byDay.get(k) || { day: k, recipes: [] }; });
     }
+
+    function render(week) {
+      const list = days(week, 6);
+      const planned = list.reduce((n, d) => n + d.recipes.length, 0);
+      document.getElementById('count').textContent = `${planned} planned`;
+      const [today, ...rest] = list;
+      const meal = today.recipes[0];
+      const hero = meal
+        ? `<div class="hero"><span class="ph" style="${bg(meal.image)}"></span><div style="min-width:0"><div class="ey">Today</div><div class="nm">${esc(meal.name)}</div>${meal.totalTime ? `<div class="m">${Math.round(meal.totalTime / 60)} min</div>` : ''}</div></div>`
+        : '<div class="hero"><div style="padding:6px 4px"><div class="ey">Today</div><div class="nm">Nothing planned</div></div></div>';
+      const rows = rest.map((d) => {
+        const dt = new Date(`${d.day}T12:00:00`);
+        const r = d.recipes[0];
+        return `<div class="day"><div class="date"><div class="d">${esc(dt.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', ''))}</div><div class="n">${dt.getDate()}</div></div>`
+          + (r ? `<span class="th" style="${bg(r.image)}"></span><span class="meal">${esc(r.name)}${d.recipes.length > 1 ? ` +${d.recipes.length - 1}` : ''}</span>` : '<span class="none">Nothing planned</span>')
+          + '</div>';
+      }).join('');
+      document.getElementById('body').innerHTML = hero + rows;
+    }
+
     function onHomeyReady(Homey) {
-      Homey.on('cookidoo.update', (a) => render(a.week));
-      Homey.api('GET', '/').then(render).catch(() => { document.getElementById('days').innerHTML = '<p class="muted">Add the Cookidoo account device first.</p>'; }).finally(() => Homey.ready());
+      Homey.on('cookidoo.update', (s) => { if (s && s.week) render(s.week); });
+      Homey.api('GET', '/').then(render)
+        .catch(() => { document.getElementById('body').innerHTML = '<div class="empty">Sign in to Cookidoo in the app settings.</div>'; })
+        .finally(() => Homey.ready());
     }
   </script>
 </body>

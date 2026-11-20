@@ -2,7 +2,7 @@
   "name": {
     "en": "Meal plan"
   },
-  "height": 380,
+  "height": 400,
   "api": {
     "get": {
       "method": "GET",

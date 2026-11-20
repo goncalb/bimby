@@ -3,44 +3,109 @@
 <head>
   <meta charset="utf-8">
   <style>
-    :root { color-scheme: light dark; --fg: #16181C; --muted: #5A606B; --line: #ECEEF1; --accent: #1F7A4D; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #F2F3F5; --muted: #A6ACB5; --line: #2A2E35; --accent: #5FD4A0; } }
-    body { margin: 0; padding: 14px 16px; font-family: -apple-system, system-ui, sans-serif; color: var(--fg); }
-    h1 { font-size: 16px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    /* Leaf (Cookidoo) / Ember (Thermomix live) — same language as the settings page. */
+    :root {
+      color-scheme: light dark;
+      --leaf-700: #1F7A4D; --leaf-50: #E8F5EE; --leaf-100: #CFE8D9;
+      --ember-600: #E07B1F; --ember-50: #FDF0E3; --ember-text: #9A4A0B; --ember-200: #F6D9BC;
+      --ink: #16181C; --muted: #5A606B; --faint: #8A9099; --row: #F6F7F5; --line: #E6E8EB; --surface: #FFFFFF; --seg: #EEF0EC;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --leaf-700: #5FD4A0; --leaf-50: #17302A; --leaf-100: #1F3D33;
+        --ember-600: #F5A35C; --ember-50: #3A2A1A; --ember-text: #FFC891; --ember-200: #5A3E22;
+        --ink: #F2F3F5; --muted: #A6ACB5; --faint: #7D838C; --row: #22262B; --line: #2E333A; --surface: #2A2E35; --seg: #22262B;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: transparent; }
+    body { font-family: var(--font); color: var(--ink); padding: 14px 14px 12px; -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .hd .t { font-size: 17px; font-weight: 700; }
+    .chip { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--seg); color: var(--muted); white-space: nowrap; }
+    .chip.leaf { background: var(--leaf-50); color: var(--leaf-700); }
+    .chip.ember { background: var(--ember-50); color: var(--ember-text); }
     .muted { color: var(--muted); font-size: 13px; }
-
-    body { text-align: center; }
-    h1 { justify-content: space-between; text-align: left; }
-    .state { font-size: 13px; color: #E07B1F; }
-    svg { display: block; margin: 4px auto; }
-    .recipe { font-weight: 600; font-size: 14px; }
+    .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 6px; }
+    .live { background: var(--ember-50); border-radius: 16px; padding: 10px 12px 12px; text-align: center; }
+    svg.ring { display: block; margin: 0 auto; }
+    .rc { font-size: 15px; font-weight: 700; margin-top: 4px; line-height: 1.25; }
+    .chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+    .chips .chip { background: var(--surface); color: var(--ink); font-weight: 500; }
+    .msg { margin-top: 8px; background: var(--surface); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-weight: 600; text-align: left; box-shadow: 0 0 0 1px var(--ember-200); }
+    .idle { display: flex; align-items: center; gap: 12px; background: var(--row); border-radius: 16px; padding: 12px; }
+    .idle .s { font-size: 16px; font-weight: 600; }
   </style>
 </head>
 <body>
-  <h1>Thermomix <span class="state" id="state">–</span></h1>
-  <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Remaining time">
-    <circle cx="70" cy="70" r="60" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="10"></circle>
-    <circle id="arc" cx="70" cy="70" r="60" fill="none" stroke="#E07B1F" stroke-width="10" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" transform="rotate(-90 70 70)"></circle>
-    <text id="time" x="70" y="78" text-anchor="middle" fill="currentColor" font-size="28" font-weight="700">–</text>
-  </svg>
-  <div class="recipe" id="recipe"></div>
-  <div class="muted" id="detail"></div>
+  <div class="hd"><span class="t" id="name">Thermomix</span><span class="chip" id="state">–</span></div>
+  <div id="body"></div>
   <script>
-    let total = null;
-    function render(t) {
-      if (!t) { document.getElementById('recipe').textContent = 'No Thermomix added'; return; }
-      document.getElementById('state').textContent = t.state || '–';
-      document.getElementById('recipe').textContent = t.recipe && t.recipe !== '—' ? t.recipe : '';
-      document.getElementById('detail').textContent = [t.step !== '—' ? t.step : '', t.temperature != null ? `${t.temperature} → ${t.target ?? '–'} °C` : ''].filter(Boolean).join(' · ');
-      const running = t.state === 'running' || t.state === 'paused';
-      document.getElementById('time').textContent = running && t.remaining != null ? `${t.remaining} min` : (t.state === 'done' ? 'Done' : '–');
-      if (running && t.remaining != null) total = Math.max(total || 0, t.remaining);
-      const frac = running && total ? 1 - t.remaining / total : (t.state === 'done' ? 1 : 0);
-      document.getElementById('arc').setAttribute('stroke-dashoffset', String(377 * (1 - frac)));
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const C = 2 * Math.PI * 56;
+    let t = null;
+    let total = 0;
+
+    const live = () => t && (t.state === 'running' || t.state === 'paused');
+    function remaining() {
+      if (!t) return null;
+      if (t.remainingSeconds == null) return t.remaining != null ? t.remaining * 60 : null;
+      const el = t.state === 'running' && t.activityAt ? (Date.now() - t.activityAt) / 1000 : 0;
+      return Math.max(0, Math.round(t.remainingSeconds - el));
     }
+    const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+
+    function render() {
+      const body = document.getElementById('body');
+      const state = document.getElementById('state');
+      if (!t) {
+        state.className = 'chip'; state.textContent = '–';
+        body.innerHTML = '<div class="empty">Add your Thermomix TM7 in Homey.</div>';
+        return;
+      }
+      document.getElementById('name').textContent = t.name || 'Thermomix';
+      if (!live() && t.state !== 'done') {
+        total = 0;
+        state.className = 'chip'; state.textContent = t.online === false ? 'Offline' : 'Idle';
+        body.innerHTML = '<div class="idle"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)" aria-hidden="true"><path d="M12.5 11h23M20 11V8h8v3M14 11l1.5 17M34 11l-1.5 17M22.5 14.5a1.5 1.5 0 013 0V25a1.5 1.5 0 01-3 0zM12 28h24a2 2 0 011.9 1.4l3 10A2 2 0 0139 42H9a2 2 0 01-1.9-2.6l3-10A2 2 0 0112 28z"/></svg>'
+          + `<div><div class="s">${t.online === false ? 'Offline' : 'Ready'}</div><div class="muted">Shows the timer when a recipe starts.</div></div></div>`;
+        return;
+      }
+      const rem = remaining();
+      if (live() && rem != null) total = Math.max(total, rem);
+      state.className = 'chip ember';
+      state.textContent = t.state === 'paused' ? 'Paused' : (t.state === 'done' ? 'Done' : 'Cooking');
+      const frac = t.state === 'done' ? 1 : (total ? 1 - rem / total : 0);
+      const chips = [t.stepText || (t.step && t.step !== '—' ? t.step : ''), t.temperature != null ? `${t.temperature} → ${t.target ?? '–'} °C` : ''].filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join('');
+      body.innerHTML = `<div class="live"><svg class="ring" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Time left">`
+        + `<circle cx="66" cy="66" r="56" fill="none" stroke="var(--ember-200)" stroke-width="11"/>`
+        + `<circle id="arc" cx="66" cy="66" r="56" fill="none" stroke="var(--ember-600)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}" transform="rotate(-90 66 66)"/>`
+        + `<text id="time" x="66" y="72" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="700" font-family="inherit">${t.state === 'done' ? 'Done' : (rem != null ? mmss(rem) : '–')}</text></svg>`
+        + `${t.recipe && t.recipe !== '—' ? `<div class="rc">${esc(t.recipe)}</div>` : ''}<div class="chips">${chips}</div>`
+        + `${t.message && t.message !== '—' && live() ? `<div class="msg">${esc(t.message)}</div>` : ''}</div>`;
+    }
+
+    // Smooth countdown between pushes.
+    setInterval(() => {
+      if (!t || t.state !== 'running') return;
+      const rem = remaining();
+      const time = document.getElementById('time');
+      const arc = document.getElementById('arc');
+      if (time && rem != null) time.textContent = mmss(rem);
+      if (arc && total) arc.setAttribute('stroke-dashoffset', (C * (rem / total)).toFixed(1));
+    }, 1000);
+
+    // Shrink to fit when idle, grow back while cooking (if this Homey supports setHeight).
+    let HY = null;
+    function fit() { try { if (HY && typeof HY.setHeight === 'function') HY.setHeight(document.body.scrollHeight); } catch (e) { /* older Homey */ } }
+
     function onHomeyReady(Homey) {
-      Homey.on('thermomix.update', render);
-      Homey.api('GET', '/').then(render).catch(() => render(null)).finally(() => Homey.ready());
+      HY = Homey;
+      const load = () => Homey.api('GET', '/').then((d) => { t = d; render(); });
+      Homey.on('thermomix.update', (d) => { if (d) { t = d; render(); fit(); } else load().then(fit).catch(() => null); });
+      load().catch(() => { t = null; render(); }).finally(() => { Homey.ready(); fit(); });
     }
   </script>
 </body>

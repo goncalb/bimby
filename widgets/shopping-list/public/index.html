@@ -3,44 +3,102 @@
 <head>
   <meta charset="utf-8">
   <style>
-    :root { color-scheme: light dark; --fg: #16181C; --muted: #5A606B; --line: #ECEEF1; --accent: #1F7A4D; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #F2F3F5; --muted: #A6ACB5; --line: #2A2E35; --accent: #5FD4A0; } }
-    body { margin: 0; padding: 14px 16px; font-family: -apple-system, system-ui, sans-serif; color: var(--fg); }
-    h1 { font-size: 16px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+    /* Leaf (Cookidoo) / Ember (Thermomix live) — same language as the settings page. */
+    :root {
+      color-scheme: light dark;
+      --leaf-700: #1F7A4D; --leaf-50: #E8F5EE; --leaf-100: #CFE8D9;
+      --ember-600: #E07B1F; --ember-50: #FDF0E3; --ember-text: #9A4A0B; --ember-200: #F6D9BC;
+      --ink: #16181C; --muted: #5A606B; --faint: #8A9099; --row: #F6F7F5; --line: #E6E8EB; --surface: #FFFFFF; --seg: #EEF0EC;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --leaf-700: #5FD4A0; --leaf-50: #17302A; --leaf-100: #1F3D33;
+        --ember-600: #F5A35C; --ember-50: #3A2A1A; --ember-text: #FFC891; --ember-200: #5A3E22;
+        --ink: #F2F3F5; --muted: #A6ACB5; --faint: #7D838C; --row: #22262B; --line: #2E333A; --surface: #2A2E35; --seg: #22262B;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: transparent; }
+    body { font-family: var(--font); color: var(--ink); padding: 14px 14px 12px; -webkit-font-smoothing: antialiased; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .hd .t { font-size: 17px; font-weight: 700; }
+    .chip { display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--seg); color: var(--muted); white-space: nowrap; }
+    .chip.leaf { background: var(--leaf-50); color: var(--leaf-700); }
+    .chip.ember { background: var(--ember-50); color: var(--ember-text); }
     .muted { color: var(--muted); font-size: 13px; }
-
-    .row { display: flex; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 15px; }
-    .row input { width: 20px; height: 20px; accent-color: var(--accent); }
-    .pill { font-size: 12px; font-weight: 600; background: var(--accent); color: #fff; border-radius: 10px; padding: 2px 8px; }
+    .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 18px 6px; }
+    .list { display: flex; flex-direction: column; gap: 6px; max-height: 236px; overflow-y: auto; scrollbar-width: none; }
+    .row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 6px 4px 8px; border-radius: 12px; background: var(--row); transition: opacity .35s; }
+    .row.done { opacity: .45; }
+    .row.done .nm { text-decoration: line-through; }
+    .ic { width: 32px; height: 32px; border-radius: 16px; background: var(--surface) center/contain no-repeat; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--leaf-700); }
+    .nm { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .q { font-weight: 400; color: var(--muted); margin-left: 4px; }
+    .ck { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ck span { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--faint); display: block; }
+    .row.done .ck span { background: var(--leaf-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; border-color: var(--leaf-700); }
+    .more { font-size: 12px; color: var(--muted); text-align: center; padding-top: 2px; }
     form { display: flex; gap: 8px; margin-top: 10px; }
-    form input { flex: 1; min-height: 40px; border-radius: 10px; border: 1px solid var(--line); padding: 0 10px; background: transparent; color: var(--fg); }
-    form button { width: 44px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 20px; }
+    form input { flex: 1; min-width: 0; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--row); color: var(--ink); padding: 0 12px; font: 15px var(--font); }
+    form button { width: 40px; height: 40px; border-radius: 12px; background: var(--leaf-700); color: #fff; font-size: 22px; line-height: 40px; }
+    @media (prefers-color-scheme: dark) { form button { color: #10231A; } }
   </style>
 </head>
 <body>
-  <h1>Shopping list <span class="pill" id="count">–</span></h1>
-  <div id="items"></div>
-  <form id="add"><label for="name" style="position:absolute;left:-9999px">Add item</label><input id="name" placeholder="Add item…"><button aria-label="Add">+</button></form>
+  <div class="hd"><span class="t">Shopping list</span><span class="chip leaf" id="count">–</span></div>
+  <div class="list" id="list" role="list"></div>
+  <div class="more" id="more"></div>
+  <form id="add"><input id="name" placeholder="Add an item…" aria-label="Add an item" autocomplete="off"><button aria-label="Add">+</button></form>
   <script>
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    function render(s) {
-      const open = [...s.recipes.flatMap((r) => r.ingredients), ...s.additional].filter((i) => !i.isOwned);
-      document.getElementById('count').textContent = `${open.length} left`;
-      document.getElementById('items').innerHTML = open.slice(0, 12).map((i) => `<label class="row"><input type="checkbox" data-id="${esc(i.id)}"> ${esc(i.name)}</label>`).join('')
-        || '<p class="muted">All done.</p>';
+    const bg = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')` : '');
+    const MAX = 25;
+    let H;
+    let data = { recipes: [], additional: [] };
+    const fading = new Set(); // just ticked: stay visible briefly, then leave the list
+
+    function render() {
+      const all = [...data.recipes.flatMap((r) => r.ingredients), ...data.additional];
+      const open = all.filter((i) => !i.isOwned || fading.has(i.id));
+      const left = all.filter((i) => !i.isOwned && !fading.has(i.id)).length;
+      document.getElementById('count').textContent = left ? `${left} left` : 'All done';
+      document.getElementById('list').innerHTML = open.slice(0, MAX).map((i) => {
+        const icon = i.image ? `<span class="ic" style="${bg(i.image)}"></span>` : `<span class="ic">${esc(String(i.name || '?').trim().charAt(0).toUpperCase())}</span>`;
+        return `<div class="row ${fading.has(i.id) ? 'done' : ''}" role="listitem">${icon}<span class="nm">${esc(i.name)}${i.description ? `<span class="q">${esc(i.description)}</span>` : ''}</span>`
+          + `<button class="ck" data-id="${esc(i.id)}" aria-label="Tick ${esc(i.name)}"><span></span></button></div>`;
+      }).join('') || '<div class="empty">Nothing left to buy.</div>';
+      document.getElementById('more').textContent = open.length > MAX ? `+ ${open.length - MAX} more in the app` : '';
     }
+
+    function load() { return H.api('GET', '/').then((d) => { data = d; render(); }); }
+
     function onHomeyReady(Homey) {
-      const load = () => Homey.api('GET', '/').then(render);
-      document.getElementById('items').addEventListener('change', (e) => {
-        if (e.target.dataset.id) { Homey.hapticFeedback(); Homey.api('PUT', `/items/${encodeURIComponent(e.target.dataset.id)}`, { isOwned: true }).then(render); }
+      H = Homey;
+      document.getElementById('list').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-id]');
+        if (!b) return;
+        const id = b.dataset.id;
+        if (fading.has(id)) return;
+        Homey.hapticFeedback();
+        fading.add(id);
+        render();
+        Homey.api('PUT', `/items/${encodeURIComponent(id)}`, { isOwned: true })
+          .then((d) => { data = d; })
+          .catch(() => null)
+          .finally(() => setTimeout(() => { fading.delete(id); render(); }, 1200));
       });
       document.getElementById('add').addEventListener('submit', (e) => {
         e.preventDefault();
         const el = document.getElementById('name');
-        if (el.value.trim()) Homey.api('POST', '/items', { name: el.value.trim() }).then((s) => { el.value = ''; render(s); });
+        const name = el.value.trim();
+        if (!name) return;
+        el.value = '';
+        Homey.api('POST', '/items', { name }).then((d) => { data = d; render(); }).catch(() => { el.value = name; });
       });
-      Homey.on('cookidoo.update', (a) => render(a.shopping));
-      load().catch(() => { document.getElementById('items').innerHTML = '<p class="muted">Add the Cookidoo account device first.</p>'; }).finally(() => Homey.ready());
+      Homey.on('cookidoo.update', (s) => { if (s && s.shopping) { data = s.shopping; render(); } });
+      load().catch(() => { document.getElementById('list').innerHTML = '<div class="empty">Sign in to Cookidoo in the app settings.</div>'; }).finally(() => Homey.ready());
     }
   </script>
 </body>
