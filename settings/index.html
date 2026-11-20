@@ -98,7 +98,7 @@
     .ck .item .src { display: block !important; font-size: 12px !important; font-weight: 400 !important; color: var(--muted) !important; }
     .ck .item.owned .nm, .ck .item.owned .q { color: var(--faint) !important; text-decoration: line-through !important; }
     .ck .item.owned .ic { color: var(--faint) !important; }
-    .ck .check { appearance: none !important; -webkit-appearance: none !important; width: 28px !important; height: 28px !important; margin: 0 6px 0 0 !important; flex-shrink: 0 !important; border: 1.5px solid #B8BDC4 !important; border-radius: 8px !important; background: var(--surface) !important; cursor: pointer !important; }
+    .ck .check { appearance: none !important; -webkit-appearance: none !important; width: 28px !important; height: 28px !important; margin: 0 6px 0 0 !important; flex-shrink: 0 !important; border: 2px solid #9AA0AA !important; border-radius: 8px !important; background: var(--surface) !important; cursor: pointer !important; }
     .ck .check:checked { background: var(--leaf-700) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat !important; border-color: var(--leaf-700) !important; }
 
     /* Thermomix */
@@ -268,7 +268,8 @@
   // ---------------------------------------------------------------- helpers
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const cssUrl = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')` : '');
+  // !important so it beats the stylesheet's background shorthand (which is !important to beat Homey's CSS).
+  const cssUrl = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}') !important` : '');
   const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const dateParts = (key) => { const d = new Date(`${key}T12:00:00`); return { dow: d.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', ''), num: d.getDate() }; };
   const hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '–');
