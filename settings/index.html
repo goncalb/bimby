@@ -81,6 +81,10 @@
     .ck .ghead .ph { width: 56px !important; height: 56px !important; border-radius: 12px !important; background: var(--seg) center/cover no-repeat !important; flex-shrink: 0 !important; }
     .ck .ghead .t { font-size: 16px !important; font-weight: 700 !important; line-height: 1.3 !important; }
     .ck .ghead .c { font-size: 13px !important; color: var(--muted) !important; margin-top: 2px !important; }
+    .ck .gtoggle { display: flex !important; align-items: center !important; gap: 12px !important; flex: 1 !important; min-width: 0 !important; cursor: pointer !important; border-radius: 14px !important; -webkit-tap-highlight-color: transparent !important; }
+    .ck .gtoggle:active { opacity: .7 !important; }
+    .ck .gtoggle:focus-visible { outline: 2px solid var(--leaf-500) !important; outline-offset: 4px !important; }
+    .ck .group.collapsed .ghead { padding-bottom: 0 !important; }
     .ck .ghead .grow { flex: 1 !important; min-width: 0 !important; }
     .ck .icon-btn { width: 40px !important; height: 40px !important; border-radius: 20px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; color: var(--muted) !important; }
     .ck .icon-btn:active { background: var(--seg) !important; }
@@ -291,7 +295,15 @@
   let tmList = [];
   let editingLogin = false;
   let locs = null;
-  const ui = { mode: 'recipe', hideTicked: false, collapsed: new Set(), openMenu: null };
+  const ui = { mode: 'recipe', hideTicked: false, open: new Set(), openMenu: null };
+  try { JSON.parse(localStorage.getItem('ck.open') || '[]').forEach((k) => ui.open.add(k)); } catch (e) { /* no storage */ }
+  const isOpen = (key) => (key.startsWith('r:') ? ui.open.has(key) : !ui.open.has(`closed:${key}`));
+  function toggleGroup(key) {
+    const k = key.startsWith('r:') ? key : `closed:${key}`;
+    if (ui.open.has(k)) ui.open.delete(k); else ui.open.add(k);
+    try { localStorage.setItem('ck.open', JSON.stringify([...ui.open])); } catch (e) { /* no storage */ }
+    renderList();
+  }
   const pending = new Map(); // item id -> optimistic isOwned
 
   const api = (method, path, body) => new Promise((res, rej) => H.api(method, path, body || null, (err, out) => (err ? rej(err) : res(out))));
@@ -423,13 +435,14 @@
   function groupHtml(key, title, image, items, { menu, srcFor, photo = true, badge = '' } = {}) {
     const left = items.filter((i) => !owned(i)).length;
     const shown = ui.hideTicked ? items.filter((i) => !owned(i)) : items;
-    const collapsed = ui.collapsed.has(key);
+    const collapsed = !isOpen(key);
     const menuHtml = ui.openMenu === key && menu ? `<div class="menu" role="menu">${menu}</div>` : '';
     return `<div class="group ${collapsed ? 'collapsed' : ''}"><div class="ghead">`
+      + `<div class="gtoggle" role="button" tabindex="0" data-toggle="${esc(key)}" aria-expanded="${!collapsed}" aria-label="${esc(title)}, ${left} of ${items.length} left">`
       + `${photo ? `<span class="ph" style="${cssUrl(image)}"></span>` : ''}`
-      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left${badge ? ` · ${esc(badge)}` : ''}</div></div>`
+      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left${badge ? ` · ${esc(badge)}` : ''}</div></div></div>`
       + `${menu ? `<button class="icon-btn" data-menu="${esc(key)}" aria-label="More for ${esc(title)}" aria-haspopup="menu">${ICON_DOTS}</button>` : ''}`
-      + `<button class="icon-btn" data-toggle="${esc(key)}" aria-label="Show or hide ${esc(title)}" aria-expanded="${!collapsed}">${ICON_CHEV}</button></div>`
+      + `<button class="icon-btn" data-toggle="${esc(key)}" tabindex="-1" aria-hidden="true">${ICON_CHEV}</button></div>`
       + `${menuHtml}<div class="items">${shown.map((i) => itemRow(i, srcFor && srcFor(i))).join('') || '<div class="muted" style="padding:4px 4px 8px">All ticked.</div>'}</div></div>`;
   }
 
@@ -648,8 +661,7 @@
       }
       e.preventDefault();
       if (t.dataset.toggle) {
-        if (ui.collapsed.has(t.dataset.toggle)) ui.collapsed.delete(t.dataset.toggle); else ui.collapsed.add(t.dataset.toggle);
-        renderList();
+        toggleGroup(t.dataset.toggle);
       } else if (t.dataset.menu) {
         ui.openMenu = ui.openMenu === t.dataset.menu ? null : t.dataset.menu;
         renderList();
@@ -666,6 +678,11 @@
         if (!(await confirmAsk(`Delete “${it.name}” from additional purchases?`))) return;
         api('DELETE', `/shopping/items/${encodeURIComponent(it.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(`Deleted ${it.name}`); }).catch(fail);
       }
+    });
+
+    $('groups').addEventListener('keydown', (e) => {
+      const g = e.target.closest('.gtoggle');
+      if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleGroup(g.dataset.toggle); }
     });
 
     $('groups').addEventListener('change', (e) => {
