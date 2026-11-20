@@ -78,7 +78,7 @@
       <div class="card"><div class="muted">Shopping list left</div><div class="big" id="remaining">—</div></div>
       <div class="card"><div class="muted">Additional purchases</div><div class="big" id="additional">—</div></div>
       <div class="card"><div class="muted">Thermomix</div><div class="big" id="tmShort">—</div></div>
-      <div class="card"><div class="muted">Subscription</div><div class="big" id="sub">—</div><div class="muted" id="subDays"></div></div>
+      <div class="card"><div class="muted">Recipes on the list</div><div class="big" id="recipesOnList">—</div></div>
     </div>
   </section>
 
@@ -103,6 +103,7 @@
         <div class="eyebrow">Signed in</div>
         <div class="kv"><span>Email</span><span id="accEmail"></span></div>
         <div class="kv"><span>Country · language</span><span id="accMarket"></span></div>
+        <div class="kv"><span>Subscription</span><span id="accSub"></span></div>
         <div class="kv"><span>Last sync</span><span id="accSync"></span></div>
       </div>
       <div class="eyebrow">Machines on this account</div>
@@ -244,11 +245,13 @@
       $('mealToday').textContent = s.mealToday || '—';
       $('mealImg').style.display = s.mealTodayImage ? 'block' : 'none';
       if (s.mealTodayImage) $('mealImg').src = s.mealTodayImage;
-      $('mealTomorrow').textContent = `${s.mealTomorrow ? `Tomorrow: ${s.mealTomorrow} · ` : ''}${s.mealsWeek} meals in the next 7 days`;
+      $('mealTomorrow').textContent = `${s.mealTomorrow ? `Tomorrow: ${s.mealTomorrow} · ` : ''}${s.mealsWeek} ${s.mealsWeek === 1 ? 'meal' : 'meals'} in the next 7 days`;
       $('remaining').textContent = s.remaining;
       $('additional').textContent = s.additional;
-      $('sub').textContent = s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '—';
-      $('subDays').textContent = s.subscriptionDays != null ? `${s.subscriptionDays} days left` : '';
+      $('recipesOnList').textContent = s.recipesOnList;
+      $('accSub').textContent = s.subscription
+        ? `${s.subscription[0].toUpperCase()}${s.subscription.slice(1)}${s.subscriptionDays != null ? ` · ${s.subscriptionDays} days left` : ''}`
+        : '—';
       renderList(s.shopping);
       renderWeek(s.week);
     }
