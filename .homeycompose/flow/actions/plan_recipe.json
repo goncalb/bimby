@@ -1,0 +1,25 @@
+{
+  "id": "plan_recipe",
+  "title": {
+    "en": "Plan a recipe"
+  },
+  "titleFormatted": {
+    "en": "Plan [[recipe]] on [[day]]"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "recipe",
+      "placeholder": {
+        "en": "Recipe ID or a recipe from your plan"
+      }
+    },
+    {
+      "type": "date",
+      "name": "day",
+      "placeholder": {
+        "en": "Day"
+      }
+    }
+  ]
+}

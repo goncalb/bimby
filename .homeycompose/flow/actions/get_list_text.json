@@ -1,0 +1,25 @@
+{
+  "id": "get_list_text",
+  "title": {
+    "en": "Get the shopping list as text"
+  },
+  "advanced": true,
+  "tokens": [
+    {
+      "name": "text",
+      "type": "string",
+      "title": {
+        "en": "List text"
+      },
+      "example": "320 g arborio rice, Coffee beans"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "title": {
+        "en": "Items left"
+      },
+      "example": 9
+    }
+  ]
+}

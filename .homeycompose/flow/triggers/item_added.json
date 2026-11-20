@@ -1,0 +1,32 @@
+{
+  "id": "item_added",
+  "title": {
+    "en": "An item was added to the shopping list"
+  },
+  "tokens": [
+    {
+      "name": "item",
+      "type": "string",
+      "title": {
+        "en": "Item"
+      },
+      "example": "Coffee beans"
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "title": {
+        "en": "Source (recipe or manual)"
+      },
+      "example": "manual"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "title": {
+        "en": "Items left"
+      },
+      "example": 9
+    }
+  ]
+}

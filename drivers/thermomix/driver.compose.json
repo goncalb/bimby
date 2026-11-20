@@ -1,8 +1,14 @@
 {
-  "name": { "en": "Thermomix TM7" },
+  "name": {
+    "en": "Thermomix TM7"
+  },
   "class": "other",
-  "platforms": ["local"],
-  "connectivity": ["cloud"],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
   "capabilities": [
     "thermomix_state",
     "thermomix_recipe",
@@ -17,10 +23,18 @@
     "button.reregister"
   ],
   "capabilitiesOptions": {
-    "measure_temperature": { "title": { "en": "Bowl temperature" } },
+    "measure_temperature": {
+      "title": {
+        "en": "Bowl temperature"
+      }
+    },
     "button.reregister": {
-      "title": { "en": "Reconnect live status" },
-      "desc": { "en": "Registers a new push connection with Cookidoo remote monitoring." },
+      "title": {
+        "en": "Reconnect live status"
+      },
+      "desc": {
+        "en": "Registers a new push connection with Cookidoo remote monitoring."
+      },
       "maintenanceAction": true
     }
   },
@@ -30,24 +44,92 @@
     "xlarge": "/drivers/thermomix/assets/images/xlarge.jpg"
   },
   "pair": [
-    { "id": "list_devices", "template": "list_devices", "navigation": { "next": "add_devices" } },
-    { "id": "add_devices", "template": "add_devices" }
+    {
+      "id": "start"
+    },
+    {
+      "id": "locale",
+      "navigation": {
+        "next": "login_credentials"
+      }
+    },
+    {
+      "id": "login_credentials",
+      "template": "login_credentials",
+      "options": {
+        "usernameLabel": {
+          "en": "Cookidoo email"
+        },
+        "usernamePlaceholder": {
+          "en": "you@example.com"
+        }
+      },
+      "navigation": {
+        "prev": "locale",
+        "next": "list_devices"
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
   ],
   "settings": [
     {
       "type": "group",
-      "label": { "en": "Monitoring" },
+      "label": {
+        "en": "Monitoring"
+      },
       "children": [
-        { "id": "almost_done_minutes", "type": "number", "label": { "en": "\"Almost done\" threshold" }, "value": 5, "min": 1, "max": 60, "units": { "en": "min" } },
-        { "id": "done_alarm_minutes", "type": "number", "label": { "en": "Clear finished alarm after" }, "value": 10, "min": 1, "max": 240, "units": { "en": "min" } }
+        {
+          "id": "almost_done_minutes",
+          "type": "number",
+          "label": {
+            "en": "\"Almost done\" threshold"
+          },
+          "value": 5,
+          "min": 1,
+          "max": 60,
+          "units": {
+            "en": "min"
+          }
+        },
+        {
+          "id": "done_alarm_minutes",
+          "type": "number",
+          "label": {
+            "en": "Clear finished alarm after"
+          },
+          "value": 10,
+          "min": 1,
+          "max": 240,
+          "units": {
+            "en": "min"
+          }
+        }
       ]
     },
     {
       "type": "group",
-      "label": { "en": "Status" },
+      "label": {
+        "en": "Status"
+      },
       "children": [
-        { "id": "status_model", "type": "label", "label": { "en": "Model" }, "value": "" },
-        { "id": "status_push", "type": "label", "label": { "en": "Push" }, "value": "" }
+        {
+          "id": "status_push",
+          "type": "label",
+          "label": {
+            "en": "Push"
+          },
+          "value": ""
+        }
       ]
     }
   ]

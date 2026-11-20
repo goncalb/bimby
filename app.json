@@ -48,6 +48,22 @@
       "method": "GET",
       "path": "/status"
     },
+    "getLocalizations": {
+      "method": "GET",
+      "path": "/localizations"
+    },
+    "login": {
+      "method": "POST",
+      "path": "/account/login"
+    },
+    "logout": {
+      "method": "POST",
+      "path": "/account/logout"
+    },
+    "setPrefs": {
+      "method": "PUT",
+      "path": "/prefs"
+    },
     "getShopping": {
       "method": "GET",
       "path": "/shopping"
@@ -88,6 +104,24 @@
   "flow": {
     "triggers": [
       {
+        "id": "auth_problem",
+        "title": {
+          "en": "Cookidoo sign-in failed"
+        },
+        "hint": {
+          "en": "Sign in again from the app settings page."
+        },
+        "tokens": [
+          {
+            "name": "error",
+            "type": "string",
+            "title": {
+              "en": "Error"
+            }
+          }
+        ]
+      },
+      {
         "id": "item_added",
         "title": {
           "en": "An item was added to the shopping list"
@@ -117,13 +151,6 @@
             },
             "example": 9
           }
-        ],
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
         ]
       },
       {
@@ -148,25 +175,27 @@
             },
             "example": 8
           }
-        ],
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
         ]
       },
       {
         "id": "list_empty",
         "title": {
           "en": "The shopping list became empty"
+        }
+      },
+      {
+        "id": "meal_plan_changed",
+        "title": {
+          "en": "The meal plan changed"
         },
-        "args": [
+        "tokens": [
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
+            "name": "summary",
+            "type": "string",
+            "title": {
+              "en": "Week summary"
+            },
+            "example": "2026-11-20: Mushroom risotto"
           }
         ]
       },
@@ -176,7 +205,7 @@
           "en": "Meal planned for today (at the set time)"
         },
         "hint": {
-          "en": "Fires once a day at the time set in the device settings, if a meal is planned."
+          "en": "Fires once a day at the time set in the app settings, if a meal is planned."
         },
         "tokens": [
           {
@@ -202,42 +231,15 @@
             },
             "example": "Lentil soup"
           }
-        ],
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
-        ]
-      },
-      {
-        "id": "meal_plan_changed",
-        "title": {
-          "en": "The meal plan changed"
-        },
-        "tokens": [
-          {
-            "name": "summary",
-            "type": "string",
-            "title": {
-              "en": "Week summary"
-            },
-            "example": "Mon: Lentil soup, Thu: Mushroom risotto"
-          }
-        ],
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
         ]
       },
       {
         "id": "subscription_ending",
         "title": {
-          "en": "Subscription ends within the warning period"
+          "en": "Cookidoo subscription ends soon"
+        },
+        "hint": {
+          "en": "Fires once a day within the warning period set in the app settings."
         },
         "tokens": [
           {
@@ -255,13 +257,6 @@
               "en": "Days left"
             },
             "example": 14
-          }
-        ],
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
           }
         ]
       },
@@ -483,11 +478,6 @@
         },
         "args": [
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
             "type": "text",
             "name": "item",
             "placeholder": {
@@ -505,11 +495,6 @@
           "en": "Shopping list !{{has|doesn't have}} more than [[count]] items left"
         },
         "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
           {
             "type": "number",
             "name": "count",
@@ -531,11 +516,6 @@
         },
         "args": [
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
             "type": "dropdown",
             "name": "when",
             "values": [
@@ -556,19 +536,20 @@
         ]
       },
       {
+        "id": "signed_in",
+        "title": {
+          "en": "Cookidoo !{{is|isn't}} signed in"
+        }
+      },
+      {
         "id": "subscription_is",
         "title": {
-          "en": "Subscription !{{is|isn't}}…"
+          "en": "Cookidoo subscription !{{is|isn't}}…"
         },
         "titleFormatted": {
-          "en": "Subscription !{{is|isn't}} [[type]]"
+          "en": "Cookidoo subscription !{{is|isn't}} [[type]]"
         },
         "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
           {
             "type": "dropdown",
             "name": "type",
@@ -645,61 +626,10 @@
         },
         "args": [
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
             "type": "text",
             "name": "item",
             "placeholder": {
               "en": "Coffee beans"
-            }
-          }
-        ]
-      },
-      {
-        "id": "check_item",
-        "title": {
-          "en": "Check off an item"
-        },
-        "titleFormatted": {
-          "en": "Check off [[item]]"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
-            "type": "autocomplete",
-            "name": "item",
-            "placeholder": {
-              "en": "Search the list"
-            }
-          }
-        ]
-      },
-      {
-        "id": "remove_item",
-        "title": {
-          "en": "Remove an additional purchase"
-        },
-        "titleFormatted": {
-          "en": "Remove [[item]]"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
-            "type": "autocomplete",
-            "name": "item",
-            "placeholder": {
-              "en": "Search additional purchases"
             }
           }
         ]
@@ -714,11 +644,6 @@
         },
         "args": [
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
             "type": "autocomplete",
             "name": "recipe",
             "placeholder": {
@@ -728,54 +653,19 @@
         ]
       },
       {
-        "id": "remove_recipe_ingredients",
+        "id": "check_item",
         "title": {
-          "en": "Remove a recipe from the list"
+          "en": "Check off an item"
         },
         "titleFormatted": {
-          "en": "Remove [[recipe]] from the list"
+          "en": "Check off [[item]]"
         },
         "args": [
           {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
             "type": "autocomplete",
-            "name": "recipe",
+            "name": "item",
             "placeholder": {
-              "en": "Recipe on the list"
-            }
-          }
-        ]
-      },
-      {
-        "id": "plan_recipe",
-        "title": {
-          "en": "Plan a recipe"
-        },
-        "titleFormatted": {
-          "en": "Plan [[recipe]] on [[day]]"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
-          {
-            "type": "autocomplete",
-            "name": "recipe",
-            "placeholder": {
-              "en": "Recipe ID or a recipe from your plan"
-            }
-          },
-          {
-            "type": "date",
-            "name": "day",
-            "placeholder": {
-              "en": "Day"
+              "en": "Search the list"
             }
           }
         ]
@@ -784,27 +674,7 @@
         "id": "clear_list",
         "title": {
           "en": "Clear the shopping list"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
-        ]
-      },
-      {
-        "id": "sync_now",
-        "title": {
-          "en": "Sync now"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
-        ]
+        }
       },
       {
         "id": "get_list_text",
@@ -829,13 +699,6 @@
             },
             "example": 9
           }
-        ],
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          }
         ]
       },
       {
@@ -848,11 +711,6 @@
         },
         "advanced": true,
         "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=cookidoo"
-          },
           {
             "type": "dropdown",
             "name": "when",
@@ -889,220 +747,77 @@
             }
           }
         ]
+      },
+      {
+        "id": "plan_recipe",
+        "title": {
+          "en": "Plan a recipe"
+        },
+        "titleFormatted": {
+          "en": "Plan [[recipe]] on [[day]]"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "recipe",
+            "placeholder": {
+              "en": "Recipe ID or a recipe from your plan"
+            }
+          },
+          {
+            "type": "date",
+            "name": "day",
+            "placeholder": {
+              "en": "Day"
+            }
+          }
+        ]
+      },
+      {
+        "id": "remove_item",
+        "title": {
+          "en": "Remove an additional purchase"
+        },
+        "titleFormatted": {
+          "en": "Remove [[item]]"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "item",
+            "placeholder": {
+              "en": "Search additional purchases"
+            }
+          }
+        ]
+      },
+      {
+        "id": "remove_recipe_ingredients",
+        "title": {
+          "en": "Remove a recipe from the list"
+        },
+        "titleFormatted": {
+          "en": "Remove [[recipe]] from the list"
+        },
+        "args": [
+          {
+            "type": "autocomplete",
+            "name": "recipe",
+            "placeholder": {
+              "en": "Recipe on the list"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sync_now",
+        "title": {
+          "en": "Sync Cookidoo now"
+        }
       }
     ]
   },
   "drivers": [
-    {
-      "name": {
-        "en": "Cookidoo account"
-      },
-      "class": "other",
-      "platforms": [
-        "local"
-      ],
-      "connectivity": [
-        "cloud"
-      ],
-      "capabilities": [
-        "cookidoo_list_remaining",
-        "cookidoo_additional_count",
-        "cookidoo_recipes_on_list",
-        "cookidoo_meal_today",
-        "cookidoo_meal_tomorrow",
-        "cookidoo_meals_week",
-        "cookidoo_subscription",
-        "cookidoo_subscription_days",
-        "alarm_cookidoo_auth",
-        "button.sync",
-        "button.clear_list"
-      ],
-      "capabilitiesOptions": {
-        "button.sync": {
-          "title": {
-            "en": "Sync now"
-          }
-        },
-        "button.clear_list": {
-          "title": {
-            "en": "Clear shopping list"
-          }
-        }
-      },
-      "images": {
-        "small": "/drivers/cookidoo/assets/images/small.jpg",
-        "large": "/drivers/cookidoo/assets/images/large.jpg",
-        "xlarge": "/drivers/cookidoo/assets/images/xlarge.jpg"
-      },
-      "pair": [
-        {
-          "id": "locale",
-          "navigation": {
-            "next": "login_credentials"
-          }
-        },
-        {
-          "id": "login_credentials",
-          "template": "login_credentials",
-          "options": {
-            "usernameLabel": {
-              "en": "Cookidoo email"
-            },
-            "usernamePlaceholder": {
-              "en": "you@example.com"
-            }
-          },
-          "navigation": {
-            "prev": "locale",
-            "next": "list_devices"
-          }
-        },
-        {
-          "id": "list_devices",
-          "template": "list_devices",
-          "navigation": {
-            "next": "add_devices"
-          }
-        },
-        {
-          "id": "add_devices",
-          "template": "add_devices"
-        }
-      ],
-      "repair": [
-        {
-          "id": "login_credentials",
-          "template": "login_credentials"
-        }
-      ],
-      "settings": [
-        {
-          "type": "group",
-          "label": {
-            "en": "Sync"
-          },
-          "children": [
-            {
-              "id": "poll_interval",
-              "type": "number",
-              "label": {
-                "en": "Poll interval"
-              },
-              "value": 90,
-              "min": 30,
-              "max": 600,
-              "units": {
-                "en": "s"
-              }
-            },
-            {
-              "id": "meal_trigger_time",
-              "type": "text",
-              "label": {
-                "en": "\"Meal planned for today\" time"
-              },
-              "value": "07:30",
-              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
-              "hint": {
-                "en": "HH:MM, when the daily meal trigger fires."
-              }
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": {
-            "en": "Shopping list"
-          },
-          "children": [
-            {
-              "id": "list_separator",
-              "type": "dropdown",
-              "label": {
-                "en": "List text separator"
-              },
-              "value": "comma",
-              "values": [
-                {
-                  "id": "comma",
-                  "label": {
-                    "en": "Comma"
-                  }
-                },
-                {
-                  "id": "newline",
-                  "label": {
-                    "en": "New line"
-                  }
-                }
-              ]
-            },
-            {
-              "id": "list_include_qty",
-              "type": "checkbox",
-              "label": {
-                "en": "Include quantities in list text"
-              },
-              "value": false
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": {
-            "en": "Notifications"
-          },
-          "children": [
-            {
-              "id": "subscription_warn_days",
-              "type": "number",
-              "label": {
-                "en": "Warn before subscription ends"
-              },
-              "value": 14,
-              "min": 1,
-              "max": 90,
-              "units": {
-                "en": "days"
-              }
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": {
-            "en": "Status"
-          },
-          "children": [
-            {
-              "id": "status_account",
-              "type": "label",
-              "label": {
-                "en": "Account"
-              },
-              "value": ""
-            },
-            {
-              "id": "status_market",
-              "type": "label",
-              "label": {
-                "en": "Country / language"
-              },
-              "value": ""
-            },
-            {
-              "id": "status_last_sync",
-              "type": "label",
-              "label": {
-                "en": "Last sync"
-              },
-              "value": ""
-            }
-          ]
-        }
-      ],
-      "id": "cookidoo"
-    },
     {
       "name": {
         "en": "Thermomix TM7"
@@ -1149,6 +864,31 @@
         "xlarge": "/drivers/thermomix/assets/images/xlarge.jpg"
       },
       "pair": [
+        {
+          "id": "start"
+        },
+        {
+          "id": "locale",
+          "navigation": {
+            "next": "login_credentials"
+          }
+        },
+        {
+          "id": "login_credentials",
+          "template": "login_credentials",
+          "options": {
+            "usernameLabel": {
+              "en": "Cookidoo email"
+            },
+            "usernamePlaceholder": {
+              "en": "you@example.com"
+            }
+          },
+          "navigation": {
+            "prev": "locale",
+            "next": "list_devices"
+          }
+        },
         {
           "id": "list_devices",
           "template": "list_devices",
@@ -1202,14 +942,6 @@
             "en": "Status"
           },
           "children": [
-            {
-              "id": "status_model",
-              "type": "label",
-              "label": {
-                "en": "Model"
-              },
-              "value": ""
-            },
             {
               "id": "status_push",
               "type": "label",
@@ -1280,22 +1012,6 @@
     }
   },
   "capabilities": {
-    "alarm_cookidoo_auth": {
-      "type": "boolean",
-      "title": {
-        "en": "Sign-in problem"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/alarm_auth.svg",
-      "insightsTitleTrue": {
-        "en": "Sign-in problem"
-      },
-      "insightsTitleFalse": {
-        "en": "Signed in"
-      }
-    },
     "alarm_thermomix_attention": {
       "type": "boolean",
       "title": {
@@ -1328,122 +1044,6 @@
       },
       "insightsTitleFalse": {
         "en": "Not finished"
-      }
-    },
-    "cookidoo_additional_count": {
-      "type": "number",
-      "title": {
-        "en": "Additional purchases"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/additional_count.svg",
-      "decimals": 0,
-      "insights": true
-    },
-    "cookidoo_list_remaining": {
-      "type": "number",
-      "title": {
-        "en": "Shopping list left"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/list_remaining.svg",
-      "decimals": 0,
-      "insights": true
-    },
-    "cookidoo_meal_today": {
-      "type": "string",
-      "title": {
-        "en": "Meal today"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/meal_today.svg"
-    },
-    "cookidoo_meal_tomorrow": {
-      "type": "string",
-      "title": {
-        "en": "Meal tomorrow"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/meal_today.svg"
-    },
-    "cookidoo_meals_week": {
-      "type": "number",
-      "title": {
-        "en": "Meals this week"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/meals_week.svg",
-      "decimals": 0
-    },
-    "cookidoo_recipes_on_list": {
-      "type": "number",
-      "title": {
-        "en": "Recipes on list"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/recipes_on_list.svg",
-      "decimals": 0
-    },
-    "cookidoo_subscription": {
-      "type": "enum",
-      "title": {
-        "en": "Subscription"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/subscription.svg",
-      "values": [
-        {
-          "id": "premium",
-          "title": {
-            "en": "Premium"
-          }
-        },
-        {
-          "id": "trial",
-          "title": {
-            "en": "Trial"
-          }
-        },
-        {
-          "id": "free",
-          "title": {
-            "en": "Free"
-          }
-        },
-        {
-          "id": "unknown",
-          "title": {
-            "en": "Unknown"
-          }
-        }
-      ]
-    },
-    "cookidoo_subscription_days": {
-      "type": "number",
-      "title": {
-        "en": "Subscription days left"
-      },
-      "getable": true,
-      "setable": false,
-      "uiComponent": "sensor",
-      "icon": "/assets/capabilities/subscription.svg",
-      "decimals": 0,
-      "units": {
-        "en": "days"
       }
     },
     "thermomix_message": {

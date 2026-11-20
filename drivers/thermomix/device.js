@@ -15,37 +15,14 @@ class ThermomixDevice extends Homey.Device {
     this.lastMessage = null;
 
     if (this.getCapabilityValue('thermomix_state') === null) {
-      await this.setCapabilityValue('thermomix_state', 'idle').catch(this.error);
+      this.setCapabilityValue('thermomix_state', 'idle').catch(this.error);
     }
     this.registerCapabilityListener('button.reregister', async () => {
-      const account = this.account();
-      if (!account) throw new Error('Cookidoo account device not found');
       this.setPushStatus('Reconnecting…');
-      await account.startMonitoring({ fresh: true });
+      await this.homey.app.cookidoo.startMonitoring({ fresh: true });
     });
 
-    if (this.getStoreValue('model') !== 'TM7') {
-      this.setPushStatus('Live status needs a TM7');
-      await this.setCapabilityValue('thermomix_online', false).catch(this.error);
-      return;
-    }
-
-    this.homey.setTimeout(() => this.attach(), 2000); // let the account device init first
-  }
-
-  account() {
-    return this.homey.drivers.getDriver('cookidoo').getDevices()
-      .find((d) => d.getData().id === this.getStoreValue('accountId')) || null;
-  }
-
-  attach() {
-    const account = this.account();
-    if (!account) {
-      this.setUnavailable('Cookidoo account device was removed').catch(this.error);
-      return;
-    }
-    this.setPushStatus('Connecting…');
-    account.attachThermomix(this);
+    this.homey.app.cookidoo.attachThermomix(this);
   }
 
   setPushStatus(text) {
@@ -54,7 +31,8 @@ class ThermomixDevice extends Homey.Device {
 
   /** Accepts pushes for this appliance (learns its RMI device id on first push). */
   onActivity(a) {
-    const known = this.getStoreValue('rmiDeviceId');
+    const id = this.getData().id;
+    const known = id.includes('|') ? this.getStoreValue('rmiDeviceId') : id;
     if (known && a.deviceId && a.deviceId !== known) return;
     if (!known && a.deviceId) this.setStoreValue('rmiDeviceId', a.deviceId).catch(this.error);
     this.handle(a).catch(this.error);
@@ -118,8 +96,7 @@ class ThermomixDevice extends Homey.Device {
   }
 
   onDeleted() {
-    const account = this.account();
-    if (account) account.detachThermomix(this);
+    this.homey.app.cookidoo.detachThermomix(this);
   }
 
   onUninit() {

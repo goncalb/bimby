@@ -1,0 +1,18 @@
+{
+  "id": "add_recipe_ingredients",
+  "title": {
+    "en": "Add a recipe's ingredients to the list"
+  },
+  "titleFormatted": {
+    "en": "Add ingredients of [[recipe]] to the list"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "recipe",
+      "placeholder": {
+        "en": "Recipe from your plan, or a recipe ID"
+      }
+    }
+  ]
+}

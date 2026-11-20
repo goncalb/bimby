@@ -1,0 +1,18 @@
+{
+  "id": "item_on_list",
+  "title": {
+    "en": "Item !{{is|isn't}} on the shopping list"
+  },
+  "titleFormatted": {
+    "en": "[[item]] !{{is|isn't}} on the shopping list"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "item",
+      "placeholder": {
+        "en": "Coffee"
+      }
+    }
+  ]
+}

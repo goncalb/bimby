@@ -1,0 +1,18 @@
+{
+  "id": "check_item",
+  "title": {
+    "en": "Check off an item"
+  },
+  "titleFormatted": {
+    "en": "Check off [[item]]"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "item",
+      "placeholder": {
+        "en": "Search the list"
+      }
+    }
+  ]
+}

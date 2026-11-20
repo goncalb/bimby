@@ -1,0 +1,24 @@
+{
+  "id": "item_checked",
+  "title": {
+    "en": "An item was checked off"
+  },
+  "tokens": [
+    {
+      "name": "item",
+      "type": "string",
+      "title": {
+        "en": "Item"
+      },
+      "example": "Onion"
+    },
+    {
+      "name": "remaining",
+      "type": "number",
+      "title": {
+        "en": "Items left"
+      },
+      "example": 8
+    }
+  ]
+}

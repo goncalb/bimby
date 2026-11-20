@@ -1,0 +1,47 @@
+{
+  "id": "get_meal",
+  "title": {
+    "en": "Get the planned meal"
+  },
+  "titleFormatted": {
+    "en": "Get the planned meal for [[when]]"
+  },
+  "advanced": true,
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "when",
+      "values": [
+        {
+          "id": "today",
+          "label": {
+            "en": "today"
+          }
+        },
+        {
+          "id": "tomorrow",
+          "label": {
+            "en": "tomorrow"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "recipe",
+      "type": "string",
+      "title": {
+        "en": "Recipe"
+      },
+      "example": "Mushroom risotto"
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Recipe link"
+      }
+    }
+  ]
+}

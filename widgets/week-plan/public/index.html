@@ -22,7 +22,7 @@
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     function render(week) {
       const today = new Date().toISOString().slice(0, 10);
-      document.getElementById('days').innerHTML = week.slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short' }))}</b>`
+      document.getElementById('days').innerHTML = week.filter((d) => d.day >= today).slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short' }))}</b>`
         + `<span class="${d.recipes.length ? '' : 'muted'}">${d.recipes.length ? esc(d.recipes.map((r) => r.name).join(' + ')) : '—'}</span></div>`).join('');
     }
     function onHomeyReady(Homey) {

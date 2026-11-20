@@ -1,0 +1,18 @@
+{
+  "id": "remove_item",
+  "title": {
+    "en": "Remove an additional purchase"
+  },
+  "titleFormatted": {
+    "en": "Remove [[item]]"
+  },
+  "args": [
+    {
+      "type": "autocomplete",
+      "name": "item",
+      "placeholder": {
+        "en": "Search additional purchases"
+      }
+    }
+  ]
+}

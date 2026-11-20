@@ -1,0 +1,20 @@
+{
+  "id": "list_more_than",
+  "title": {
+    "en": "Shopping list !{{has|doesn't have}} more than…"
+  },
+  "titleFormatted": {
+    "en": "Shopping list !{{has|doesn't have}} more than [[count]] items left"
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "count",
+      "min": 0,
+      "step": 1,
+      "placeholder": {
+        "en": "10"
+      }
+    }
+  ]
+}

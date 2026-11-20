@@ -1,0 +1,18 @@
+{
+  "id": "add_item",
+  "title": {
+    "en": "Add to additional purchases"
+  },
+  "titleFormatted": {
+    "en": "Add [[item]] to additional purchases"
+  },
+  "args": [
+    {
+      "type": "text",
+      "name": "item",
+      "placeholder": {
+        "en": "Coffee beans"
+      }
+    }
+  ]
+}

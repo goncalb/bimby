@@ -1,0 +1,27 @@
+{
+  "id": "subscription_ending",
+  "title": {
+    "en": "Cookidoo subscription ends soon"
+  },
+  "hint": {
+    "en": "Fires once a day within the warning period set in the app settings."
+  },
+  "tokens": [
+    {
+      "name": "type",
+      "type": "string",
+      "title": {
+        "en": "Subscription"
+      },
+      "example": "premium"
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "title": {
+        "en": "Days left"
+      },
+      "example": 14
+    }
+  ]
+}

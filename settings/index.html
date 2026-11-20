@@ -12,13 +12,15 @@
     .panel { display: none; } .panel.active { display: block; }
     .card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
     .hero { background: #E6F4EC; border: 0; }
-    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin: 14px 0 6px; }
+    .card .eyebrow { margin-top: 0; }
     .big { font-size: 22px; font-weight: 700; margin: 4px 0; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .muted { color: var(--muted); font-size: 13px; }
     .row { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid #ECEEF1; }
     .row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); }
     .row.owned span { color: #8A9099; text-decoration: line-through; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; min-height: 36px; align-items: center; border-bottom: 1px solid #ECEEF1; font-size: 14px; }
     .day { display: flex; gap: 12px; align-items: center; min-height: 46px; padding: 0 10px; border-radius: 12px; background: #F7F8FA; margin-bottom: 6px; }
     .day.today { background: #E6F4EC; }
     .day b { width: 92px; font-size: 13px; color: var(--muted); }
@@ -26,6 +28,9 @@
     .add { display: flex; gap: 8px; margin-top: 12px; }
     .add input { flex: 1; min-height: 44px; }
     .alert { background: #FDE7E5; color: #8A1C12; border-radius: 12px; padding: 12px; margin-bottom: 10px; display: none; }
+    .signedout .needs-account { display: none; }
+    .hidden { display: none; }
+    .btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -34,13 +39,13 @@
     <p class="homey-subtitle" id="subtitle">Loading…</p>
   </header>
 
-  <div class="alert" id="authAlert">Sign-in failed. Open the Cookidoo account device and use Repair to sign in again.</div>
+  <div class="alert" id="authAlert">Cookidoo sign-in failed. Open the Account tab and sign in again.</div>
 
   <div class="tabs" role="tablist" id="tabs">
-    <button class="tab" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-    <button class="tab" role="tab" data-tab="list" aria-selected="false">Shopping list</button>
-    <button class="tab" role="tab" data-tab="week" aria-selected="false">Week</button>
-    <button class="tab" role="tab" data-tab="thermomix" aria-selected="false">Thermomix</button>
+    <button class="tab needs-account" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button class="tab needs-account" role="tab" data-tab="list" aria-selected="false">Shopping list</button>
+    <button class="tab needs-account" role="tab" data-tab="week" aria-selected="false">Week</button>
+    <button class="tab needs-account" role="tab" data-tab="thermomix" aria-selected="false">Thermomix</button>
     <button class="tab" role="tab" data-tab="account" aria-selected="false">Account</button>
   </div>
 
@@ -61,7 +66,7 @@
   <section class="panel" id="list">
     <div id="listBody"></div>
     <div class="add">
-      <label for="newItem" class="homey-form-label" style="position:absolute;left:-9999px">New item</label>
+      <label for="newItem" style="position:absolute;left:-9999px">New item</label>
       <input id="newItem" class="homey-form-input" placeholder="Add item…">
       <button class="homey-button-primary" id="addBtn">Add</button>
     </div>
@@ -73,15 +78,79 @@
   <section class="panel" id="thermomix"><div id="tmBody"></div></section>
 
   <section class="panel" id="account">
-    <div class="card">
-      <div class="eyebrow">Account</div>
-      <div id="accountInfo" class="muted">—</div>
+    <!-- Signed in -->
+    <div id="accountIn" class="hidden">
+      <div class="card">
+        <div class="eyebrow">Signed in</div>
+        <div class="kv"><span>Email</span><span id="accEmail"></span></div>
+        <div class="kv"><span>Country · language</span><span id="accMarket"></span></div>
+        <div class="kv"><span>Last sync</span><span id="accSync"></span></div>
+      </div>
+      <div class="eyebrow">Machines on this account</div>
+      <div class="card" id="machines"></div>
+      <div class="btns">
+        <button class="homey-button-secondary-full" id="reloginBtn">Sign in again</button>
+        <button class="homey-button-danger-full" id="logoutBtn">Log out</button>
+      </div>
     </div>
-    <div class="grid">
-      <button class="homey-button-secondary-full" id="syncBtn">Sync now</button>
-      <button class="homey-button-secondary-full" id="pushBtn">Reconnect live status</button>
+
+    <!-- Sign-in form (signed out, or "sign in again") -->
+    <div id="loginForm" class="hidden">
+      <p class="muted" id="loginIntro">Sign in once here, or while adding a Thermomix. Every device and flow card uses this account.</p>
+      <fieldset class="homey-form-fieldset">
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="country">Country</label>
+          <select class="homey-form-select" id="country"></select>
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="language">Language</label>
+          <select class="homey-form-select" id="language"></select>
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="email">Cookidoo email</label>
+          <input class="homey-form-input" id="email" type="email" autocomplete="username">
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="password">Password</label>
+          <input class="homey-form-input" id="password" type="password" autocomplete="current-password">
+        </div>
+      </fieldset>
+      <button class="homey-button-primary-full" id="loginBtn">Sign in</button>
+      <button class="homey-button-transparent-full hidden" id="cancelLogin">Cancel</button>
     </div>
-    <p class="eyebrow" style="margin-top:16px">Diagnostics</p>
+
+    <div class="needs-account">
+      <div class="eyebrow">Preferences</div>
+      <fieldset class="homey-form-fieldset">
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="pPoll">Poll interval (seconds)</label>
+          <input class="homey-form-input" id="pPoll" type="number" min="30" max="600">
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="pMeal">“Meal planned for today” time</label>
+          <input class="homey-form-input" id="pMeal" type="time">
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="pSep">Shopping list text separator</label>
+          <select class="homey-form-select" id="pSep"><option value="comma">Comma</option><option value="newline">New line</option></select>
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-checkbox"><input class="homey-form-checkbox-input" id="pQty" type="checkbox"><span class="homey-form-checkbox-checkmark"></span><span class="homey-form-checkbox-text">Include quantities in the list text</span></label>
+        </div>
+        <div class="homey-form-group">
+          <label class="homey-form-label" for="pWarn">Warn before subscription ends (days)</label>
+          <input class="homey-form-input" id="pWarn" type="number" min="1" max="90">
+        </div>
+      </fieldset>
+      <button class="homey-button-secondary-full" id="prefsBtn">Save preferences</button>
+
+      <div class="btns">
+        <button class="homey-button-secondary-full" id="syncBtn">Sync now</button>
+        <button class="homey-button-secondary-full" id="pushBtn">Reconnect live status</button>
+      </div>
+    </div>
+
+    <div class="eyebrow">Diagnostics</div>
     <div class="log" id="log"></div>
   </section>
 
@@ -89,21 +158,86 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let H;
+    let locs = null;
+    let editingLogin = false;
     const api = (method, path, body) => new Promise((res, rej) => H.api(method, path, body || null, (err, out) => (err ? rej(err) : res(out))));
+    const fail = (err) => H.alert(err && err.message ? err.message : String(err));
 
-    function renderAccount(a) {
-      if (!a) { $('subtitle').textContent = 'Add the Cookidoo account device to get started.'; return; }
-      $('subtitle').textContent = `${a.account} · ${a.market}` + (a.at ? ` · synced ${new Date(a.at).toLocaleTimeString()}` : '');
+    function showTab(name) {
+      document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.tab === name)));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === name));
+    }
+
+    async function fillLocales(country, language) {
+      if (!locs) locs = await api('GET', '/localizations');
+      const byCountry = {};
+      locs.forEach((l) => { (byCountry[l.country_code] = byCountry[l.country_code] || []).push(l.language); });
+      const names = new Intl.DisplayNames([navigator.language || 'en'], { type: 'region' });
+      const label = (c) => { try { return names.of(c.toUpperCase()); } catch (e) { return c; } };
+      if (!$('country').options.length) {
+        Object.keys(byCountry).sort((a, b) => label(a).localeCompare(label(b))).forEach((c) => $('country').add(new Option(label(c), c)));
+        $('country').addEventListener('change', () => fillLang());
+      }
+      const guess = ((navigator.language || '').split('-')[1] || '').toLowerCase();
+      $('country').value = country || (byCountry[guess] ? guess : $('country').value);
+      function fillLang(want) {
+        $('language').innerHTML = '';
+        byCountry[$('country').value].forEach((l) => $('language').add(new Option(l, l)));
+        const exact = want || byCountry[$('country').value].find((l) => l.toLowerCase() === (navigator.language || '').toLowerCase());
+        if (exact) $('language').value = exact;
+      }
+      fillLang(language);
+    }
+
+    function showLogin(account) {
+      editingLogin = true;
+      $('loginForm').classList.remove('hidden');
+      $('accountIn').classList.add('hidden');
+      $('cancelLogin').classList.toggle('hidden', !account.signedIn);
+      if (account.signedIn) $('email').value = account.email;
+      fillLocales(account.country, account.language).catch(fail);
+    }
+
+    function render(s) {
+      const a = s.account;
+      document.body.classList.toggle('signedout', !a.signedIn);
+      if (!a.signedIn) {
+        $('subtitle').textContent = 'Sign in to your Cookidoo account to get started.';
+        $('authAlert').style.display = 'none';
+        showTab('account');
+        showLogin(a);
+        return;
+      }
+      $('subtitle').textContent = `${a.email} · ${a.country.toUpperCase()} · ${a.language}` + (s.at ? ` · synced ${new Date(s.at).toLocaleTimeString()}` : '');
       $('authAlert').style.display = a.authProblem ? 'block' : 'none';
-      $('mealToday').textContent = a.mealToday || '—';
-      $('mealTomorrow').textContent = a.mealTomorrow && a.mealTomorrow !== '—' ? `Tomorrow: ${a.mealTomorrow} · ${a.mealsWeek} meals this week` : `${a.mealsWeek ?? 0} meals this week`;
-      $('remaining').textContent = a.remaining ?? '—';
-      $('additional').textContent = a.additional ?? '—';
-      $('sub').textContent = a.subscription ? a.subscription[0].toUpperCase() + a.subscription.slice(1) : '—';
-      $('subDays').textContent = a.subscriptionDays != null ? `${a.subscriptionDays} days left` : '';
-      $('accountInfo').innerHTML = `${esc(a.account)}<br>${esc(a.market)}<br>Credentials are kept on the account device. Change them with Repair.`;
-      renderList(a.shopping);
-      renderWeek(a.week);
+      if (a.authProblem && !editingLogin) showLogin(a);
+      else if (!editingLogin) {
+        $('loginForm').classList.add('hidden');
+        $('accountIn').classList.remove('hidden');
+      }
+      $('accEmail').textContent = a.email;
+      $('accMarket').textContent = `${a.country.toUpperCase()} · ${a.language}`;
+      $('accSync').textContent = a.lastSync ? new Date(a.lastSync).toLocaleString() : '—';
+      $('machines').innerHTML = (a.machines || []).length
+        ? a.machines.map((m) => `<div class="kv"><span>Thermomix ${esc(m)}</span><span class="muted">${String(m).toUpperCase() === 'TM7' ? 'Live status' : 'No live status'}</span></div>`).join('')
+        : '<span class="muted">No machines paired to this account.</span>';
+
+      $('mealToday').textContent = s.mealToday || '—';
+      $('mealTomorrow').textContent = `${s.mealTomorrow ? `Tomorrow: ${s.mealTomorrow} · ` : ''}${s.mealsWeek} meals in the next 7 days`;
+      $('remaining').textContent = s.remaining;
+      $('additional').textContent = s.additional;
+      $('sub').textContent = s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '—';
+      $('subDays').textContent = s.subscriptionDays != null ? `${s.subscriptionDays} days left` : '';
+      renderList(s.shopping);
+      renderWeek(s.week);
+    }
+
+    function renderPrefs(p) {
+      $('pPoll').value = p.pollInterval;
+      $('pMeal').value = p.mealTriggerTime;
+      $('pSep').value = p.listSeparator;
+      $('pQty').checked = !!p.listIncludeQty;
+      $('pWarn').value = p.subscriptionWarnDays;
     }
 
     function item(i) {
@@ -120,9 +254,9 @@
 
     function renderWeek(week) {
       const today = new Date().toISOString().slice(0, 10);
-      $('weekBody').innerHTML = week.slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' }))}</b>`
+      $('weekBody').innerHTML = week.filter((d) => d.day >= today).slice(0, 7).map((d) => `<div class="day ${d.day === today ? 'today' : ''}"><b>${esc(new Date(d.day).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' }))}</b>`
         + `<span>${d.recipes.length ? d.recipes.map((r) => `<a href="#" data-url="${esc(r.url)}">${esc(r.name)}</a>`).join(' + ') : '<span class="muted">—</span>'}</span></div>`).join('')
-        || '<p class="muted">No plan for this week.</p>';
+        || '<p class="muted">Nothing planned for the coming days.</p>';
     }
 
     function renderThermomix(list) {
@@ -130,38 +264,55 @@
       $('tmShort').textContent = tm ? `${tm.state}${tm.remaining != null && tm.state === 'running' ? ` · ${tm.remaining} min` : ''}` : '—';
       $('tmBody').innerHTML = list.length ? list.map((t) => `<div class="card"><div class="eyebrow">${esc(t.name)} · ${esc(t.push || '')}</div>`
         + `<div class="big">${esc(t.recipe && t.recipe !== '—' ? t.recipe : t.state)}</div>`
-        + `<div class="muted">${esc(t.step || '')} ${t.remaining != null ? `· ${t.remaining} min left` : ''} ${t.temperature != null ? `· ${t.temperature} → ${t.target ?? '—'} °C` : ''}</div>`
+        + `<div class="muted">${esc(t.step && t.step !== '—' ? t.step : '')} ${t.remaining != null ? `· ${t.remaining} min left` : ''} ${t.temperature != null ? `· ${t.temperature} → ${t.target ?? '—'} °C` : ''}</div>`
         + `${t.message && t.message !== '—' ? `<p>${esc(t.message)}</p>` : ''}</div>`).join('')
-        : '<p class="muted">No Thermomix added. Add a “Thermomix TM7” device after the account.</p>';
+        : '<p class="muted">No Thermomix added yet. In Homey, add a device: Cookidoo › Thermomix TM7.</p>';
     }
 
     async function refresh() {
-      const status = await api('GET', '/status');
-      renderAccount(status.account);
-      renderThermomix(status.thermomix);
+      const s = await api('GET', '/status');
+      render(s);
+      renderPrefs(s.prefs);
+      renderThermomix(s.thermomix);
       $('log').textContent = (await api('GET', '/log')).join('\n');
     }
 
     function onHomeyReady(Homey) {
       H = Homey;
-      document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
-        document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === t.dataset.tab));
-      }));
+      document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
       $('listBody').addEventListener('change', (e) => {
-        if (e.target.dataset.id) api('PUT', `/shopping/items/${encodeURIComponent(e.target.dataset.id)}`, { isOwned: e.target.checked }).then(refresh).catch((err) => Homey.alert(err.message));
+        if (e.target.dataset.id) api('PUT', `/shopping/items/${encodeURIComponent(e.target.dataset.id)}`, { isOwned: e.target.checked }).then(refresh).catch(fail);
       });
       $('weekBody').addEventListener('click', (e) => { if (e.target.dataset.url) { e.preventDefault(); Homey.openURL(e.target.dataset.url); } });
       $('addBtn').addEventListener('click', () => {
         const name = $('newItem').value.trim();
-        if (name) api('POST', '/shopping/items', { name }).then(() => { $('newItem').value = ''; return refresh(); }).catch((err) => Homey.alert(err.message));
+        if (name) api('POST', '/shopping/items', { name }).then(() => { $('newItem').value = ''; return refresh(); }).catch(fail);
       });
       $('clearBtn').addEventListener('click', () => Homey.confirm('Clear the whole shopping list?', 'warning', (err, ok) => {
-        if (ok) api('DELETE', '/shopping').then(refresh).catch((e) => Homey.alert(e.message));
+        if (ok) api('DELETE', '/shopping').then(refresh).catch(fail);
       }));
-      $('syncBtn').addEventListener('click', () => api('POST', '/sync').then(refresh).catch((e) => Homey.alert(e.message)));
-      $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(refresh).catch((e) => Homey.alert(e.message)));
-      Homey.on('cookidoo.update', (a) => renderAccount(a));
+
+      $('loginBtn').addEventListener('click', () => {
+        $('loginBtn').disabled = true;
+        $('loginBtn').textContent = 'Signing in…';
+        api('POST', '/account/login', {
+          email: $('email').value.trim(), password: $('password').value, country_code: $('country').value, language: $('language').value,
+        }).then(() => { $('password').value = ''; editingLogin = false; showTab('overview'); return refresh(); })
+          .catch(fail)
+          .finally(() => { $('loginBtn').disabled = false; $('loginBtn').textContent = 'Sign in'; });
+      });
+      $('reloginBtn').addEventListener('click', () => api('GET', '/status').then((s) => showLogin(s.account)).catch(fail));
+      $('cancelLogin').addEventListener('click', () => { editingLogin = false; $('loginForm').classList.add('hidden'); $('accountIn').classList.remove('hidden'); });
+      $('logoutBtn').addEventListener('click', () => Homey.confirm('Log out of Cookidoo? Your Thermomix devices stay in Homey but stop updating until you sign in again.', 'warning', (err, ok) => {
+        if (ok) api('POST', '/account/logout').then(refresh).catch(fail);
+      }));
+      $('prefsBtn').addEventListener('click', () => api('PUT', '/prefs', {
+        pollInterval: $('pPoll').value, mealTriggerTime: $('pMeal').value, listSeparator: $('pSep').value, listIncludeQty: $('pQty').checked, subscriptionWarnDays: $('pWarn').value,
+      }).then((p) => { renderPrefs(p); Homey.alert('Preferences saved'); }).catch(fail));
+      $('syncBtn').addEventListener('click', () => api('POST', '/sync').then(refresh).catch(fail));
+      $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(refresh).catch(fail));
+
+      Homey.on('cookidoo.update', (s) => render(s));
       Homey.on('thermomix.update', () => api('GET', '/thermomix').then(renderThermomix));
 
       refresh().catch((err) => { $('subtitle').textContent = err.message || String(err); }).finally(() => Homey.ready());

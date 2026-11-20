@@ -1,0 +1,29 @@
+{
+  "id": "meal_planned",
+  "title": {
+    "en": "A meal !{{is|isn't}} planned"
+  },
+  "titleFormatted": {
+    "en": "A meal !{{is|isn't}} planned for [[when]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "when",
+      "values": [
+        {
+          "id": "today",
+          "label": {
+            "en": "today"
+          }
+        },
+        {
+          "id": "tomorrow",
+          "label": {
+            "en": "tomorrow"
+          }
+        }
+      ]
+    }
+  ]
+}

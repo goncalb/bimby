@@ -1,0 +1,34 @@
+{
+  "id": "meal_today",
+  "title": {
+    "en": "Meal planned for today (at the set time)"
+  },
+  "hint": {
+    "en": "Fires once a day at the time set in the app settings, if a meal is planned."
+  },
+  "tokens": [
+    {
+      "name": "recipe",
+      "type": "string",
+      "title": {
+        "en": "Recipe"
+      },
+      "example": "Mushroom risotto"
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "title": {
+        "en": "Recipe link"
+      }
+    },
+    {
+      "name": "tomorrow",
+      "type": "string",
+      "title": {
+        "en": "Tomorrow's recipe"
+      },
+      "example": "Lentil soup"
+    }
+  ]
+}

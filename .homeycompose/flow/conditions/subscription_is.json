@@ -1,0 +1,35 @@
+{
+  "id": "subscription_is",
+  "title": {
+    "en": "Cookidoo subscription !{{is|isn't}}…"
+  },
+  "titleFormatted": {
+    "en": "Cookidoo subscription !{{is|isn't}} [[type]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "type",
+      "values": [
+        {
+          "id": "premium",
+          "label": {
+            "en": "Premium"
+          }
+        },
+        {
+          "id": "trial",
+          "label": {
+            "en": "Trial"
+          }
+        },
+        {
+          "id": "free",
+          "label": {
+            "en": "Free"
+          }
+        }
+      ]
+    }
+  ]
+}

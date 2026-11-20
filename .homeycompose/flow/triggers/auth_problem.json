@@ -1,0 +1,18 @@
+{
+  "id": "auth_problem",
+  "title": {
+    "en": "Cookidoo sign-in failed"
+  },
+  "hint": {
+    "en": "Sign in again from the app settings page."
+  },
+  "tokens": [
+    {
+      "name": "error",
+      "type": "string",
+      "title": {
+        "en": "Error"
+      }
+    }
+  ]
+}

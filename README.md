@@ -32,11 +32,12 @@ App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) ·
 
 | Area | Features |
 |---|---|
-| Shopping list | Items left and additional purchases as device values. Triggers when items are added or checked off, or when the list becomes empty. Add, check off and remove items, add or remove a recipe's ingredients, clear the list, read the list as text (Advanced Flow). |
-| Meal plan | Today's and tomorrow's meal, meals this week. A daily "meal planned for today" trigger at a time you choose, a trigger when the plan changes, and an action to plan a recipe on a day. |
+| Account | One Cookidoo sign-in per Homey, owned by the app (not a device). Sign in while adding a Thermomix or from the app settings page; sign in again or log out there. |
+| Shopping list | App-level flow cards and global tokens. Triggers when items are added or checked off, or when the list becomes empty. Add, check off and remove items, add or remove a recipe's ingredients, clear the list, read the list as text (Advanced Flow). |
+| Meal plan | Today's and tomorrow's meal, meals in the next 7 days. A daily "meal planned for today" trigger at a time you choose, a trigger when the plan changes, and an action to plan a recipe on a day. |
 | Subscription | Type (premium / trial / free) and days left, with a warning trigger. |
-| Thermomix TM7 | Live status pushed from the machine: cooking started, paused, resumed or finished, step changed, almost done, appliance messages. Each comes with tokens for flows. |
-| Homey UI | A tabbed app settings page (overview, shopping list, week, Thermomix, account and diagnostics) and three dashboard widgets. |
+| Thermomix TM7 | One device per TM7. Live status pushed from the machine: cooking started, paused, resumed or finished, step changed, almost done, appliance messages. Each comes with tokens for flows. |
+| Homey UI | A tabbed app settings page (overview, shopping list, week, Thermomix, account) and three dashboard widgets. |
 
 Example flows:
 - *Thermomix: almost done* → preheat the oven / flash the kitchen lights.
@@ -48,16 +49,16 @@ Example flows:
 ## How it works
 
 ```
-                 ┌───────────── Homey Pro ─────────────────────────────┐
- Cookidoo cloud  │  drivers/cookidoo (account device)                  │
-  (REST, OAuth2) │   ├─ CookidooClient ── poll every 90 s ──► values,  │
-◄────────────────┼───┤                                         triggers │
-                 │   └─ RemoteMonitoring (FCM push receiver)            │
- Firebase (FCM)  │          │ cook-state messages                       │
-─────────────────┼──────────┘                                           │
-                 │  drivers/thermomix (TM7 device) ◄── activity events  │
-                 │  settings/ (tabbed page) · widgets/ · api.js         │
-                 └─────────────────────────────────────────────────────┘
+                 ┌───────────── Homey Pro ──────────────────────────────┐
+ Cookidoo cloud  │  app.js → lib/CookidooAccount (one account per Homey) │
+  (REST, OAuth2) │   ├─ CookidooClient ── poll every 90 s ──► app flow   │
+◄────────────────┼───┤                         cards + global tokens     │
+                 │   └─ RemoteMonitoring (FCM push receiver)             │
+ Firebase (FCM)  │          │ cook-state messages                        │
+─────────────────┼──────────┘                                            │
+                 │  drivers/thermomix (one device per TM7) ◄── activity  │
+                 │  settings/ (tabbed page) · widgets/ · api.js          │
+                 └──────────────────────────────────────────────────────┘
 ```
 
 - **Login:** OAuth2 authorization code with PKCE against Vorwerk's CIAM. The client signs in with your email and password, captures the code from the `com.vorwerk.cookidoo://code-grant` redirect, then exchanges it for tokens. Access tokens last about 12 h and are refreshed automatically. If a refresh fails, the stored password is used to sign in again. The client id and redirect URI are the public identifiers of the Cookidoo Android app, so no client secret is involved.
@@ -67,23 +68,14 @@ Example flows:
 
 ## Devices and capabilities
 
-Homey draws the device pages itself from these capabilities. Every custom capability gets automatic flow cards: `<id>_changed` for number, enum and string, and `<id>_true` / `<id>_false` for booleans.
+There is **one device type: Thermomix TM7**. The Cookidoo account isn't a device; it belongs to the app.
 
-### Cookidoo account (`drivers/cookidoo`)
+**Adding a Thermomix** is one flow: *Add device › Cookidoo › Thermomix TM7*.
+- Not signed in yet → choose country and language, sign in, then pick your TM7.
+- Already signed in (a second machine, or you signed in from the app settings) → it skips straight to the list of machines.
+- Only TM7s are listed, because only the TM7 sends live status. TM5/TM6 on the account are shown, labelled "No live status", in the app settings page.
 
-| Capability | Type | Notes |
-|---|---|---|
-| `cookidoo_list_remaining` | number | Unchecked items (ingredients + additional), Insights on |
-| `cookidoo_additional_count` | number | Unchecked additional purchases, Insights on |
-| `cookidoo_recipes_on_list` | number | Recipes whose ingredients are on the list |
-| `cookidoo_meal_today` / `cookidoo_meal_tomorrow` | string | First recipe planned for the day |
-| `cookidoo_meals_week` | number | Recipes planned in the current week |
-| `cookidoo_subscription` | enum | `premium`, `trial`, `free`, `unknown` |
-| `cookidoo_subscription_days` | number | Days until the subscription ends |
-| `alarm_cookidoo_auth` | boolean | Sign-in problem. Use **Repair** on the device |
-| `button.sync`, `button.clear_list` | button | On the device page |
-
-### Thermomix TM7 (`drivers/thermomix`)
+Homey draws the device page from these capabilities. Every custom capability gets automatic flow cards: `<id>_changed` for number, enum and string, and `<id>_true` / `<id>_false` for booleans.
 
 | Capability | Type | Notes |
 |---|---|---|
@@ -99,11 +91,13 @@ Homey draws the device pages itself from these capabilities. Every custom capabi
 
 There is no `onoff` and no remote control, because Cookidoo doesn't expose any.
 
+**Global tokens** (usable in any flow): *Cookidoo · items left*, *additional purchases*, *meal today*, *meal tomorrow*, *meals this week*, *subscription*, *subscription days left*.
+
 ## Flow cards
 
-**Cookidoo account**
-- **When:** an item was added (tokens `item`, `source`, `count`) · an item was checked off · the list became empty · meal planned for today at the set time (`recipe`, `url`, `tomorrow`) · the meal plan changed (`summary`) · the subscription ends within the warning period (`type`, `days`)
-- **And:** `[item]` is on the list · the list has more than `[n]` items · a meal is planned for `[today|tomorrow]` · the subscription is `[type]`
+**App cards (Cookidoo)**
+- **When:** an item was added (tokens `item`, `source`, `count`) · an item was checked off · the list became empty · meal planned for today at the set time (`recipe`, `url`, `tomorrow`) · the meal plan changed (`summary`) · the subscription ends soon (`type`, `days`) · sign-in failed (`error`)
+- **And:** `[item]` is on the list · the list has more than `[n]` items · a meal is planned for `[today|tomorrow]` · the subscription is `[type]` · Cookidoo is signed in
 - **Then:**
   - add `[item]` to additional purchases · check off `[item]` · remove `[item]`
   - add or remove the ingredients of `[recipe]` · plan `[recipe]` on `[day]`
@@ -112,27 +106,24 @@ There is no `onoff` and no remote control, because Cookidoo doesn't expose any.
 
 Item and recipe arguments use autocomplete, filled from your current list and meal plan. A raw recipe id (`r12345`) works too.
 
-**Thermomix TM7**
+**Thermomix TM7 device cards**
 - **When:** cooking started · paused · resumed · step changed (`step`, `remaining`) · almost done (threshold set per device) · cooking finished (`duration`) · appliance message received (`title`, `body`, `criticality`)
 - **And:** the Thermomix is cooking · the remaining time is less than `[n]` min
 
 ## Settings
 
-Device advanced settings use Homey's own UI (groups of number, text, dropdown, checkbox and label fields):
+- **App settings page › Account › Preferences:** poll interval, time of the "meal today" trigger, list text separator, whether to include quantities, and how many days before the subscription ends to warn.
+- **Thermomix device › Advanced settings** (Homey's own UI): "almost done" threshold, when to clear the finished alarm, and a read-only push connection status.
 
-- **Account device:**
-  - poll interval
-  - time of the "meal today" trigger
-  - list text separator and whether to include quantities
-  - how many days before the subscription ends to warn
-  - read-only status labels (account, market, last sync)
-- **Thermomix device:** "almost done" threshold, when to clear the finished alarm, and read-only status labels (model, push connection).
-
-Country and language are chosen while pairing, from the same 373 country/language pairs that Home Assistant offers.
+Country and language come from the same 373 country/language pairs that Home Assistant offers.
 
 ## App settings page
 
-`settings/index.html` is a custom page with tabs: **Overview · Shopping list · Week · Thermomix · Account**. It talks to `api.js` through `Homey.api()` and updates live through `Homey.on('cookidoo.update' | 'thermomix.update')`. The Account tab includes **Sync now**, **Reconnect live status** and a diagnostics log of the last 100 lines.
+`settings/index.html` is a custom page with tabs: **Overview · Shopping list · Week · Thermomix · Account**.
+
+- **Account** shows the signed-in email, country and language, last sync and every machine on the account (TM7 = live status, others = no live status). It has **Sign in again** and **Log out**, the preferences, **Sync now**, **Reconnect live status** and a diagnostics log of the last 100 lines.
+- When signed out, the page opens on the Account tab with the sign-in form.
+- It talks to `api.js` through `Homey.api()` and updates live through `Homey.on('cookidoo.update' | 'thermomix.update')`.
 
 ## Dashboard widgets
 
@@ -152,9 +143,9 @@ homey app run           # runs on your Homey Pro, logs in this terminal
 npm test                # unit tests for the API and push parsing
 ```
 
-1. Add the **Cookidoo account** device: choose your country and language, then sign in.
-2. If you have a TM7, add a **Thermomix TM7** device. The app lists the appliances paired to your account.
-3. Open the app settings for the tabbed overview, and add the widgets to a dashboard.
+1. Either open the app settings and sign in on the Account tab, or go straight to *Add device › Cookidoo › Thermomix TM7*, which signs you in on the way.
+2. Pick your TM7 from the list.
+3. Add the widgets to a dashboard, and build flows with the Cookidoo app cards.
 
 `app.json` is generated from `.homeycompose/` by the Homey CLI. Edit the compose files, not `app.json`.
 
@@ -162,11 +153,12 @@ npm test                # unit tests for the API and push parsing
 
 ```
 .homeycompose/        app.json + one JSON file per custom capability
+.homeycompose/flow/   App-level flow cards (shopping list, meal plan, account)
 api.js                Web API for the settings page
-app.js                Account registry, log buffer, public snapshots
+app.js                Creates the account manager, log buffer
 assets/               App icon, capability icons, App Store images
-drivers/cookidoo/     Account driver: pairing (locale view + login), repair, flow cards, polling, push hub
-drivers/thermomix/    TM7 driver: live status, triggers, maintenance action
+drivers/thermomix/    TM7 driver: one-step pairing (sign-in if needed), live status, triggers
+lib/CookidooAccount.js App-level account: sign in/out, polling, tokens, app flow cards, push hub
 lib/CookidooClient.js Port of cookidoo-api: OAuth2/PKCE, discovery, shopping, plan, devices, RMI
 lib/RemoteMonitoring.js FCM receiver + cook-state decoding
 lib/localization.json Country/language list (from cookidoo-api)
@@ -178,7 +170,7 @@ third_party/          Licences of ported code
 
 ## Security and privacy notes
 
-- Email, password, OAuth tokens and FCM credentials are kept in the **device store** of the account device, on your Homey. They're never shown in settings or logs. The password is kept so the app can sign in again when a refresh token expires, the same as Home Assistant.
+- Email, password, OAuth tokens and FCM credentials are kept in the **app's settings store** on your Homey. The settings page and logs never show the password or tokens, and **Log out** deletes all of them. The password is kept so the app can sign in again when a refresh token expires, the same as Home Assistant.
 - Everyone in the household who uses this Homey shares the same Cookidoo account.
 - The FCM and OAuth identifiers in `lib/` are the Cookidoo app's public client identifiers, not secrets. See the comments in `cookidoo-api`'s `const.py`.
 
@@ -186,14 +178,13 @@ third_party/          Licences of ported code
 
 - **Unofficial API:** Vorwerk can change or block it at any time. Login goes through Cloudflare and sends a browser-like user agent.
 - **TM7 live status is experimental.** The Python reference uses `firebase-messaging`, while this port uses `@eneris/push-receiver`. Message shape and registration still need verifying on a real TM7.
-- Only **TM7** reports live cook state. TM6/TM5 can be paired, but will show "Live status needs a TM7".
+- Only **TM7** reports live cook state, so only TM7s can be added. TM6/TM5 appear in the app settings page as "No live status".
 - Recipe search isn't wired up yet. Plan and add actions take recipes from your plan or list, or a raw id.
-- Only one account is used by the settings page and widgets (the first account device).
+- One Cookidoo account per Homey.
 
 ## Roadmap
 
 - [ ] Verify TM7 push end to end, and log real payloads to confirm field names
-- [ ] Driver image for the Cookidoo account driver (the current one is an icon-style placeholder, which App Store review rejects)
 - [ ] A real photo for the app image (the current one is AI-generated) and a licence-clean TM7 driver photo
 - [ ] Recipe search autocomplete (`search/{locale}`) for the plan and add actions
 - [ ] Collections (save a recipe to a collection)

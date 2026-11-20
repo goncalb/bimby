@@ -1,0 +1,16 @@
+{
+  "id": "meal_plan_changed",
+  "title": {
+    "en": "The meal plan changed"
+  },
+  "tokens": [
+    {
+      "name": "summary",
+      "type": "string",
+      "title": {
+        "en": "Week summary"
+      },
+      "example": "2026-11-20: Mushroom risotto"
+    }
+  ]
+}

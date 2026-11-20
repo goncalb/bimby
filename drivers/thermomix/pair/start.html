@@ -1,0 +1,13 @@
+<header class="homey-header">
+  <h1 class="homey-title">Cookidoo</h1>
+  <p class="homey-subtitle" id="msg">Checking your Cookidoo sign-in…</p>
+</header>
+
+<script type="application/javascript">
+  // Already signed in? Go straight to the machines. Otherwise ask for country + login.
+  Homey.emit('status').then((status) => {
+    Homey.showView(status.signedIn ? 'list_devices' : 'locale');
+  }).catch((err) => {
+    document.getElementById('msg').textContent = err.message || String(err);
+  });
+</script>

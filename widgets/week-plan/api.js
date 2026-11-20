@@ -2,6 +2,7 @@
 
 module.exports = {
   async get({ homey }) {
-    return homey.app.publicSnapshot(homey.app.account()).week.slice(0, 7);
+    const today = new Date().toISOString().slice(0, 10);
+    return homey.app.cookidoo.publicSnapshot().week.filter((d) => d.day >= today).slice(0, 7);
   },
 };

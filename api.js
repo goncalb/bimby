@@ -1,41 +1,56 @@
 'use strict';
 
 /**
- * Web API used by the app settings page (/settings/index.html).
+ * Web API for the app settings page (/settings/index.html).
  * Routes are declared under "api" in .homeycompose/app.json.
  */
 
+const { CookidooAccount } = require('./lib/CookidooAccount');
+
+const c = (homey) => homey.app.cookidoo;
+
 module.exports = {
   async getStatus({ homey }) {
-    const app = homey.app;
-    let account = null;
-    try { account = app.publicSnapshot(app.account()); } catch (e) { /* none yet */ }
-    return { account, thermomix: app.thermomixDevices().map((d) => app.publicThermomix(d)) };
+    return { ...c(homey).publicSnapshot(), prefs: c(homey).prefs, thermomix: homey.app.thermomixDevices().map((d) => homey.app.publicThermomix(d)) };
+  },
+
+  async getLocalizations() {
+    return CookidooAccount.localizations();
+  },
+
+  async login({ homey, body }) {
+    return c(homey).login(body || {});
+  },
+
+  async logout({ homey }) {
+    return c(homey).logout();
+  },
+
+  async setPrefs({ homey, body }) {
+    return c(homey).setPrefs(body || {});
   },
 
   async getShopping({ homey }) {
-    return homey.app.publicSnapshot(homey.app.account()).shopping;
+    return c(homey).publicSnapshot().shopping;
   },
 
   async addItem({ homey, body }) {
-    const name = String((body && body.name) || '').trim();
-    if (!name) throw new Error('Missing item name');
-    await homey.app.account().addItem(name);
-    return homey.app.publicSnapshot(homey.app.account()).shopping;
+    await c(homey).addItem(body && body.name);
+    return c(homey).publicSnapshot().shopping;
   },
 
   async setOwned({ homey, params, body }) {
-    await homey.app.account().setOwned(params.id, !!(body && body.isOwned));
-    return homey.app.publicSnapshot(homey.app.account()).shopping;
+    await c(homey).setOwned(params.id, !!(body && body.isOwned));
+    return c(homey).publicSnapshot().shopping;
   },
 
   async clearShopping({ homey }) {
-    await homey.app.account().clearList();
+    await c(homey).clearList();
     return true;
   },
 
   async getWeek({ homey }) {
-    return homey.app.publicSnapshot(homey.app.account()).week;
+    return c(homey).publicSnapshot().week;
   },
 
   async getThermomix({ homey }) {
@@ -47,12 +62,12 @@ module.exports = {
   },
 
   async syncNow({ homey }) {
-    await homey.app.account().poll();
-    return homey.app.publicSnapshot(homey.app.account());
+    await c(homey).poll();
+    return c(homey).publicSnapshot();
   },
 
   async reregisterPush({ homey }) {
-    await homey.app.account().startMonitoring({ fresh: true });
+    await c(homey).startMonitoring({ fresh: true });
     return true;
   },
 };
