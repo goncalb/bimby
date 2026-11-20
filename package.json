@@ -4,7 +4,7 @@
   "description": "Cookidoo / Thermomix integration for Homey Pro",
   "main": "app.js",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },

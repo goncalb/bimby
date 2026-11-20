@@ -214,4 +214,4 @@ third_party/          Licences of ported code
 - Ported code from `cookidoo-api` © 2024 Cyrill Raccaud, MIT. See `third_party/cookidoo-api.LICENSE`.
 - `@eneris/push-receiver` © Eneris & MatthieuLemoine, MIT (npm dependency).
 - Icons are original line drawings made for this app. They are not Vorwerk's marks.
-- This repository's own licence: **not chosen yet** (`package.json` says `UNLICENSED`).
+- This app: **MIT**, see [`LICENSE`](LICENSE). Cookidoo, Thermomix and Bimby are trademarks of Vorwerk; the licence covers this code only, not their names or marks.
