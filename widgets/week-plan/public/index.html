@@ -76,6 +76,7 @@
     }
 
     function onHomeyReady(Homey) {
+      setInterval(() => { if (!document.hidden) Homey.api('POST', '/viewing').catch(() => null); }, 60 * 1000);
       Homey.on('cookidoo.update', (s) => { if (s && s.week) render(s.week); });
       Homey.api('GET', '/').then(render)
         .catch(() => { document.getElementById('body').innerHTML = '<div class="empty">Sign in to Cookidoo in the app settings.</div>'; })

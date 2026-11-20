@@ -106,6 +106,10 @@
     "reregisterPush": {
       "method": "POST",
       "path": "/push/register"
+    },
+    "viewing": {
+      "method": "POST",
+      "path": "/viewing"
     }
   }
 }

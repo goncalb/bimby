@@ -15,6 +15,10 @@
     "owned": {
       "method": "PUT",
       "path": "/items/:id"
+    },
+    "viewing": {
+      "method": "POST",
+      "path": "/viewing"
     }
   },
   "settings": [],

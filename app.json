@@ -107,6 +107,10 @@
     "reregisterPush": {
       "method": "POST",
       "path": "/push/register"
+    },
+    "viewing": {
+      "method": "POST",
+      "path": "/viewing"
     }
   },
   "flow": {
@@ -982,6 +986,10 @@
         "owned": {
           "method": "PUT",
           "path": "/items/:id"
+        },
+        "viewing": {
+          "method": "POST",
+          "path": "/viewing"
         }
       },
       "settings": [],
@@ -997,6 +1005,10 @@
         "get": {
           "method": "GET",
           "path": "/"
+        },
+        "viewing": {
+          "method": "POST",
+          "path": "/viewing"
         }
       },
       "settings": [],
@@ -1012,6 +1024,10 @@
         "get": {
           "method": "GET",
           "path": "/"
+        },
+        "viewing": {
+          "method": "POST",
+          "path": "/viewing"
         }
       },
       "settings": [],

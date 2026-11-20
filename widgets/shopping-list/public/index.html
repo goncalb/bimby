@@ -75,6 +75,7 @@
     function load() { return H.api('GET', '/').then((d) => { data = d; render(); }); }
 
     function onHomeyReady(Homey) {
+      setInterval(() => { if (!document.hidden) Homey.api('POST', '/viewing').catch(() => null); }, 60 * 1000);
       H = Homey;
       document.getElementById('list').addEventListener('click', (e) => {
         const b = e.target.closest('[data-id]');

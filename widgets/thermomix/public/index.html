@@ -102,6 +102,7 @@
     function fit() { try { if (HY && typeof HY.setHeight === 'function') HY.setHeight(document.body.scrollHeight); } catch (e) { /* older Homey */ } }
 
     function onHomeyReady(Homey) {
+      setInterval(() => { if (!document.hidden) Homey.api('POST', '/viewing').catch(() => null); }, 60 * 1000);
       HY = Homey;
       const load = () => Homey.api('GET', '/').then((d) => { t = d; render(); });
       Homey.on('thermomix.update', (d) => { if (d) { t = d; render(); fit(); } else load().then(fit).catch(() => null); });

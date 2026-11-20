@@ -63,7 +63,11 @@ Example flows:
 
 - **Login:** OAuth2 authorization code with PKCE against Vorwerk's CIAM. The client signs in with your email and password, captures the code from the `com.vorwerk.cookidoo://code-grant` redirect, then exchanges it for tokens. Access tokens last about 12 h and are refreshed automatically. If a refresh fails, the stored password is used to sign in again. The client id and redirect URI are the public identifiers of the Cookidoo Android app, so no client secret is involved.
 - **Endpoint discovery:** each Cookidoo service publishes a `.well-known/home` HAL document. The client resolves the live paths from it and falls back to known defaults per relation.
-- **Polling:** one `GET shopping/{lang}` call returns recipes, ingredients and additional items. It runs together with the weekly plan and the subscription call, every `poll_interval` seconds (default 90, the same as Home Assistant).
+- **Sync (adaptive):** one `GET shopping/{lang}` call returns recipes, ingredients and additional items; it runs together with the weekly plan call.
+  - Default every **5 minutes** (choose 1–30 min in the app settings); **every minute** while the settings page or a widget is open; at most **every 30 minutes** at night (23:00–06:00, optional).
+  - Subscription and the machine list only every **6 hours**.
+  - Anything changed from Homey syncs immediately, and the "Synced" chip on the settings page syncs on tap.
+  - About 25–30 calls an hour instead of ~180 with Home Assistant's fixed 90 s.
 - **Live TM7 status:** Cookidoo has no endpoint for the current cook state. The appliance pushes it to the Cookidoo app as a Firebase Cloud Messaging data message. The app gets its own FCM token for the Cookidoo Firebase project (via `@eneris/push-receiver`) and registers it with the remote-monitoring backend (`rmi:register-token`). It then decodes each incoming message into state, recipe, step, remaining time and temperatures. TM6 and TM5 don't report cook state.
 
 ## Devices and capabilities
@@ -112,7 +116,7 @@ Item and recipe arguments use autocomplete, filled from your current list and me
 
 ## Settings
 
-- **App settings page › Account › Preferences:** poll interval, time of the "meal today" trigger, list text separator, whether to include quantities, and how many days before the subscription ends to warn.
+- **App settings page › Account › Preferences:** how often to check Cookidoo (1/2/5/15/30 min), whether to check less at night, time of the "meal today" trigger, list text separator, whether to include quantities, and how many days before the subscription ends to warn.
 - **Thermomix device › Advanced settings** (Homey's own UI): "almost done" threshold, when to clear the finished alarm, and a read-only push connection status.
 
 Country and language come from the same 373 country/language pairs that Home Assistant offers.

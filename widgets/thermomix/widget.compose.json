@@ -7,6 +7,10 @@
     "get": {
       "method": "GET",
       "path": "/"
+    },
+    "viewing": {
+      "method": "POST",
+      "path": "/viewing"
     }
   },
   "settings": [],

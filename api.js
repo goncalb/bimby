@@ -11,7 +11,13 @@ const c = (homey) => homey.app.cookidoo;
 
 module.exports = {
   async getStatus({ homey }) {
+    c(homey).markViewed();
     return { ...c(homey).publicSnapshot(), prefs: c(homey).prefs, thermomix: homey.app.thermomixDevices().map((d) => homey.app.publicThermomix(d)) };
+  },
+
+  async viewing({ homey }) {
+    c(homey).markViewed();
+    return true;
   },
 
   async getLocalizations() {

@@ -1,7 +1,12 @@
 'use strict';
 
 module.exports = {
+  async viewing({ homey }) {
+    homey.app.cookidoo.markViewed();
+    return true;
+  },
   async get({ homey }) {
+    homey.app.cookidoo.markViewed();
     return homey.app.cookidoo.publicSnapshot().shopping;
   },
   async add({ homey, body }) {

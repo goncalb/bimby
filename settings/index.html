@@ -127,6 +127,7 @@
     .ck .kv .h { font-size: 12px !important; color: var(--muted) !important; margin-top: 2px !important; }
     .ck .kv .val { color: var(--muted) !important; text-align: right !important; }
     .ck .kv .val.leaf { color: var(--leaf-700) !important; font-weight: 500 !important; }
+    .ck .kv select#pPoll { width: 150px !important; flex-shrink: 0 !important; }
     .ck .kv input, .ck .kv select { width: 120px !important; min-height: 36px !important; margin: 0 !important; border: 1px solid var(--line) !important; border-radius: 10px !important; padding: 0 10px !important; font: 15px var(--font) !important; background: var(--canvas) !important; color: var(--ink) !important; text-align: right !important; }
     .ck .kv input[type="time"] { width: 132px !important; }
     .ck .kv input.toggle { width: 22px !important; height: 22px !important; min-height: 0 !important; accent-color: var(--leaf-700) !important; }
@@ -158,7 +159,7 @@
       <div class="title">Cookidoo</div>
       <div class="sub" id="sub">Loading…</div>
     </div>
-    <span class="chip" id="syncChip" role="status">…</span>
+    <span class="chip" id="syncChip" role="button" tabindex="0" aria-label="Sync now" style="cursor:pointer">…</span>
   </div>
 
   <div class="alert hidden" id="authAlert" role="alert">
@@ -229,7 +230,8 @@
 
       <div class="section-title">Preferences</div>
       <div class="list" id="prefsList">
-        <div class="kv"><div><label for="pPoll">Sync every (seconds)</label></div><input id="pPoll" type="number" min="30" max="600" inputmode="numeric"></div>
+        <div class="kv"><div><label for="pPoll">Check Cookidoo every</label><div class="h">Changes made in the Cookidoo app or website show up in Homey within this time. While this page or a widget is open it checks every minute, and anything you change from Homey updates straight away. 5 min is recommended; tap the Synced chip at the top to check right now.</div></div><select id="pPoll"><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="900">15 min</option><option value="1800">30 min</option></select></div>
+        <div class="kv"><div><label for="pNight">Check less at night</label><div class="h">Every 30 min between 23:00 and 06:00</div></div><input id="pNight" class="toggle" type="checkbox"></div>
         <div class="kv"><div><label for="pMeal">Today's meal trigger</label><div class="h">Fires the “Meal planned for today” flow</div></div><input id="pMeal" type="time"></div>
         <div class="kv"><div><label for="pSep">List as text: separator</label></div><select id="pSep"><option value="comma">Comma</option><option value="newline">New line</option></select></div>
         <div class="kv"><div><label for="pQty">List as text: quantities</label></div><input id="pQty" class="toggle" type="checkbox"></div>
@@ -577,7 +579,9 @@
   function renderPrefs(p) {
     if (!p) return;
     if (document.activeElement && document.activeElement.closest('#prefsList')) return; // don't fight the user mid-edit
-    $('pPoll').value = p.pollInterval;
+    $('pPoll').value = String(p.pollInterval);
+    if ($('pPoll').value !== String(p.pollInterval)) $('pPoll').add(new Option(`${Math.round(p.pollInterval / 60)} min`, String(p.pollInterval)), 0), $('pPoll').value = String(p.pollInterval);
+    $('pNight').checked = p.quietNights !== false;
     $('pMeal').value = p.mealTriggerTime;
     $('pSep').value = p.listSeparator;
     $('pQty').checked = !!p.listIncludeQty;
@@ -630,7 +634,7 @@
   function savePrefsSoon() {
     clearTimeout(prefsTimer);
     prefsTimer = setTimeout(() => api('PUT', '/prefs', {
-      pollInterval: $('pPoll').value, mealTriggerTime: $('pMeal').value, listSeparator: $('pSep').value, listIncludeQty: $('pQty').checked, subscriptionWarnDays: $('pWarn').value,
+      pollInterval: $('pPoll').value, quietNights: $('pNight').checked, mealTriggerTime: $('pMeal').value, listSeparator: $('pSep').value, listIncludeQty: $('pQty').checked, subscriptionWarnDays: $('pWarn').value,
     }).then((p) => { state.prefs = p; snack('Preferences saved'); }).catch(fail), 600);
   }
 
@@ -713,8 +717,14 @@
 
     $('snackUndo').addEventListener('click', () => { $('snack').classList.remove('show'); const fn = undoFn; undoFn = null; if (fn) fn(); });
 
-    ['pPoll', 'pMeal', 'pSep', 'pQty', 'pWarn'].forEach((id) => $(id).addEventListener('change', savePrefsSoon));
+    ['pPoll', 'pNight', 'pMeal', 'pSep', 'pQty', 'pWarn'].forEach((id) => $(id).addEventListener('change', savePrefsSoon));
 
+    const syncNow = () => {
+      setChip('', 'Syncing…');
+      api('POST', '/sync').then(() => refresh({ flash: true })).catch((err) => { refresh(); fail(err); });
+    };
+    $('syncChip').addEventListener('click', () => { if (state && state.account.signedIn) syncNow(); });
+    $('syncChip').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && state && state.account.signedIn) { e.preventDefault(); syncNow(); } });
     $('syncBtn').addEventListener('click', () => {
       setChip('', 'Syncing…');
       api('POST', '/sync').then(() => refresh({ flash: true })).catch((err) => { refresh(); fail(err); });
@@ -747,6 +757,8 @@
       tmList = list.map((t) => ({ ...t, total: totals.get(t.id) || 0 }));
       renderTm();
     }).catch(() => null));
+
+    setInterval(() => { if (!document.hidden) api('POST', '/viewing').catch(() => null); }, 60 * 1000);
 
     refresh().catch((err) => { $('sub').textContent = err.message || String(err); }).finally(() => Homey.ready());
   }
