@@ -420,14 +420,14 @@
       + `${del}<input type="checkbox" class="check" data-id="${esc(i.id)}" ${own ? 'checked' : ''} aria-label="${esc(i.name)}"></label>`;
   }
 
-  function groupHtml(key, title, image, items, { menu, srcFor, photo = true } = {}) {
+  function groupHtml(key, title, image, items, { menu, srcFor, photo = true, badge = '' } = {}) {
     const left = items.filter((i) => !owned(i)).length;
     const shown = ui.hideTicked ? items.filter((i) => !owned(i)) : items;
     const collapsed = ui.collapsed.has(key);
     const menuHtml = ui.openMenu === key && menu ? `<div class="menu" role="menu">${menu}</div>` : '';
     return `<div class="group ${collapsed ? 'collapsed' : ''}"><div class="ghead">`
       + `${photo ? `<span class="ph" style="${cssUrl(image)}"></span>` : ''}`
-      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left</div></div>`
+      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left${badge ? ` · ${esc(badge)}` : ''}</div></div>`
       + `${menu ? `<button class="icon-btn" data-menu="${esc(key)}" aria-label="More for ${esc(title)}" aria-haspopup="menu">${ICON_DOTS}</button>` : ''}`
       + `<button class="icon-btn" data-toggle="${esc(key)}" aria-label="Show or hide ${esc(title)}" aria-expanded="${!collapsed}">${ICON_CHEV}</button></div>`
       + `${menuHtml}<div class="items">${shown.map((i) => itemRow(i, srcFor && srcFor(i))).join('') || '<div class="muted" style="padding:4px 4px 8px">All ticked.</div>'}</div></div>`;
@@ -443,6 +443,7 @@
         entries.push({
           key: `r:${r.id}`,
           html: groupHtml(`r:${r.id}`, r.name, r.image, items, {
+            badge: r.custom ? 'Your recipe' : '',
             menu: `<button role="menuitem" class="danger" data-remove-recipe="${esc(r.id)}">Remove recipe and its ingredients</button>`,
           }),
         });
