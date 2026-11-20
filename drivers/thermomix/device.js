@@ -14,8 +14,13 @@ class ThermomixDevice extends Homey.Device {
     this.almostDoneFired = false;
     this.lastMessage = null;
 
-    if (this.getCapabilityValue('thermomix_state') === null) {
-      this.setCapabilityValue('thermomix_state', 'idle').catch(this.error);
+    // Start from a clean idle state so the device page doesn't show "Last value unknown".
+    const defaults = {
+      thermomix_state: 'idle', thermomix_recipe: '—', thermomix_step: '—', thermomix_message: '—',
+      alarm_thermomix_attention: false, alarm_thermomix_done: false, thermomix_online: true,
+    };
+    for (const [cap, value] of Object.entries(defaults)) {
+      if (this.hasCapability(cap) && this.getCapabilityValue(cap) === null) this.setCapabilityValue(cap, value).catch(this.error);
     }
     this.registerCapabilityListener('button.reregister', async () => {
       this.setPushStatus('Reconnecting…');
