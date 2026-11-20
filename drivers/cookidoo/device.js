@@ -21,7 +21,8 @@ class CookidooAccountDevice extends Homey.Device {
     this.registerCapabilityListener('button.sync', () => this.poll());
     this.registerCapabilityListener('button.clear_list', () => this.clearList());
 
-    await this.setSettings({
+    // Don't await anything slow in onInit: Homey's "adding devices" screen waits for it.
+    this.setSettings({
       status_account: this.getStoreValue('email') || '',
       status_market: this.marketLabel(),
     }).catch(this.error);
@@ -29,7 +30,7 @@ class CookidooAccountDevice extends Homey.Device {
     this.homey.app.registerAccount(this);
     this.schedulePolling();
     this.mealTimer = this.homey.setInterval(() => this.checkMealTrigger().catch(this.error), 60 * 1000);
-    this.poll().catch(this.error);
+    this.homey.setTimeout(() => this.poll().catch(this.error), 1000);
   }
 
   createClient() {
