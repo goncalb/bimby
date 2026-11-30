@@ -6,7 +6,7 @@ Vedi cosa resta da comprare, spunta gli articoli e aggiungi i tuoi. Ricevi un av
 Piano dei pasti
 Sai cosa è in programma oggi e domani. Un trigger giornaliero, all’ora che scegli, ti dice cosa c’è per cena, con il link alla ricetta.
 
-Stato in tempo reale del Bimby TM7 (sperimentale)
+Stato in tempo reale del Bimby TM7
 Segui il tuo TM7 mentre cucina: ricetta, passaggio, tempo rimanente e temperatura del boccale. Avvia flow quando la cottura inizia, è quasi finita, termina o quando l’apparecchio ha bisogno di te. Ad esempio: preriscalda il forno 5 minuti prima della fine, o fai lampeggiare le luci della cucina quando è pronto.
 
 Dashboard e impostazioni

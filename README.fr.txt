@@ -6,7 +6,7 @@ Voyez ce qu’il reste à acheter, cochez des articles et ajoutez les vôtres. S
 Planning des repas
 Sachez ce qui est prévu aujourd’hui et demain. Un déclencheur quotidien, à l’heure de votre choix, vous dit ce qu’il y a au dîner, avec un lien vers la recette.
 
-Statut en direct du Thermomix TM7 (expérimental)
+Statut en direct du Thermomix TM7
 Suivez votre TM7 pendant la cuisson : recette, étape, temps restant et température du bol. Lancez des flows quand la cuisson démarre, est presque finie, se termine ou quand l’appareil a besoin de vous. Par exemple : préchauffer le four 5 minutes avant la fin, ou faire clignoter les lumières de la cuisine quand c’est prêt.
 
 Tableau de bord et réglages

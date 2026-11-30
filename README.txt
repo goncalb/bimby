@@ -6,7 +6,7 @@ See what is left to buy, tick items off and add your own. Get notified when an i
 Meal plan
 Know what is planned for today and tomorrow. A daily flow trigger at a time you choose tells you what is for dinner, with a link to the recipe.
 
-Thermomix TM7 live status (experimental)
+Thermomix TM7 live status
 Follow your TM7 while it cooks: recipe, step, time left and bowl temperature. Start flows when cooking starts, when it is almost done, when it finishes or when the machine needs you. For example: preheat the oven 5 minutes before the end, or flash the kitchen lights when it is done.
 
 Dashboard and settings

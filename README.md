@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://homey.app/en-ch/app/com.gb.bimby/test/"><img src="https://img.shields.io/badge/Homey-Test%20release-2E9E6A?logo=homey&logoColor=white" alt="Homey App Store (test)"></a>
   <a href="https://community.homey.app/t/162496"><img src="https://img.shields.io/badge/Community-topic-E8743B" alt="Homey Community topic"></a>
-  <img src="https://img.shields.io/badge/version-0.2.0-blue" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/version-0.2.1-blue" alt="Version 0.2.1">
   <img src="https://img.shields.io/badge/SDK-3-555" alt="Homey SDK3">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
 </p>
@@ -31,7 +31,7 @@
 
 A Homey Pro app (SDK3) that brings **Cookidoo**, the Thermomix recipe platform, into Homey: the shopping list, the weekly meal plan, subscription status and, for the **Thermomix TM7**, live cooking status (state, recipe, step, time left, bowl temperature and appliance messages).
 
-> **Status: test release (0.2.0).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is experimental and not yet verified end to end from a Homey.
+> **Status: test release (0.2.1).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is confirmed working on real machines.
 > Not affiliated with, endorsed by or supported by Vorwerk. Cookidoo, Thermomix and Bimby are trademarks of Vorwerk.
 
 App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) · Homey Pro only (`platforms: ["local"]`).
@@ -220,7 +220,7 @@ third_party/          Licences of ported code
 ## Known limitations and risks
 
 - **Unofficial API:** Vorwerk can change or block it at any time. Login goes through Cloudflare and sends a browser-like user agent.
-- **TM7 live status is experimental.** The Python reference uses `firebase-messaging`, while this port uses `@eneris/push-receiver`. Message shape and registration still need verifying on a real TM7.
+- **TM7 live status** comes from the same push channel as the Cookidoo app (ported from `firebase-messaging` to `@eneris/push-receiver`); if Vorwerk changes it, live status stops while the rest keeps working.
 - Only **TM7** reports live cook state, so only TM7s can be added. TM6/TM5 appear in the app settings page as "No live status".
 - Recipe search isn't wired up yet. Plan and add actions take recipes from your plan or list, or a raw id.
 - One Cookidoo account per Homey.
@@ -240,7 +240,7 @@ Where the strings live: flow cards, capabilities and settings in `.homeycompose/
 
 ## Roadmap
 
-- [ ] Verify TM7 push end to end, and log real payloads to confirm field names
+- [x] Verify TM7 push end to end
 - [ ] Recipe search autocomplete (`search/{locale}`) for the plan and add actions
 - [ ] Collections (save a recipe to a collection)
 - [x] Translations: de, fr, it, nl, es

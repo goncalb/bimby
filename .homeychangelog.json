@@ -1,4 +1,12 @@
 {
+  "0.2.1": {
+    "en": "Thermomix TM7 live status is no longer experimental. Quieter diagnostics log.",
+    "de": "Der Live-Status des Thermomix TM7 ist nicht mehr experimentell. Weniger Einträge im Diagnoseprotokoll.",
+    "fr": "Le statut en direct du Thermomix TM7 n’est plus expérimental. Journal de diagnostic plus discret.",
+    "it": "Lo stato in tempo reale del Bimby TM7 non è più sperimentale. Registro diagnostico più essenziale.",
+    "nl": "De live-status van de Thermomix TM7 is niet langer experimenteel. Rustiger diagnoselogboek.",
+    "es": "El estado en directo del Thermomix TM7 ya no es experimental. Registro de diagnóstico más discreto."
+  },
   "0.2.0": {
     "en": "Now in German, French, Italian, Dutch and Spanish: flow cards, the app settings page, widgets and pairing follow your Homey language.",
     "de": "Jetzt auf Deutsch, Französisch, Italienisch, Niederländisch und Spanisch: Flow-Karten, die App-Einstellungen, Widgets und das Hinzufügen folgen der Sprache deines Homey.",

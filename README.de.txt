@@ -6,7 +6,7 @@ Sieh, was noch zu kaufen ist, hake Artikel ab und füge eigene hinzu. Lass dich 
 Wochenplan
 Wisse, was heute und morgen geplant ist. Ein täglicher Flow-Auslöser zu einer Uhrzeit deiner Wahl sagt dir, was es zum Abendessen gibt, mit Link zum Rezept.
 
-Live-Status des Thermomix TM7 (experimentell)
+Live-Status des Thermomix TM7
 Verfolge deinen TM7 beim Kochen: Rezept, Schritt, Restzeit und Temperatur im Mixtopf. Starte Flows, wenn das Kochen beginnt, fast fertig oder fertig ist oder wenn das Gerät dich braucht. Zum Beispiel: den Backofen 5 Minuten vor Schluss vorheizen oder die Küchenlampen blinken lassen, wenn alles fertig ist.
 
 Dashboard und Einstellungen

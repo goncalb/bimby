@@ -6,7 +6,7 @@ Mira lo que queda por comprar, marca artículos y añade los tuyos. Recibe un av
 Plan de comidas
 Sabe qué está planificado para hoy y mañana. Un activador diario, a la hora que elijas, te dice qué hay para cenar, con un enlace a la receta.
 
-Estado en directo del Thermomix TM7 (experimental)
+Estado en directo del Thermomix TM7
 Sigue tu TM7 mientras cocina: receta, paso, tiempo restante y temperatura del vaso. Inicia flows cuando empieza la cocción, cuando casi ha terminado, cuando termina o cuando el aparato te necesita. Por ejemplo: precalentar el horno 5 minutos antes del final, o hacer parpadear las luces de la cocina cuando esté listo.
 
 Panel y ajustes

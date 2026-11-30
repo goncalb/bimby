@@ -6,7 +6,7 @@ Zie wat je nog moet kopen, vink items af en voeg je eigen items toe. Krijg een m
 Maaltijdplan
 Weet wat er vandaag en morgen gepland staat. Een dagelijkse flowtrigger op een tijd naar keuze vertelt je wat er op het menu staat, met een link naar het recept.
 
-Live-status van de Thermomix TM7 (experimenteel)
+Live-status van de Thermomix TM7
 Volg je TM7 tijdens het koken: recept, stap, resterende tijd en temperatuur in de mengkom. Start flows als het koken begint, bijna klaar of klaar is, of als het apparaat je nodig heeft. Bijvoorbeeld: de oven 5 minuten voor het einde voorverwarmen, of de keukenlampen laten knipperen als het klaar is.
 
 Dashboard en instellingen
