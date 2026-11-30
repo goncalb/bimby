@@ -9,7 +9,7 @@
   <a href="https://community.homey.app/t/162496"><img src="https://img.shields.io/badge/Community-topic-E8743B" alt="Homey Community topic"></a>
   <img src="https://img.shields.io/badge/version-0.2.1-blue" alt="Version 0.2.1">
   <img src="https://img.shields.io/badge/SDK-3-555" alt="Homey SDK3">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-📋-lightgrey" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-0.2.1-lightgrey" alt="Changelog"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
 </p>
 
@@ -20,6 +20,8 @@
 
 <p align="center">
   <a href="https://homey.app/en-ch/app/com.gb.bimby/test/"><b>Install on Homey Pro (test version) →</b></a>
+  &nbsp;·&nbsp;
+  <a href="CHANGELOG.md"><b>What's new (changelog)</b></a>
 </p>
 
 <p align="center">
@@ -53,7 +55,8 @@ App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) ·
 - [Security and privacy notes](#security-and-privacy-notes)
 - [Known limitations and risks](#known-limitations-and-risks)
 - [Translations](#translations)
-- [Roadmap](#roadmap) · [Changelog](CHANGELOG.md)
+- [Changelog](#changelog)
+- [Roadmap](#roadmap)
 - [Sources of inspiration and information](#sources-of-inspiration-and-information)
 - [Credits and licences](#credits-and-licences)
 
@@ -238,6 +241,10 @@ third_party/          Licences of ported code
 | 🇪🇸 Español | ✅ | ✅ | `README.es.txt` |
 
 Where the strings live: flow cards, capabilities and settings in `.homeycompose/` and `drivers/*/` (translation objects); pairing, error messages and global tokens in `locales/<lang>.json`; the settings page and widgets in `locales/ui/<lang>.json` (English text is the key, served by the `GET /i18n` API route). A missing string falls back to English. Corrections from native speakers are welcome as issues or pull requests.
+
+## Changelog
+
+See **[CHANGELOG.md](CHANGELOG.md)** for every version, from the first scaffold to the latest release.
 
 ## Roadmap
 
