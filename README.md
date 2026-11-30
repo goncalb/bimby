@@ -9,6 +9,7 @@
   <a href="https://community.homey.app/t/162496"><img src="https://img.shields.io/badge/Community-topic-E8743B" alt="Homey Community topic"></a>
   <img src="https://img.shields.io/badge/version-0.2.1-blue" alt="Version 0.2.1">
   <img src="https://img.shields.io/badge/SDK-3-555" alt="Homey SDK3">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-📋-lightgrey" alt="Changelog"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
 </p>
 
@@ -52,7 +53,7 @@ App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) ·
 - [Security and privacy notes](#security-and-privacy-notes)
 - [Known limitations and risks](#known-limitations-and-risks)
 - [Translations](#translations)
-- [Roadmap](#roadmap)
+- [Roadmap](#roadmap) · [Changelog](CHANGELOG.md)
 - [Sources of inspiration and information](#sources-of-inspiration-and-information)
 - [Credits and licences](#credits-and-licences)
 
