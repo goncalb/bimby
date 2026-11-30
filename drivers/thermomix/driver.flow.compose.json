@@ -3,14 +3,24 @@
     {
       "id": "cooking_started",
       "title": {
-        "en": "Cooking started"
+        "en": "Cooking started",
+        "de": "Kochen gestartet",
+        "fr": "Cuisson démarrée",
+        "it": "Cottura avviata",
+        "nl": "Koken gestart",
+        "es": "Cocción iniciada"
       },
       "tokens": [
         {
           "name": "recipe",
           "type": "string",
           "title": {
-            "en": "Recipe"
+            "en": "Recipe",
+            "de": "Rezept",
+            "fr": "Recette",
+            "it": "Ricetta",
+            "nl": "Recept",
+            "es": "Receta"
           },
           "example": "Mushroom risotto"
         }
@@ -19,14 +29,24 @@
     {
       "id": "cooking_paused",
       "title": {
-        "en": "Cooking paused"
+        "en": "Cooking paused",
+        "de": "Kochen pausiert",
+        "fr": "Cuisson en pause",
+        "it": "Cottura in pausa",
+        "nl": "Koken gepauzeerd",
+        "es": "Cocción en pausa"
       },
       "tokens": [
         {
           "name": "recipe",
           "type": "string",
           "title": {
-            "en": "Recipe"
+            "en": "Recipe",
+            "de": "Rezept",
+            "fr": "Recette",
+            "it": "Ricetta",
+            "nl": "Recept",
+            "es": "Receta"
           }
         }
       ]
@@ -34,14 +54,24 @@
     {
       "id": "cooking_resumed",
       "title": {
-        "en": "Cooking resumed"
+        "en": "Cooking resumed",
+        "de": "Kochen fortgesetzt",
+        "fr": "Cuisson reprise",
+        "it": "Cottura ripresa",
+        "nl": "Koken hervat",
+        "es": "Cocción reanudada"
       },
       "tokens": [
         {
           "name": "recipe",
           "type": "string",
           "title": {
-            "en": "Recipe"
+            "en": "Recipe",
+            "de": "Rezept",
+            "fr": "Recette",
+            "it": "Ricetta",
+            "nl": "Recept",
+            "es": "Receta"
           }
         }
       ]
@@ -49,14 +79,24 @@
     {
       "id": "step_changed",
       "title": {
-        "en": "Step changed"
+        "en": "Step changed",
+        "de": "Schritt geändert",
+        "fr": "Étape changée",
+        "it": "Passaggio cambiato",
+        "nl": "Stap gewijzigd",
+        "es": "Paso cambiado"
       },
       "tokens": [
         {
           "name": "step",
           "type": "string",
           "title": {
-            "en": "Step"
+            "en": "Step",
+            "de": "Schritt",
+            "fr": "Étape",
+            "it": "Passaggio",
+            "nl": "Stap",
+            "es": "Paso"
           },
           "example": "7 of 12"
         },
@@ -64,7 +104,12 @@
           "name": "remaining",
           "type": "number",
           "title": {
-            "en": "Minutes remaining"
+            "en": "Minutes remaining",
+            "de": "Verbleibende Minuten",
+            "fr": "Minutes restantes",
+            "it": "Minuti rimanenti",
+            "nl": "Resterende minuten",
+            "es": "Minutos restantes"
           },
           "example": 12
         },
@@ -72,7 +117,12 @@
           "name": "recipe",
           "type": "string",
           "title": {
-            "en": "Recipe"
+            "en": "Recipe",
+            "de": "Rezept",
+            "fr": "Recette",
+            "it": "Ricetta",
+            "nl": "Recept",
+            "es": "Receta"
           }
         }
       ]
@@ -80,24 +130,44 @@
     {
       "id": "almost_done",
       "title": {
-        "en": "Almost done"
+        "en": "Almost done",
+        "de": "Fast fertig",
+        "fr": "Presque terminé",
+        "it": "Quasi pronto",
+        "nl": "Bijna klaar",
+        "es": "Casi listo"
       },
       "hint": {
-        "en": "Fires once per cook when the remaining time drops below the threshold in the device settings."
+        "en": "Fires once per cook when the remaining time drops below the threshold in the device settings.",
+        "de": "Wird einmal pro Kochvorgang ausgelöst, wenn die Restzeit unter die Schwelle in den Geräteeinstellungen fällt.",
+        "fr": "Se déclenche une fois par cuisson quand le temps restant passe sous le seuil des réglages de l’appareil.",
+        "it": "Si attiva una volta per cottura quando il tempo rimanente scende sotto la soglia nelle impostazioni del dispositivo.",
+        "nl": "Wordt één keer per kookbeurt geactiveerd als de resterende tijd onder de drempel uit de apparaatinstellingen komt.",
+        "es": "Se activa una vez por cocción cuando el tiempo restante baja del umbral de los ajustes del dispositivo."
       },
       "tokens": [
         {
           "name": "recipe",
           "type": "string",
           "title": {
-            "en": "Recipe"
+            "en": "Recipe",
+            "de": "Rezept",
+            "fr": "Recette",
+            "it": "Ricetta",
+            "nl": "Recept",
+            "es": "Receta"
           }
         },
         {
           "name": "remaining",
           "type": "number",
           "title": {
-            "en": "Minutes remaining"
+            "en": "Minutes remaining",
+            "de": "Verbleibende Minuten",
+            "fr": "Minutes restantes",
+            "it": "Minuti rimanenti",
+            "nl": "Resterende minuten",
+            "es": "Minutos restantes"
           },
           "example": 5
         }
@@ -106,21 +176,36 @@
     {
       "id": "cooking_finished",
       "title": {
-        "en": "Cooking finished"
+        "en": "Cooking finished",
+        "de": "Kochen beendet",
+        "fr": "Cuisson terminée",
+        "it": "Cottura terminata",
+        "nl": "Koken klaar",
+        "es": "Cocción terminada"
       },
       "tokens": [
         {
           "name": "recipe",
           "type": "string",
           "title": {
-            "en": "Recipe"
+            "en": "Recipe",
+            "de": "Rezept",
+            "fr": "Recette",
+            "it": "Ricetta",
+            "nl": "Recept",
+            "es": "Receta"
           }
         },
         {
           "name": "duration",
           "type": "number",
           "title": {
-            "en": "Duration (min)"
+            "en": "Duration (min)",
+            "de": "Dauer (min)",
+            "fr": "Durée (min)",
+            "it": "Durata (min)",
+            "nl": "Duur (min)",
+            "es": "Duración (min)"
           },
           "example": 32
         }
@@ -129,21 +214,36 @@
     {
       "id": "message_received",
       "title": {
-        "en": "Appliance message received"
+        "en": "Appliance message received",
+        "de": "Gerätemeldung empfangen",
+        "fr": "Message de l’appareil reçu",
+        "it": "Messaggio dell’apparecchio ricevuto",
+        "nl": "Apparaatmelding ontvangen",
+        "es": "Mensaje del aparato recibido"
       },
       "tokens": [
         {
           "name": "title",
           "type": "string",
           "title": {
-            "en": "Title"
+            "en": "Title",
+            "de": "Titel",
+            "fr": "Titre",
+            "it": "Titolo",
+            "nl": "Titel",
+            "es": "Título"
           }
         },
         {
           "name": "body",
           "type": "string",
           "title": {
-            "en": "Message"
+            "en": "Message",
+            "de": "Meldung",
+            "fr": "Message",
+            "it": "Messaggio",
+            "nl": "Melding",
+            "es": "Mensaje"
           },
           "example": "Add the parmesan"
         },
@@ -151,7 +251,12 @@
           "name": "criticality",
           "type": "string",
           "title": {
-            "en": "Criticality"
+            "en": "Criticality",
+            "de": "Dringlichkeit",
+            "fr": "Criticité",
+            "it": "Criticità",
+            "nl": "Urgentie",
+            "es": "Criticidad"
           },
           "example": "WARNING"
         }
@@ -162,16 +267,31 @@
     {
       "id": "is_cooking",
       "title": {
-        "en": "Thermomix !{{is|isn't}} cooking"
+        "en": "Thermomix !{{is|isn't}} cooking",
+        "de": "Thermomix !{{kocht|kocht nicht}}",
+        "fr": "Le Thermomix !{{cuisine|ne cuisine pas}}",
+        "it": "Il Bimby !{{sta|non sta}} cucinando",
+        "nl": "Thermomix !{{is|is niet}} aan het koken",
+        "es": "Thermomix !{{está|no está}} cocinando"
       }
     },
     {
       "id": "remaining_less_than",
       "title": {
-        "en": "Remaining time !{{is|isn't}} less than…"
+        "en": "Remaining time !{{is|isn't}} less than…",
+        "de": "Restzeit !{{ist|ist nicht}} weniger als…",
+        "fr": "Le temps restant !{{est|n’est pas}} inférieur à…",
+        "it": "Il tempo rimanente !{{è|non è}} inferiore a…",
+        "nl": "Resterende tijd !{{is|is niet}} minder dan…",
+        "es": "El tiempo restante !{{es|no es}} inferior a…"
       },
       "titleFormatted": {
-        "en": "Remaining time !{{is|isn't}} less than [[minutes]] min"
+        "en": "Remaining time !{{is|isn't}} less than [[minutes]] min",
+        "de": "Restzeit !{{ist|ist nicht}} weniger als [[minutes]] min",
+        "fr": "Le temps restant !{{est|n’est pas}} inférieur à [[minutes]] min",
+        "it": "Il tempo rimanente !{{è|non è}} inferiore a [[minutes]] min",
+        "nl": "Resterende tijd !{{is|is niet}} minder dan [[minutes]] min",
+        "es": "El tiempo restante !{{es|no es}} inferior a [[minutes]] min"
       },
       "args": [
         {

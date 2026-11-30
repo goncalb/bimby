@@ -1,6 +1,11 @@
 {
   "id": "signed_in",
   "title": {
-    "en": "Cookidoo !{{is|isn't}} signed in"
+    "en": "Cookidoo !{{is|isn't}} signed in",
+    "de": "Cookidoo !{{ist|ist nicht}} angemeldet",
+    "fr": "Cookidoo !{{est|n’est pas}} connecté",
+    "it": "Cookidoo !{{è|non è}} connesso",
+    "nl": "Cookidoo !{{is|is niet}} aangemeld",
+    "es": "Cookidoo !{{tiene|no tiene}} la sesión iniciada"
   }
 }

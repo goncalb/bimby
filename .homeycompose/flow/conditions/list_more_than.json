@@ -1,10 +1,20 @@
 {
   "id": "list_more_than",
   "title": {
-    "en": "Shopping list !{{has|doesn't have}} more than…"
+    "en": "Shopping list !{{has|doesn't have}} more than…",
+    "de": "Einkaufsliste !{{hat|hat nicht}} mehr als…",
+    "fr": "La liste de courses !{{a|n’a pas}} plus de…",
+    "it": "La lista della spesa !{{ha|non ha}} più di…",
+    "nl": "Boodschappenlijst !{{heeft|heeft niet}} meer dan…",
+    "es": "La lista de la compra !{{tiene|no tiene}} más de…"
   },
   "titleFormatted": {
-    "en": "Shopping list !{{has|doesn't have}} more than [[count]] items left"
+    "en": "Shopping list !{{has|doesn't have}} more than [[count]] items left",
+    "de": "Einkaufsliste !{{hat|hat nicht}} mehr als [[count]] offene Artikel",
+    "fr": "La liste de courses !{{a|n’a pas}} plus de [[count]] articles restants",
+    "it": "La lista della spesa !{{ha|non ha}} più di [[count]] articoli rimanenti",
+    "nl": "Boodschappenlijst !{{heeft|heeft niet}} meer dan [[count]] resterende items",
+    "es": "La lista de la compra !{{tiene|no tiene}} más de [[count]] artículos restantes"
   },
   "args": [
     {

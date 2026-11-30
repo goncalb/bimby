@@ -1,17 +1,32 @@
 {
   "id": "meal_today",
   "title": {
-    "en": "Meal planned for today (at the set time)"
+    "en": "Meal planned for today (at the set time)",
+    "de": "Mahlzeit für heute geplant (zur gewählten Zeit)",
+    "fr": "Repas prévu aujourd’hui (à l’heure choisie)",
+    "it": "Pasto pianificato per oggi (all’ora impostata)",
+    "nl": "Maaltijd gepland voor vandaag (op de ingestelde tijd)",
+    "es": "Comida planificada para hoy (a la hora elegida)"
   },
   "hint": {
-    "en": "Fires once a day at the time set in the app settings, if a meal is planned."
+    "en": "Fires once a day at the time set in the app settings, if a meal is planned.",
+    "de": "Wird einmal täglich zur in den App-Einstellungen gewählten Zeit ausgelöst, wenn eine Mahlzeit geplant ist.",
+    "fr": "Se déclenche une fois par jour à l’heure choisie dans les réglages de l’app, si un repas est prévu.",
+    "it": "Si attiva una volta al giorno all’ora impostata nelle impostazioni dell’app, se è pianificato un pasto.",
+    "nl": "Wordt één keer per dag geactiveerd op de tijd uit de app-instellingen, als er een maaltijd gepland is.",
+    "es": "Se activa una vez al día a la hora elegida en los ajustes de la app, si hay una comida planificada."
   },
   "tokens": [
     {
       "name": "recipe",
       "type": "string",
       "title": {
-        "en": "Recipe"
+        "en": "Recipe",
+        "de": "Rezept",
+        "fr": "Recette",
+        "it": "Ricetta",
+        "nl": "Recept",
+        "es": "Receta"
       },
       "example": "Mushroom risotto"
     },
@@ -19,14 +34,24 @@
       "name": "url",
       "type": "string",
       "title": {
-        "en": "Recipe link"
+        "en": "Recipe link",
+        "de": "Rezept-Link",
+        "fr": "Lien de la recette",
+        "it": "Link alla ricetta",
+        "nl": "Receptlink",
+        "es": "Enlace a la receta"
       }
     },
     {
       "name": "tomorrow",
       "type": "string",
       "title": {
-        "en": "Tomorrow's recipe"
+        "en": "Tomorrow's recipe",
+        "de": "Rezept für morgen",
+        "fr": "Recette de demain",
+        "it": "Ricetta di domani",
+        "nl": "Recept voor morgen",
+        "es": "Receta de mañana"
       },
       "example": "Lentil soup"
     }

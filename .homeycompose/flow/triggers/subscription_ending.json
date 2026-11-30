@@ -1,17 +1,32 @@
 {
   "id": "subscription_ending",
   "title": {
-    "en": "Cookidoo subscription ends soon"
+    "en": "Cookidoo subscription ends soon",
+    "de": "Cookidoo-Abo endet bald",
+    "fr": "L’abonnement Cookidoo se termine bientôt",
+    "it": "L’abbonamento Cookidoo scade a breve",
+    "nl": "Cookidoo-abonnement verloopt binnenkort",
+    "es": "La suscripción a Cookidoo termina pronto"
   },
   "hint": {
-    "en": "Fires once a day within the warning period set in the app settings."
+    "en": "Fires once a day within the warning period set in the app settings.",
+    "de": "Wird innerhalb der in den App-Einstellungen gewählten Frist einmal täglich ausgelöst.",
+    "fr": "Se déclenche une fois par jour pendant la période d’avertissement choisie dans les réglages de l’app.",
+    "it": "Si attiva una volta al giorno nel periodo di avviso impostato nelle impostazioni dell’app.",
+    "nl": "Wordt één keer per dag geactiveerd binnen de waarschuwingsperiode uit de app-instellingen.",
+    "es": "Se activa una vez al día dentro del periodo de aviso elegido en los ajustes de la app."
   },
   "tokens": [
     {
       "name": "type",
       "type": "string",
       "title": {
-        "en": "Subscription"
+        "en": "Subscription",
+        "de": "Abo",
+        "fr": "Abonnement",
+        "it": "Abbonamento",
+        "nl": "Abonnement",
+        "es": "Suscripción"
       },
       "example": "premium"
     },
@@ -19,7 +34,12 @@
       "name": "days",
       "type": "number",
       "title": {
-        "en": "Days left"
+        "en": "Days left",
+        "de": "Verbleibende Tage",
+        "fr": "Jours restants",
+        "it": "Giorni rimanenti",
+        "nl": "Resterende dagen",
+        "es": "Días restantes"
       },
       "example": 14
     }

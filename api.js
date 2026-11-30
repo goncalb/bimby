@@ -6,6 +6,7 @@
  */
 
 const { CookidooAccount } = require('./lib/CookidooAccount');
+const { dictionary } = require('./lib/i18n');
 
 const c = (homey) => homey.app.cookidoo;
 
@@ -13,6 +14,10 @@ module.exports = {
   async getStatus({ homey }) {
     c(homey).markViewed();
     return { ...c(homey).publicSnapshot(), prefs: c(homey).prefs, thermomix: homey.app.thermomixDevices().map((d) => homey.app.publicThermomix(d)) };
+  },
+
+  async i18n({ homey }) {
+    return dictionary(homey);
   },
 
   async viewing({ homey }) {

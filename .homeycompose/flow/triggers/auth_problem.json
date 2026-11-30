@@ -1,17 +1,32 @@
 {
   "id": "auth_problem",
   "title": {
-    "en": "Cookidoo sign-in failed"
+    "en": "Cookidoo sign-in failed",
+    "de": "Cookidoo-Anmeldung fehlgeschlagen",
+    "fr": "Échec de la connexion à Cookidoo",
+    "it": "Accesso a Cookidoo non riuscito",
+    "nl": "Aanmelden bij Cookidoo mislukt",
+    "es": "Error al iniciar sesión en Cookidoo"
   },
   "hint": {
-    "en": "Sign in again from the app settings page."
+    "en": "Sign in again from the app settings page.",
+    "de": "Melde dich in den App-Einstellungen erneut an.",
+    "fr": "Reconnectez-vous depuis les réglages de l’app.",
+    "it": "Accedi di nuovo dalle impostazioni dell’app.",
+    "nl": "Meld je opnieuw aan via de app-instellingen.",
+    "es": "Vuelve a iniciar sesión desde los ajustes de la app."
   },
   "tokens": [
     {
       "name": "error",
       "type": "string",
       "title": {
-        "en": "Error"
+        "en": "Error",
+        "de": "Fehler",
+        "fr": "Erreur",
+        "it": "Errore",
+        "nl": "Fout",
+        "es": "Error"
       }
     }
   ]

@@ -1,7 +1,12 @@
 {
   "type": "string",
   "title": {
-    "en": "Recipe"
+    "en": "Recipe",
+    "de": "Rezept",
+    "fr": "Recette",
+    "it": "Ricetta",
+    "nl": "Recept",
+    "es": "Receta"
   },
   "getable": true,
   "setable": false,

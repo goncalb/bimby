@@ -1,17 +1,32 @@
 {
   "id": "add_recipe_ingredients",
   "title": {
-    "en": "Add a recipe's ingredients to the list"
+    "en": "Add a recipe's ingredients to the list",
+    "de": "Zutaten eines Rezepts zur Liste hinzufügen",
+    "fr": "Ajouter les ingrédients d’une recette à la liste",
+    "it": "Aggiungi gli ingredienti di una ricetta alla lista",
+    "nl": "Ingrediënten van een recept aan de lijst toevoegen",
+    "es": "Añadir los ingredientes de una receta a la lista"
   },
   "titleFormatted": {
-    "en": "Add ingredients of [[recipe]] to the list"
+    "en": "Add ingredients of [[recipe]] to the list",
+    "de": "Zutaten von [[recipe]] zur Liste hinzufügen",
+    "fr": "Ajouter les ingrédients de [[recipe]] à la liste",
+    "it": "Aggiungi gli ingredienti di [[recipe]] alla lista",
+    "nl": "Ingrediënten van [[recipe]] aan de lijst toevoegen",
+    "es": "Añadir los ingredientes de [[recipe]] a la lista"
   },
   "args": [
     {
       "type": "autocomplete",
       "name": "recipe",
       "placeholder": {
-        "en": "Recipe from your plan, or a recipe ID"
+        "en": "Recipe from your plan, or a recipe ID",
+        "de": "Rezept aus deinem Plan oder eine Rezept-ID",
+        "fr": "Recette de votre planning, ou un ID de recette",
+        "it": "Ricetta del tuo piano o un ID ricetta",
+        "nl": "Recept uit je plan of een recept-ID",
+        "es": "Receta de tu plan o un ID de receta"
       }
     }
   ]

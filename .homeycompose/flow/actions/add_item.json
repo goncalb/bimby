@@ -1,17 +1,32 @@
 {
   "id": "add_item",
   "title": {
-    "en": "Add to additional purchases"
+    "en": "Add to additional purchases",
+    "de": "Zu zusätzlichen Einkäufen hinzufügen",
+    "fr": "Ajouter aux achats supplémentaires",
+    "it": "Aggiungi agli acquisti aggiuntivi",
+    "nl": "Toevoegen aan extra boodschappen",
+    "es": "Añadir a compras adicionales"
   },
   "titleFormatted": {
-    "en": "Add [[item]] to additional purchases"
+    "en": "Add [[item]] to additional purchases",
+    "de": "[[item]] zu zusätzlichen Einkäufen hinzufügen",
+    "fr": "Ajouter [[item]] aux achats supplémentaires",
+    "it": "Aggiungi [[item]] agli acquisti aggiuntivi",
+    "nl": "[[item]] toevoegen aan extra boodschappen",
+    "es": "Añadir [[item]] a compras adicionales"
   },
   "args": [
     {
       "type": "text",
       "name": "item",
       "placeholder": {
-        "en": "Coffee beans"
+        "en": "Coffee beans",
+        "de": "Kaffeebohnen",
+        "fr": "Café en grains",
+        "it": "Caffè in grani",
+        "nl": "Koffiebonen",
+        "es": "Café en grano"
       }
     }
   ]

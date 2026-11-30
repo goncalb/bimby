@@ -1,17 +1,32 @@
 {
   "id": "remove_recipe_ingredients",
   "title": {
-    "en": "Remove a recipe from the list"
+    "en": "Remove a recipe from the list",
+    "de": "Ein Rezept von der Liste entfernen",
+    "fr": "Retirer une recette de la liste",
+    "it": "Rimuovi una ricetta dalla lista",
+    "nl": "Een recept van de lijst verwijderen",
+    "es": "Quitar una receta de la lista"
   },
   "titleFormatted": {
-    "en": "Remove [[recipe]] from the list"
+    "en": "Remove [[recipe]] from the list",
+    "de": "[[recipe]] von der Liste entfernen",
+    "fr": "Retirer [[recipe]] de la liste",
+    "it": "Rimuovi [[recipe]] dalla lista",
+    "nl": "[[recipe]] van de lijst verwijderen",
+    "es": "Quitar [[recipe]] de la lista"
   },
   "args": [
     {
       "type": "autocomplete",
       "name": "recipe",
       "placeholder": {
-        "en": "Recipe on the list"
+        "en": "Recipe on the list",
+        "de": "Rezept auf der Liste",
+        "fr": "Recette sur la liste",
+        "it": "Ricetta nella lista",
+        "nl": "Recept op de lijst",
+        "es": "Receta de la lista"
       }
     }
   ]

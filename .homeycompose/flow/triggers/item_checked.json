@@ -1,14 +1,24 @@
 {
   "id": "item_checked",
   "title": {
-    "en": "An item was checked off"
+    "en": "An item was checked off",
+    "de": "Ein Artikel wurde abgehakt",
+    "fr": "Un article a été coché",
+    "it": "Un articolo è stato spuntato",
+    "nl": "Er is een item afgevinkt",
+    "es": "Se marcó un artículo"
   },
   "tokens": [
     {
       "name": "item",
       "type": "string",
       "title": {
-        "en": "Item"
+        "en": "Item",
+        "de": "Artikel",
+        "fr": "Article",
+        "it": "Articolo",
+        "nl": "Item",
+        "es": "Artículo"
       },
       "example": "Onion"
     },
@@ -16,7 +26,12 @@
       "name": "remaining",
       "type": "number",
       "title": {
-        "en": "Items left"
+        "en": "Items left",
+        "de": "Verbleibende Artikel",
+        "fr": "Articles restants",
+        "it": "Articoli rimanenti",
+        "nl": "Resterende items",
+        "es": "Artículos restantes"
       },
       "example": 8
     }

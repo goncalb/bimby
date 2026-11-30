@@ -31,14 +31,14 @@ class ThermomixDriver extends Homey.Driver {
       return true;
     });
     session.setHandler('login', async ({ username, password }) => {
-      if (!localization) throw new Error('Choose a country and language first');
+      if (!localization) throw new Error(this.homey.__('errors.chooseCountry'));
       await cookidoo.login({ email: username, password, ...localization });
       return true;
     });
     session.setHandler('list_devices', async () => {
       const devices = await cookidoo.listTM7();
       if (devices.length === 0) {
-        throw new Error('No Thermomix TM7 found on this Cookidoo account. Live status only works with a TM7.');
+        throw new Error(this.homey.__('errors.noTm7'));
       }
       return devices;
     });

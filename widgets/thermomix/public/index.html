@@ -43,6 +43,15 @@
   <div class="hd"><span class="t" id="name">Thermomix</span><span class="chip" id="state">–</span></div>
   <div id="body"></div>
   <script>
+    let DICT = {};
+    const L = (text, vars) => { let o = (text && DICT[text]) || text || ''; if (vars) Object.entries(vars).forEach(([k, v]) => { o = o.split(`{${k}}`).join(String(v)); }); return o; };
+    function translateDom() {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const n = [];
+      while (w.nextNode()) n.push(w.currentNode);
+      n.forEach((x) => { const k = x.nodeValue.trim(); if (k && DICT[k]) x.nodeValue = x.nodeValue.replace(k, DICT[k]); });
+      document.querySelectorAll('[placeholder],[aria-label]').forEach((el) => ['placeholder', 'aria-label'].forEach((a) => { const v = el.getAttribute(a); if (v && DICT[v]) el.setAttribute(a, DICT[v]); }));
+    }
+    const loadI18n = (Homey) => Homey.api('GET', '/i18n').then((i) => { DICT = (i && i.dict) || {}; translateDom(); }).catch(() => null);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const C = 2 * Math.PI * 56;
     let t = null;
@@ -62,27 +71,27 @@
       const state = document.getElementById('state');
       if (!t) {
         state.className = 'chip'; state.textContent = '–';
-        body.innerHTML = '<div class="empty">Add your Thermomix TM7 in Homey.</div>';
+        body.innerHTML = `<div class="empty">${L('Add your Thermomix TM7 in Homey.')}</div>`;
         return;
       }
       document.getElementById('name').textContent = t.name || 'Thermomix';
       if (!live() && t.state !== 'done') {
         total = 0;
-        state.className = 'chip'; state.textContent = t.online === false ? 'Offline' : 'Idle';
+        state.className = 'chip'; state.textContent = L(t.online === false ? 'Offline' : 'Idle');
         body.innerHTML = '<div class="idle"><svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)" aria-hidden="true"><path d="M12.5 11h23M20 11V8h8v3M14 11l1.5 17M34 11l-1.5 17M22.5 14.5a1.5 1.5 0 013 0V25a1.5 1.5 0 01-3 0zM12 28h24a2 2 0 011.9 1.4l3 10A2 2 0 0139 42H9a2 2 0 01-1.9-2.6l3-10A2 2 0 0112 28z"/></svg>'
-          + `<div><div class="s">${t.online === false ? 'Offline' : 'Ready'}</div><div class="muted">Shows the timer when a recipe starts.</div></div></div>`;
+          + `<div><div class="s">${L(t.online === false ? 'Offline' : 'Ready')}</div><div class="muted">${L('Shows the timer when a recipe starts.')}</div></div></div>`;
         return;
       }
       const rem = remaining();
       if (live() && rem != null) total = Math.max(total, rem);
       state.className = 'chip ember';
-      state.textContent = t.state === 'paused' ? 'Paused' : (t.state === 'done' ? 'Done' : 'Cooking');
+      state.textContent = L(t.state === 'paused' ? 'Paused' : (t.state === 'done' ? 'Done' : 'Cooking'));
       const frac = t.state === 'done' ? 1 : (total ? 1 - rem / total : 0);
       const chips = [t.stepText || (t.step && t.step !== '—' ? t.step : ''), t.temperature != null ? `${t.temperature} → ${t.target ?? '–'} °C` : ''].filter(Boolean).map((c) => `<span class="chip">${esc(c)}</span>`).join('');
-      body.innerHTML = `<div class="live"><svg class="ring" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Time left">`
+      body.innerHTML = `<div class="live"><svg class="ring" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="${L('Time left')}">`
         + `<circle cx="66" cy="66" r="56" fill="none" stroke="var(--ember-200)" stroke-width="11"/>`
         + `<circle id="arc" cx="66" cy="66" r="56" fill="none" stroke="var(--ember-600)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}" transform="rotate(-90 66 66)"/>`
-        + `<text id="time" x="66" y="72" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="700" font-family="inherit">${t.state === 'done' ? 'Done' : (rem != null ? mmss(rem) : '–')}</text></svg>`
+        + `<text id="time" x="66" y="72" text-anchor="middle" fill="var(--ink)" font-size="26" font-weight="700" font-family="inherit">${t.state === 'done' ? L('Done') : (rem != null ? mmss(rem) : '–')}</text></svg>`
         + `${t.recipe && t.recipe !== '—' ? `<div class="rc">${esc(t.recipe)}</div>` : ''}<div class="chips">${chips}</div>`
         + `${t.message && t.message !== '—' && live() ? `<div class="msg">${esc(t.message)}</div>` : ''}</div>`;
     }
@@ -106,7 +115,7 @@
       HY = Homey;
       const load = () => Homey.api('GET', '/').then((d) => { t = d; render(); });
       Homey.on('thermomix.update', (d) => { if (d) { t = d; render(); fit(); } else load().then(fit).catch(() => null); });
-      load().catch(() => { t = null; render(); }).finally(() => { Homey.ready(); fit(); });
+      loadI18n(Homey).then(load).catch(() => { t = null; render(); }).finally(() => { Homey.ready(); fit(); });
     }
   </script>
 </body>

@@ -1,7 +1,12 @@
 {
   "type": "boolean",
   "title": {
-    "en": "Cooking finished"
+    "en": "Cooking finished",
+    "de": "Kochen beendet",
+    "fr": "Cuisson terminée",
+    "it": "Cottura terminata",
+    "nl": "Koken klaar",
+    "es": "Cocción terminada"
   },
   "getable": true,
   "setable": false,
@@ -9,9 +14,19 @@
   "icon": "/assets/capabilities/alarm_done.svg",
   "insights": true,
   "insightsTitleTrue": {
-    "en": "Finished"
+    "en": "Finished",
+    "de": "Fertig",
+    "fr": "Terminé",
+    "it": "Finito",
+    "nl": "Klaar",
+    "es": "Terminado"
   },
   "insightsTitleFalse": {
-    "en": "Not finished"
+    "en": "Not finished",
+    "de": "Nicht fertig",
+    "fr": "Pas terminé",
+    "it": "Non finito",
+    "nl": "Niet klaar",
+    "es": "Sin terminar"
   }
 }

@@ -1,10 +1,20 @@
 {
   "id": "get_meal",
   "title": {
-    "en": "Get the planned meal"
+    "en": "Get the planned meal",
+    "de": "Geplante Mahlzeit abrufen",
+    "fr": "Obtenir le repas prévu",
+    "it": "Ottieni il pasto pianificato",
+    "nl": "Geplande maaltijd ophalen",
+    "es": "Obtener la comida planificada"
   },
   "titleFormatted": {
-    "en": "Get the planned meal for [[when]]"
+    "en": "Get the planned meal for [[when]]",
+    "de": "Geplante Mahlzeit für [[when]] abrufen",
+    "fr": "Obtenir le repas prévu pour [[when]]",
+    "it": "Ottieni il pasto pianificato per [[when]]",
+    "nl": "Geplande maaltijd voor [[when]] ophalen",
+    "es": "Obtener la comida planificada para [[when]]"
   },
   "advanced": true,
   "args": [
@@ -15,13 +25,23 @@
         {
           "id": "today",
           "label": {
-            "en": "today"
+            "en": "today",
+            "de": "heute",
+            "fr": "aujourd’hui",
+            "it": "oggi",
+            "nl": "vandaag",
+            "es": "hoy"
           }
         },
         {
           "id": "tomorrow",
           "label": {
-            "en": "tomorrow"
+            "en": "tomorrow",
+            "de": "morgen",
+            "fr": "demain",
+            "it": "domani",
+            "nl": "morgen",
+            "es": "mañana"
           }
         }
       ]
@@ -32,7 +52,12 @@
       "name": "recipe",
       "type": "string",
       "title": {
-        "en": "Recipe"
+        "en": "Recipe",
+        "de": "Rezept",
+        "fr": "Recette",
+        "it": "Ricetta",
+        "nl": "Recept",
+        "es": "Receta"
       },
       "example": "Mushroom risotto"
     },
@@ -40,7 +65,12 @@
       "name": "url",
       "type": "string",
       "title": {
-        "en": "Recipe link"
+        "en": "Recipe link",
+        "de": "Rezept-Link",
+        "fr": "Lien de la recette",
+        "it": "Link alla ricetta",
+        "nl": "Receptlink",
+        "es": "Enlace a la receta"
       }
     }
   ]

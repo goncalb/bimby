@@ -1,6 +1,11 @@
 {
   "name": {
-    "en": "Shopping list"
+    "en": "Shopping list",
+    "de": "Einkaufsliste",
+    "fr": "Liste de courses",
+    "it": "Lista della spesa",
+    "nl": "Boodschappenlijst",
+    "es": "Lista de la compra"
   },
   "height": 380,
   "api": {
@@ -19,6 +24,10 @@
     "viewing": {
       "method": "POST",
       "path": "/viewing"
+    },
+    "i18n": {
+      "method": "GET",
+      "path": "/i18n"
     }
   },
   "settings": [],

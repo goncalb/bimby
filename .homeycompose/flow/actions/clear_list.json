@@ -1,6 +1,11 @@
 {
   "id": "clear_list",
   "title": {
-    "en": "Clear the shopping list"
+    "en": "Clear the shopping list",
+    "de": "Einkaufsliste leeren",
+    "fr": "Vider la liste de courses",
+    "it": "Svuota la lista della spesa",
+    "nl": "Boodschappenlijst leegmaken",
+    "es": "Vaciar la lista de la compra"
   }
 }

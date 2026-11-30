@@ -1,6 +1,11 @@
 {
   "name": {
-    "en": "Meal plan"
+    "en": "Meal plan",
+    "de": "Wochenplan",
+    "fr": "Planning des repas",
+    "it": "Piano dei pasti",
+    "nl": "Maaltijdplan",
+    "es": "Plan de comidas"
   },
   "height": 400,
   "api": {
@@ -11,6 +16,10 @@
     "viewing": {
       "method": "POST",
       "path": "/viewing"
+    },
+    "i18n": {
+      "method": "GET",
+      "path": "/i18n"
     }
   },
   "settings": [],

@@ -1,17 +1,32 @@
 {
   "id": "check_item",
   "title": {
-    "en": "Check off an item"
+    "en": "Check off an item",
+    "de": "Einen Artikel abhaken",
+    "fr": "Cocher un article",
+    "it": "Spunta un articolo",
+    "nl": "Een item afvinken",
+    "es": "Marcar un artículo"
   },
   "titleFormatted": {
-    "en": "Check off [[item]]"
+    "en": "Check off [[item]]",
+    "de": "[[item]] abhaken",
+    "fr": "Cocher [[item]]",
+    "it": "Spunta [[item]]",
+    "nl": "[[item]] afvinken",
+    "es": "Marcar [[item]]"
   },
   "args": [
     {
       "type": "autocomplete",
       "name": "item",
       "placeholder": {
-        "en": "Search the list"
+        "en": "Search the list",
+        "de": "Liste durchsuchen",
+        "fr": "Rechercher dans la liste",
+        "it": "Cerca nella lista",
+        "nl": "Lijst doorzoeken",
+        "es": "Buscar en la lista"
       }
     }
   ]

@@ -1,10 +1,20 @@
 {
   "id": "subscription_is",
   "title": {
-    "en": "Cookidoo subscription !{{is|isn't}}…"
+    "en": "Cookidoo subscription !{{is|isn't}}…",
+    "de": "Cookidoo-Abo !{{ist|ist nicht}}…",
+    "fr": "L’abonnement Cookidoo !{{est|n’est pas}}…",
+    "it": "L’abbonamento Cookidoo !{{è|non è}}…",
+    "nl": "Cookidoo-abonnement !{{is|is niet}}…",
+    "es": "La suscripción a Cookidoo !{{es|no es}}…"
   },
   "titleFormatted": {
-    "en": "Cookidoo subscription !{{is|isn't}} [[type]]"
+    "en": "Cookidoo subscription !{{is|isn't}} [[type]]",
+    "de": "Cookidoo-Abo !{{ist|ist nicht}} [[type]]",
+    "fr": "L’abonnement Cookidoo !{{est|n’est pas}} [[type]]",
+    "it": "L’abbonamento Cookidoo !{{è|non è}} [[type]]",
+    "nl": "Cookidoo-abonnement !{{is|is niet}} [[type]]",
+    "es": "La suscripción a Cookidoo !{{es|no es}} [[type]]"
   },
   "args": [
     {
@@ -20,13 +30,23 @@
         {
           "id": "trial",
           "label": {
-            "en": "Trial"
+            "en": "Trial",
+            "de": "Testabo",
+            "fr": "Essai",
+            "it": "Prova",
+            "nl": "Proefperiode",
+            "es": "Prueba"
           }
         },
         {
           "id": "free",
           "label": {
-            "en": "Free"
+            "en": "Free",
+            "de": "Kostenlos",
+            "fr": "Gratuit",
+            "it": "Gratuito",
+            "nl": "Gratis",
+            "es": "Gratis"
           }
         }
       ]

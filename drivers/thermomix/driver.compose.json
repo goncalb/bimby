@@ -25,15 +25,30 @@
   "capabilitiesOptions": {
     "measure_temperature": {
       "title": {
-        "en": "Bowl temperature"
+        "en": "Bowl temperature",
+        "de": "Temperatur im Mixtopf",
+        "fr": "Température du bol",
+        "it": "Temperatura del boccale",
+        "nl": "Temperatuur mengkom",
+        "es": "Temperatura del vaso"
       }
     },
     "button.reregister": {
       "title": {
-        "en": "Reconnect live status"
+        "en": "Reconnect live status",
+        "de": "Live-Status neu verbinden",
+        "fr": "Reconnecter le statut en direct",
+        "it": "Riconnetti lo stato in tempo reale",
+        "nl": "Live-status opnieuw verbinden",
+        "es": "Reconectar el estado en directo"
       },
       "desc": {
-        "en": "Registers a new push connection with Cookidoo remote monitoring."
+        "en": "Registers a new push connection with Cookidoo remote monitoring.",
+        "de": "Registriert eine neue Push-Verbindung bei der Cookidoo-Fernüberwachung.",
+        "fr": "Enregistre une nouvelle connexion push auprès de la surveillance à distance Cookidoo.",
+        "it": "Registra una nuova connessione push con il monitoraggio remoto di Cookidoo.",
+        "nl": "Registreert een nieuwe pushverbinding bij Cookidoo-bewaking op afstand.",
+        "es": "Registra una nueva conexión push con la supervisión remota de Cookidoo."
       },
       "maintenanceAction": true
     }
@@ -58,10 +73,20 @@
       "template": "login_credentials",
       "options": {
         "usernameLabel": {
-          "en": "Cookidoo email"
+          "en": "Cookidoo email",
+          "de": "Cookidoo-E-Mail",
+          "fr": "E-mail Cookidoo",
+          "it": "E-mail Cookidoo",
+          "nl": "Cookidoo-e-mail",
+          "es": "Correo de Cookidoo"
         },
         "usernamePlaceholder": {
-          "en": "you@example.com"
+          "en": "you@example.com",
+          "de": "du@beispiel.ch",
+          "fr": "vous@exemple.ch",
+          "it": "tu@esempio.it",
+          "nl": "jij@voorbeeld.nl",
+          "es": "tu@ejemplo.es"
         }
       },
       "navigation": {
@@ -85,14 +110,24 @@
     {
       "type": "group",
       "label": {
-        "en": "Monitoring"
+        "en": "Monitoring",
+        "de": "Überwachung",
+        "fr": "Surveillance",
+        "it": "Monitoraggio",
+        "nl": "Bewaking",
+        "es": "Supervisión"
       },
       "children": [
         {
           "id": "almost_done_minutes",
           "type": "number",
           "label": {
-            "en": "\"Almost done\" threshold"
+            "en": "\"Almost done\" threshold",
+            "de": "Schwelle „Fast fertig“",
+            "fr": "Seuil « Presque terminé »",
+            "it": "Soglia «Quasi pronto»",
+            "nl": "Drempel \"Bijna klaar\"",
+            "es": "Umbral «Casi listo»"
           },
           "value": 5,
           "min": 1,
@@ -105,7 +140,12 @@
           "id": "done_alarm_minutes",
           "type": "number",
           "label": {
-            "en": "Clear finished alarm after"
+            "en": "Clear finished alarm after",
+            "de": "Fertig-Alarm zurücksetzen nach",
+            "fr": "Effacer l’alarme « terminé » après",
+            "it": "Cancella l’allarme «finito» dopo",
+            "nl": "\"Klaar\"-alarm wissen na",
+            "es": "Borrar la alarma «terminado» tras"
           },
           "value": 10,
           "min": 1,
@@ -119,7 +159,12 @@
     {
       "type": "group",
       "label": {
-        "en": "Status"
+        "en": "Status",
+        "de": "Status",
+        "fr": "Statut",
+        "it": "Stato",
+        "nl": "Status",
+        "es": "Estado"
       },
       "children": [
         {

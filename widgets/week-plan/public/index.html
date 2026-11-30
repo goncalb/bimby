@@ -47,6 +47,15 @@
   <div class="hd"><span class="t">Meal plan</span><span class="chip leaf" id="count">–</span></div>
   <div id="body"></div>
   <script>
+    let DICT = {};
+    const L = (text, vars) => { let o = (text && DICT[text]) || text || ''; if (vars) Object.entries(vars).forEach(([k, v]) => { o = o.split(`{${k}}`).join(String(v)); }); return o; };
+    function translateDom() {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const n = [];
+      while (w.nextNode()) n.push(w.currentNode);
+      n.forEach((x) => { const k = x.nodeValue.trim(); if (k && DICT[k]) x.nodeValue = x.nodeValue.replace(k, DICT[k]); });
+      document.querySelectorAll('[placeholder],[aria-label]').forEach((el) => ['placeholder', 'aria-label'].forEach((a) => { const v = el.getAttribute(a); if (v && DICT[v]) el.setAttribute(a, DICT[v]); }));
+    }
+    const loadI18n = (Homey) => Homey.api('GET', '/i18n').then((i) => { DICT = (i && i.dict) || {}; translateDom(); }).catch(() => null);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const bg = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')` : '');
     const keyOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -59,17 +68,17 @@
     function render(week) {
       const list = days(week, 6);
       const planned = list.reduce((n, d) => n + d.recipes.length, 0);
-      document.getElementById('count').textContent = `${planned} planned`;
+      document.getElementById('count').textContent = L('{n} planned', { n: planned });
       const [today, ...rest] = list;
       const meal = today.recipes[0];
       const hero = meal
-        ? `<div class="hero"><span class="ph" style="${bg(meal.image)}"></span><div style="min-width:0"><div class="ey">Today</div><div class="nm">${esc(meal.name)}</div>${meal.totalTime ? `<div class="m">${Math.round(meal.totalTime / 60)} min</div>` : ''}</div></div>`
-        : '<div class="hero"><div style="padding:6px 4px"><div class="ey">Today</div><div class="nm">Nothing planned</div></div></div>';
+        ? `<div class="hero"><span class="ph" style="${bg(meal.image)}"></span><div style="min-width:0"><div class="ey">${L('Today')}</div><div class="nm">${esc(meal.name)}</div>${meal.totalTime ? `<div class="m">${Math.round(meal.totalTime / 60)} min</div>` : ''}</div></div>`
+        : `<div class="hero"><div style="padding:6px 4px"><div class="ey">${L('Today')}</div><div class="nm">${L('Nothing planned')}</div></div></div>`;
       const rows = rest.map((d) => {
         const dt = new Date(`${d.day}T12:00:00`);
         const r = d.recipes[0];
         return `<div class="day"><div class="date"><div class="d">${esc(dt.toLocaleDateString(undefined, { weekday: 'short' }).replace('.', ''))}</div><div class="n">${dt.getDate()}</div></div>`
-          + (r ? `<span class="th" style="${bg(r.image)}"></span><span class="meal">${esc(r.name)}${d.recipes.length > 1 ? ` +${d.recipes.length - 1}` : ''}</span>` : '<span class="none">Nothing planned</span>')
+          + (r ? `<span class="th" style="${bg(r.image)}"></span><span class="meal">${esc(r.name)}${d.recipes.length > 1 ? ` +${d.recipes.length - 1}` : ''}</span>` : `<span class="none">${L('Nothing planned')}</span>`)
           + '</div>';
       }).join('');
       document.getElementById('body').innerHTML = hero + rows;
@@ -78,8 +87,8 @@
     function onHomeyReady(Homey) {
       setInterval(() => { if (!document.hidden) Homey.api('POST', '/viewing').catch(() => null); }, 60 * 1000);
       Homey.on('cookidoo.update', (s) => { if (s && s.week) render(s.week); });
-      Homey.api('GET', '/').then(render)
-        .catch(() => { document.getElementById('body').innerHTML = '<div class="empty">Sign in to Cookidoo in the app settings.</div>'; })
+      loadI18n(Homey).then(() => Homey.api('GET', '/')).then(render)
+        .catch(() => { document.getElementById('body').innerHTML = `<div class="empty">${L('Sign in to Cookidoo in the app settings.')}</div>`; })
         .finally(() => Homey.ready());
     }
   </script>

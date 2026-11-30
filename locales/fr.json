@@ -1,0 +1,26 @@
+{
+  "pair": {
+    "locale": {
+      "title": "Votre pays Cookidoo",
+      "subtitle": "Choisissez le pays et la langue de votre compte Cookidoo. Ils déterminent le site Cookidoo et la langue des recettes.",
+      "country": "Pays",
+      "language": "Langue",
+      "next": "Suivant",
+      "checking": "Vérification de votre connexion Cookidoo…"
+    }
+  },
+  "errors": {
+    "noTm7": "Aucun Thermomix TM7 trouvé sur ce compte Cookidoo. Le statut en direct ne fonctionne qu’avec un TM7.",
+    "chooseCountry": "Choisissez d’abord un pays et une langue",
+    "notSignedIn": "Non connecté à Cookidoo. Ouvrez les réglages de l’app pour vous connecter."
+  },
+  "tokens": {
+    "items_left": "Cookidoo · articles restants",
+    "additional_left": "Cookidoo · achats supplémentaires",
+    "meal_today": "Cookidoo · repas du jour",
+    "meal_tomorrow": "Cookidoo · repas de demain",
+    "meals_week": "Cookidoo · repas cette semaine",
+    "subscription": "Cookidoo · abonnement",
+    "subscription_days": "Cookidoo · jours d’abonnement restants"
+  }
+}

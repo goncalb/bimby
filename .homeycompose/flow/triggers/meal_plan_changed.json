@@ -1,14 +1,24 @@
 {
   "id": "meal_plan_changed",
   "title": {
-    "en": "The meal plan changed"
+    "en": "The meal plan changed",
+    "de": "Der Wochenplan wurde geändert",
+    "fr": "Le planning des repas a changé",
+    "it": "Il piano dei pasti è cambiato",
+    "nl": "Het maaltijdplan is gewijzigd",
+    "es": "El plan de comidas ha cambiado"
   },
   "tokens": [
     {
       "name": "summary",
       "type": "string",
       "title": {
-        "en": "Week summary"
+        "en": "Week summary",
+        "de": "Wochenübersicht",
+        "fr": "Résumé de la semaine",
+        "it": "Riepilogo della settimana",
+        "nl": "Weekoverzicht",
+        "es": "Resumen de la semana"
       },
       "example": "2026-11-20: Mushroom risotto"
     }

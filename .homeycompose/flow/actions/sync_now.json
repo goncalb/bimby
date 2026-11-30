@@ -1,6 +1,11 @@
 {
   "id": "sync_now",
   "title": {
-    "en": "Sync Cookidoo now"
+    "en": "Sync Cookidoo now",
+    "de": "Cookidoo jetzt synchronisieren",
+    "fr": "Synchroniser Cookidoo maintenant",
+    "it": "Sincronizza Cookidoo ora",
+    "nl": "Cookidoo nu synchroniseren",
+    "es": "Sincronizar Cookidoo ahora"
   }
 }

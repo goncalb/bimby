@@ -1,7 +1,12 @@
 {
   "type": "boolean",
   "title": {
-    "en": "Needs attention"
+    "en": "Needs attention",
+    "de": "Braucht Aufmerksamkeit",
+    "fr": "Requiert votre attention",
+    "it": "Richiede attenzione",
+    "nl": "Vraagt aandacht",
+    "es": "Requiere atención"
   },
   "getable": true,
   "setable": false,
@@ -9,7 +14,12 @@
   "icon": "/assets/capabilities/tm_message.svg",
   "insights": true,
   "insightsTitleTrue": {
-    "en": "Needs attention"
+    "en": "Needs attention",
+    "de": "Braucht Aufmerksamkeit",
+    "fr": "Requiert votre attention",
+    "it": "Richiede attenzione",
+    "nl": "Vraagt aandacht",
+    "es": "Requiere atención"
   },
   "insightsTitleFalse": {
     "en": "OK"

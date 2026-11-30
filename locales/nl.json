@@ -1,0 +1,26 @@
+{
+  "pair": {
+    "locale": {
+      "title": "Je Cookidoo-land",
+      "subtitle": "Kies het land en de taal van je Cookidoo-account. Dat bepaalt welke Cookidoo-site en receptentaal worden gebruikt.",
+      "country": "Land",
+      "language": "Taal",
+      "next": "Volgende",
+      "checking": "Je Cookidoo-aanmelding wordt gecontroleerd…"
+    }
+  },
+  "errors": {
+    "noTm7": "Geen Thermomix TM7 gevonden in dit Cookidoo-account. Live-status werkt alleen met een TM7.",
+    "chooseCountry": "Kies eerst een land en taal",
+    "notSignedIn": "Niet aangemeld bij Cookidoo. Open de app-instellingen om je aan te melden."
+  },
+  "tokens": {
+    "items_left": "Cookidoo · items over",
+    "additional_left": "Cookidoo · extra boodschappen",
+    "meal_today": "Cookidoo · maaltijd vandaag",
+    "meal_tomorrow": "Cookidoo · maaltijd morgen",
+    "meals_week": "Cookidoo · maaltijden deze week",
+    "subscription": "Cookidoo · abonnement",
+    "subscription_days": "Cookidoo · resterende abonnementsdagen"
+  }
+}

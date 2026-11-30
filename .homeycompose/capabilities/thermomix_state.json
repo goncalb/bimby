@@ -1,7 +1,12 @@
 {
   "type": "enum",
   "title": {
-    "en": "Status"
+    "en": "Status",
+    "de": "Status",
+    "fr": "Statut",
+    "it": "Stato",
+    "nl": "Status",
+    "es": "Estado"
   },
   "getable": true,
   "setable": false,
@@ -11,37 +16,67 @@
     {
       "id": "idle",
       "title": {
-        "en": "Idle"
+        "en": "Idle",
+        "de": "Bereit",
+        "fr": "Inactif",
+        "it": "Inattivo",
+        "nl": "Inactief",
+        "es": "Inactivo"
       }
     },
     {
       "id": "running",
       "title": {
-        "en": "Running"
+        "en": "Running",
+        "de": "Läuft",
+        "fr": "En cours",
+        "it": "In corso",
+        "nl": "Bezig",
+        "es": "En marcha"
       }
     },
     {
       "id": "paused",
       "title": {
-        "en": "Paused"
+        "en": "Paused",
+        "de": "Pausiert",
+        "fr": "En pause",
+        "it": "In pausa",
+        "nl": "Gepauzeerd",
+        "es": "En pausa"
       }
     },
     {
       "id": "done",
       "title": {
-        "en": "Done"
+        "en": "Done",
+        "de": "Fertig",
+        "fr": "Terminé",
+        "it": "Finito",
+        "nl": "Klaar",
+        "es": "Terminado"
       }
     },
     {
       "id": "acknowledged",
       "title": {
-        "en": "Acknowledged"
+        "en": "Acknowledged",
+        "de": "Bestätigt",
+        "fr": "Acquitté",
+        "it": "Confermato",
+        "nl": "Bevestigd",
+        "es": "Confirmado"
       }
     },
     {
       "id": "stale",
       "title": {
-        "en": "No update"
+        "en": "No update",
+        "de": "Keine Aktualisierung",
+        "fr": "Pas de mise à jour",
+        "it": "Nessun aggiornamento",
+        "nl": "Geen update",
+        "es": "Sin actualización"
       }
     }
   ]

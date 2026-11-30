@@ -1,6 +1,11 @@
 {
   "name": {
-    "en": "Thermomix live"
+    "en": "Thermomix live",
+    "de": "Thermomix live",
+    "fr": "Thermomix en direct",
+    "it": "Bimby in tempo reale",
+    "nl": "Thermomix live",
+    "es": "Thermomix en directo"
   },
   "height": 300,
   "api": {
@@ -11,6 +16,10 @@
     "viewing": {
       "method": "POST",
       "path": "/viewing"
+    },
+    "i18n": {
+      "method": "GET",
+      "path": "/i18n"
     }
   },
   "settings": [],

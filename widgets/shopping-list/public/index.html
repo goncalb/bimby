@@ -52,6 +52,15 @@
   <div class="more" id="more"></div>
   <form id="add"><input id="name" placeholder="Add an item…" aria-label="Add an item" autocomplete="off"><button aria-label="Add">+</button></form>
   <script>
+    let DICT = {};
+    const L = (text, vars) => { let o = (text && DICT[text]) || text || ''; if (vars) Object.entries(vars).forEach(([k, v]) => { o = o.split(`{${k}}`).join(String(v)); }); return o; };
+    function translateDom() {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const n = [];
+      while (w.nextNode()) n.push(w.currentNode);
+      n.forEach((x) => { const k = x.nodeValue.trim(); if (k && DICT[k]) x.nodeValue = x.nodeValue.replace(k, DICT[k]); });
+      document.querySelectorAll('[placeholder],[aria-label]').forEach((el) => ['placeholder', 'aria-label'].forEach((a) => { const v = el.getAttribute(a); if (v && DICT[v]) el.setAttribute(a, DICT[v]); }));
+    }
+    const loadI18n = (Homey) => Homey.api('GET', '/i18n').then((i) => { DICT = (i && i.dict) || {}; translateDom(); }).catch(() => null);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const bg = (u) => (u ? `background-image:url('${encodeURI(String(u)).replace(/'/g, '%27')}')` : '');
     const MAX = 25;
@@ -63,13 +72,13 @@
       const all = [...data.recipes.flatMap((r) => r.ingredients), ...data.additional];
       const open = all.filter((i) => !i.isOwned || fading.has(i.id));
       const left = all.filter((i) => !i.isOwned && !fading.has(i.id)).length;
-      document.getElementById('count').textContent = left ? `${left} left` : 'All done';
+      document.getElementById('count').textContent = left ? L('{n} left', { n: left }) : L('All done');
       document.getElementById('list').innerHTML = open.slice(0, MAX).map((i) => {
         const icon = i.image ? `<span class="ic" style="${bg(i.image)}"></span>` : `<span class="ic">${esc(String(i.name || '?').trim().charAt(0).toUpperCase())}</span>`;
         return `<div class="row ${fading.has(i.id) ? 'done' : ''}" role="listitem">${icon}<span class="nm">${esc(i.name)}${i.description ? `<span class="q">${esc(i.description)}</span>` : ''}</span>`
-          + `<button class="ck" data-id="${esc(i.id)}" aria-label="Tick ${esc(i.name)}"><span></span></button></div>`;
-      }).join('') || '<div class="empty">Nothing left to buy.</div>';
-      document.getElementById('more').textContent = open.length > MAX ? `+ ${open.length - MAX} more in the app` : '';
+          + `<button class="ck" data-id="${esc(i.id)}" aria-label="${L('Tick {name}', { name: i.name })}"><span></span></button></div>`;
+      }).join('') || `<div class="empty">${L('Nothing left to buy.')}</div>`;
+      document.getElementById('more').textContent = open.length > MAX ? L('+ {n} more in the app', { n: open.length - MAX }) : '';
     }
 
     function load() { return H.api('GET', '/').then((d) => { data = d; render(); }); }
@@ -99,7 +108,7 @@
         Homey.api('POST', '/items', { name }).then((d) => { data = d; render(); }).catch(() => { el.value = name; });
       });
       Homey.on('cookidoo.update', (s) => { if (s && s.shopping) { data = s.shopping; render(); } });
-      load().catch(() => { document.getElementById('list').innerHTML = '<div class="empty">Sign in to Cookidoo in the app settings.</div>'; }).finally(() => Homey.ready());
+      loadI18n(Homey).then(load).catch(() => { document.getElementById('list').innerHTML = `<div class="empty">${L('Sign in to Cookidoo in the app settings.')}</div>`; }).finally(() => Homey.ready());
     }
   </script>
 </body>

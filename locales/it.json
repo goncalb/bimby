@@ -1,0 +1,26 @@
+{
+  "pair": {
+    "locale": {
+      "title": "Il tuo paese Cookidoo",
+      "subtitle": "Scegli il paese e la lingua del tuo account Cookidoo. Determinano il sito Cookidoo e la lingua delle ricette.",
+      "country": "Paese",
+      "language": "Lingua",
+      "next": "Avanti",
+      "checking": "Verifica dell’accesso a Cookidoo…"
+    }
+  },
+  "errors": {
+    "noTm7": "Nessun Bimby TM7 trovato in questo account Cookidoo. Lo stato in tempo reale funziona solo con un TM7.",
+    "chooseCountry": "Scegli prima paese e lingua",
+    "notSignedIn": "Non hai effettuato l’accesso a Cookidoo. Apri le impostazioni dell’app per accedere."
+  },
+  "tokens": {
+    "items_left": "Cookidoo · articoli rimanenti",
+    "additional_left": "Cookidoo · acquisti aggiuntivi",
+    "meal_today": "Cookidoo · pasto di oggi",
+    "meal_tomorrow": "Cookidoo · pasto di domani",
+    "meals_week": "Cookidoo · pasti questa settimana",
+    "subscription": "Cookidoo · abbonamento",
+    "subscription_days": "Cookidoo · giorni di abbonamento rimanenti"
+  }
+}

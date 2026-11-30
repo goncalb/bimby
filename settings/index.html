@@ -292,6 +292,23 @@
     return `${country} · ${language}`;
   }
 
+  // ---- i18n: English text is the key; dictionaries come from the app (/i18n).
+  let DICT = {};
+  function L(text, vars) {
+    let out = (text && DICT[text]) || text || '';
+    if (vars) Object.entries(vars).forEach(([k, v]) => { out = out.split(`{${k}}`).join(String(v)); });
+    return out;
+  }
+  function translateDom(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => { const k = n.nodeValue.trim(); if (k && DICT[k]) n.nodeValue = n.nodeValue.replace(k, DICT[k]); });
+    root.querySelectorAll('[placeholder],[aria-label]').forEach((el) => {
+      ['placeholder', 'aria-label'].forEach((a) => { const v = el.getAttribute(a); if (v && DICT[v]) el.setAttribute(a, DICT[v]); });
+    });
+  }
+
   let H;
   let state = null; // last /status payload
   let tmList = [];
@@ -363,8 +380,8 @@
     const a = s.account;
     document.querySelectorAll('#tabs button:not([data-tab="account"])').forEach((b) => b.classList.toggle('hidden', !a.signedIn));
     if (!a.signedIn) {
-      $('sub').textContent = 'Not signed in';
-      setChip('', 'Signed out');
+      $('sub').textContent = L('Not signed in');
+      setChip('', L('Signed out'));
       $('authAlert').classList.add('hidden');
       showTab('account');
       if (!editingLogin) showLogin(a);
@@ -372,8 +389,8 @@
     }
     $('sub').textContent = marketLabel(a);
     $('authAlert').classList.toggle('hidden', !a.authProblem);
-    if (a.authProblem) setChip('danger', 'Sign in again');
-    else setChip('leaf', `Synced ${hhmm(s.at)}`, flash);
+    if (a.authProblem) setChip('danger', L('Sign in again'));
+    else setChip('leaf', L('Synced {time}', { time: hhmm(s.at) }), flash);
 
     renderToday(s);
     renderList();
@@ -387,10 +404,10 @@
     const meal = today && today.recipes[0];
     const p = today ? dateParts(today.day) : null;
     const html = meal
-      ? `${meal.image ? `<div class="pic" style="${cssUrl(meal.image)}"></div>` : ''}<div class="body"><div class="eyebrow">Today · ${esc(p.dow)} ${p.num}</div>`
+      ? `${meal.image ? `<div class="pic" style="${cssUrl(meal.image)}"></div>` : ''}<div class="body"><div class="eyebrow">${L('Today')} · ${esc(p.dow)} ${p.num}</div>`
         + `<div class="name">${esc(meal.name)}</div><div class="chips">${meal.totalTime ? `<span class="chip white">${Math.round(meal.totalTime / 60)} min</span>` : ''}`
-        + `<button class="chip white" data-url="${esc(meal.url)}">Open in Cookidoo</button></div></div>`
-      : '<div class="body"><div class="eyebrow">Today</div><div class="name">Nothing planned</div><div class="muted">Plan a recipe in Cookidoo or with the “Plan a recipe” flow card.</div></div>';
+        + `<button class="chip white" data-url="${esc(meal.url)}">${L('Open in Cookidoo')}</button></div></div>`
+      : `<div class="body"><div class="eyebrow">${L('Today')}</div><div class="name">${L('Nothing planned')}</div><div class="muted">${L('Plan a recipe in Cookidoo or with the “Plan a recipe” flow card.')}</div></div>`;
     if ($('hero').dataset.html !== html) { $('hero').innerHTML = html; $('hero').dataset.html = html; }
     $('tToBuy').textContent = s.remaining;
     $('tRecipes').textContent = s.recipesOnList;
@@ -402,7 +419,7 @@
     const p = dateParts(d.day);
     const meals = d.recipes.length
       ? d.recipes.map((r) => `<button class="meal" data-url="${esc(r.url)}"><span class="ph" style="${cssUrl(r.image)}"></span><span><span class="t">${esc(r.name)}</span>${r.totalTime ? `<span class="m" style="display:block">${Math.round(r.totalTime / 60)} min</span>` : ''}</span></button>`).join('')
-      : '<span class="nothing">Nothing planned</span>';
+      : `<span class="nothing">${L('Nothing planned')}</span>`;
     return `<div class="day ${d.day === todayKey() ? 'today' : ''}"><div class="date"><div class="d">${esc(p.dow)}</div><div class="n">${p.num}</div></div><div style="display:flex;flex-direction:column;gap:8px;min-width:0">${meals}</div></div>`;
   }
 
@@ -420,7 +437,7 @@
   function renderWeek(s) {
     const days = nextDays(s, 7);
     if (days.length) patch($('weekDays'), days.map((d) => ({ key: d.day, html: dayRow(d) })));
-    else emptyState($('weekDays'), 'No meal plan for the coming days.');
+    else emptyState($('weekDays'), L('No meal plan for the coming days.'));
   }
 
   // ----------------------------------------------------------- shopping list
@@ -429,7 +446,7 @@
   function itemRow(i, src) {
     const own = owned(i);
     const icon = i.image ? `<span class="ic" style="${cssUrl(i.image)}" aria-hidden="true"></span>` : `<span class="ic" aria-hidden="true">${esc(String(i.name || '?').trim().charAt(0).toUpperCase())}</span>`;
-    const del = i.kind === 'additional' ? `<button class="icon-btn" data-del="${esc(i.id)}" aria-label="Delete ${esc(i.name)}">${ICON_X}</button>` : '';
+    const del = i.kind === 'additional' ? `<button class="icon-btn" data-del="${esc(i.id)}" aria-label="${L('Delete')} ${esc(i.name)}">${ICON_X}</button>` : '';
     return `<label class="item ${own ? 'owned' : ''}">${icon}<span class="nm">${esc(i.name)}${i.description ? `<span class="q">${esc(i.description)}</span>` : ''}${src ? `<span class="src">${esc(src)}</span>` : ''}</span>`
       + `${del}<input type="checkbox" class="check" data-id="${esc(i.id)}" ${own ? 'checked' : ''} aria-label="${esc(i.name)}"></label>`;
   }
@@ -440,12 +457,12 @@
     const collapsed = !isOpen(key);
     const menuHtml = ui.openMenu === key && menu ? `<div class="menu" role="menu">${menu}</div>` : '';
     return `<div class="group ${collapsed ? 'collapsed' : ''}"><div class="ghead">`
-      + `<div class="gtoggle" role="button" tabindex="0" data-toggle="${esc(key)}" aria-expanded="${!collapsed}" aria-label="${esc(title)}, ${left} of ${items.length} left">`
+      + `<div class="gtoggle" role="button" tabindex="0" data-toggle="${esc(key)}" aria-expanded="${!collapsed}" aria-label="${esc(title)}, ${L('{n} of {m} left', { n: left, m: items.length })}">`
       + `${photo ? `<span class="ph" style="${cssUrl(image)}"></span>` : ''}`
-      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${left} of ${items.length} left${badge ? ` · ${esc(badge)}` : ''}</div></div></div>`
-      + `${menu ? `<button class="icon-btn" data-menu="${esc(key)}" aria-label="More for ${esc(title)}" aria-haspopup="menu">${ICON_DOTS}</button>` : ''}`
+      + `<div class="grow"><div class="t">${esc(title)}</div><div class="c">${L('{n} of {m} left', { n: left, m: items.length })}${badge ? ` · ${esc(badge)}` : ''}</div></div></div>`
+      + `${menu ? `<button class="icon-btn" data-menu="${esc(key)}" aria-label="${L('More')}: ${esc(title)}" aria-haspopup="menu">${ICON_DOTS}</button>` : ''}`
       + `<button class="icon-btn" data-toggle="${esc(key)}" tabindex="-1" aria-hidden="true">${ICON_CHEV}</button></div>`
-      + `${menuHtml}<div class="items">${shown.map((i) => itemRow(i, srcFor && srcFor(i))).join('') || '<div class="muted" style="padding:4px 4px 8px">All ticked.</div>'}</div></div>`;
+      + `${menuHtml}<div class="items">${shown.map((i) => itemRow(i, srcFor && srcFor(i))).join('') || `<div class="muted" style="padding:4px 4px 8px">${L('All ticked.')}</div>`}</div></div>`;
   }
 
   function renderList() {
@@ -458,23 +475,23 @@
         entries.push({
           key: `r:${r.id}`,
           html: groupHtml(`r:${r.id}`, r.name, r.image, items, {
-            badge: r.custom ? 'Your recipe' : '',
-            menu: `<button role="menuitem" class="danger" data-remove-recipe="${esc(r.id)}">Remove recipe and its ingredients</button>`,
+            badge: r.custom ? L('Your recipe') : '',
+            menu: `<button role="menuitem" class="danger" data-remove-recipe="${esc(r.id)}">${L('Remove recipe and its ingredients')}</button>`,
           }),
         });
       });
       if (sh.additional.length) {
-        entries.push({ key: 'additional', html: groupHtml('additional', 'Additional purchases', null, sh.additional.map((i) => ({ ...i, kind: 'additional' })), { photo: false }) });
+        entries.push({ key: 'additional', html: groupHtml('additional', L('Additional purchases'), null, sh.additional.map((i) => ({ ...i, kind: 'additional' })), { photo: false }) });
       }
     } else {
       const all = [
         ...sh.recipes.flatMap((r) => r.ingredients.map((i) => ({ ...i, kind: 'ingredient', recipe: r.name }))),
-        ...sh.additional.map((i) => ({ ...i, kind: 'additional', recipe: 'Additional purchase' })),
+        ...sh.additional.map((i) => ({ ...i, kind: 'additional', recipe: L('Additional purchase') })),
       ].sort((x, y) => Number(owned(x)) - Number(owned(y)) || x.name.localeCompare(y.name));
-      if (all.length) entries.push({ key: 'all', html: groupHtml('all', 'Everything', null, all, { srcFor: (i) => i.recipe, photo: false }) });
+      if (all.length) entries.push({ key: 'all', html: groupHtml('all', L('Everything'), null, all, { srcFor: (i) => i.recipe, photo: false }) });
     }
     if (entries.length) patch($('groups'), entries);
-    else emptyState($('groups'), 'Your shopping list is empty.');
+    else emptyState($('groups'), L('Your shopping list is empty.'));
     $('clearBtn').classList.toggle('hidden', !entries.length);
   }
 
@@ -504,7 +521,7 @@
       fail(err);
       return;
     }
-    if (name) snack(`${isOwned ? 'Ticked' : 'Unticked'} ${name}`, () => setOwned(id, !isOwned));
+    if (name) snack(L(isOwned ? 'Ticked {name}' : 'Unticked {name}', { name }), () => setOwned(id, !isOwned));
   }
 
   // ----------------------------------------------------------- thermomix
@@ -524,15 +541,15 @@
       const frac = live && t.total ? 1 - rem / t.total : (t.state === 'done' ? 1 : 0);
       const ring = !live && t.state !== 'done'
         ? `<div style="display:flex;align-items:center;gap:14px;text-align:left;padding:6px 0 2px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 11h23M20 11V8h8v3M14 11l1.5 17M34 11l-1.5 17M22.5 14.5a1.5 1.5 0 013 0V25a1.5 1.5 0 01-3 0zM12 28h24a2 2 0 011.9 1.4l3 10A2 2 0 0139 42H9a2 2 0 01-1.9-2.6l3-10A2 2 0 0112 28z"/></svg>`
-          + `<div><div style="font-size:16px;font-weight:600">${t.online === false ? 'Offline' : 'Ready'}</div><div class="muted">Live status appears here when a recipe starts.</div></div></div>`
-        : `<svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="Time left"><circle cx="95" cy="95" r="80" fill="none" stroke="var(--ember-200)" stroke-width="14"/>`
+          + `<div><div style="font-size:16px;font-weight:600">${L(t.online === false ? 'Offline' : 'Ready')}</div><div class="muted">${L('Live status appears here when a recipe starts.')}</div></div></div>`
+        : `<svg width="190" height="190" viewBox="0 0 190 190" role="img" aria-label="${L('Time left')}"><circle cx="95" cy="95" r="80" fill="none" stroke="var(--ember-200)" stroke-width="14"/>`
         + `<circle data-ring cx="95" cy="95" r="80" fill="none" stroke="var(--ember-600)" stroke-width="14" stroke-linecap="round" stroke-dasharray="503" stroke-dashoffset="${(503 * (1 - frac)).toFixed(1)}" transform="rotate(-90 95 95)"/>`
-        + `<text data-time x="95" y="100" text-anchor="middle" fill="var(--ink)" font-size="38" font-weight="700" font-family="inherit">${live && rem != null ? mmss(rem) : 'Done'}</text>`
-        + `<text x="95" y="126" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="inherit">${live ? 'left' : 'finished'}</text></svg>`;
+        + `<text data-time x="95" y="100" text-anchor="middle" fill="var(--ink)" font-size="38" font-weight="700" font-family="inherit">${live && rem != null ? mmss(rem) : L('Done')}</text>`
+        + `<text x="95" y="126" text-anchor="middle" fill="var(--muted)" font-size="14" font-family="inherit">${L(live ? 'left' : 'finished')}</text></svg>`;
       const chips = [t.stepText || (t.step && t.step !== '—' ? t.step : ''), t.temperature != null ? `${t.temperature} → ${t.target ?? '–'} °C` : ''].filter(Boolean)
         .map((c) => `<span class="chip white">${esc(c)}</span>`).join('');
       const msg = t.message && t.message !== '—' ? `<div class="msg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ember-600)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM9 9h6M9 12h4"/></svg><div class="t">${esc(t.message)}</div></div>` : '';
-      const badge = live ? (t.state === 'paused' ? 'Paused' : 'Cooking') : (t.online === false ? 'Offline' : 'Idle');
+      const badge = L(live ? (t.state === 'paused' ? 'Paused' : 'Cooking') : (t.online === false ? 'Offline' : 'Idle'));
       return {
         key: t.id,
         html: `<div><div class="live ${live || t.state === 'done' ? '' : 'idle'}" data-tm="${esc(t.id)}"><div class="top"><span class="nm">${esc(t.name)}</span><span class="chip ${live ? 'ember' : ''}">${badge}</span></div>`
@@ -540,11 +557,11 @@
       };
     });
     if (cards.length) patch($('tmCards'), cards);
-    else emptyState($('tmCards'), 'No Thermomix added yet.<br>In Homey: Add device › Cookidoo › Thermomix TM7.');
+    else emptyState($('tmCards'), L('No Thermomix added yet.<br>In Homey: Add device › Cookidoo › Thermomix TM7.'));
     const t = tmList[0];
     $('tTmTile').className = `tile ${t && isLive(t) ? 'ember' : ''}`;
-    $('tTm').textContent = !t ? 'None' : isLive(t) ? mmss(tmRemaining(t) || 0) : (t.state === 'done' ? 'Done' : 'Idle');
-    $('accPush').textContent = t ? (t.push || '–') : 'No TM7 added';
+    $('tTm').textContent = !t ? L('None') : isLive(t) ? mmss(tmRemaining(t) || 0) : L(t.state === 'done' ? 'Done' : 'Idle');
+    $('accPush').textContent = t ? (L(t.push) || '–') : L('No TM7 added');
   }
 
   // Smooth countdown between push messages: only touches the time text and ring.
@@ -570,8 +587,8 @@
     $('accMarket').textContent = marketLabel(a);
     $('accPlan').textContent = s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '–';
     $('accSync').textContent = s.at ? new Date(s.at).toLocaleString() : '–';
-    const rows = [`<div class="kv"><span>Cookidoo</span><span class="val">${esc(s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '–')}${s.subscriptionDays != null ? ` · ${s.subscriptionDays} days left` : ''}</span></div>`]
-      .concat((a.machines || []).map((m) => `<div class="kv"><span>Thermomix ${esc(m)}</span><span class="val ${String(m).toUpperCase() === 'TM7' ? 'leaf' : ''}">${String(m).toUpperCase() === 'TM7' ? 'Live status' : 'No live status'}</span></div>`));
+    const rows = [`<div class="kv"><span>Cookidoo</span><span class="val">${esc(s.subscription ? s.subscription[0].toUpperCase() + s.subscription.slice(1) : '–')}${s.subscriptionDays != null ? ` · ${L('{n} days left', { n: s.subscriptionDays })}` : ''}</span></div>`]
+      .concat((a.machines || []).map((m) => `<div class="kv"><span>Thermomix ${esc(m)}</span><span class="val ${String(m).toUpperCase() === 'TM7' ? 'leaf' : ''}">${L(String(m).toUpperCase() === 'TM7' ? 'Live status' : 'No live status')}</span></div>`));
     const html = rows.join('');
     if ($('machines').dataset.html !== html) { $('machines').innerHTML = html; $('machines').dataset.html = html; }
   }
@@ -635,7 +652,7 @@
     clearTimeout(prefsTimer);
     prefsTimer = setTimeout(() => api('PUT', '/prefs', {
       pollInterval: $('pPoll').value, quietNights: $('pNight').checked, mealTriggerTime: $('pMeal').value, listSeparator: $('pSep').value, listIncludeQty: $('pQty').checked, subscriptionWarnDays: $('pWarn').value,
-    }).then((p) => { state.prefs = p; snack('Preferences saved'); }).catch(fail), 600);
+    }).then((p) => { state.prefs = p; snack(L('Preferences saved')); }).catch(fail), 600);
   }
 
   // ---------------------------------------------------------------- wiring
@@ -674,13 +691,13 @@
         renderList();
         const r = state.shopping.recipes.find((x) => x.id === t.dataset.removeRecipe);
         if (!r) return;
-        if (!(await confirmAsk(`Remove “${r.name}” and its ${r.ingredients.length} ingredients from the shopping list?`))) return;
-        api('DELETE', `/shopping/recipes/${encodeURIComponent(r.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(`Removed ${r.name}`); }).catch(fail);
+        if (!(await confirmAsk(L('Remove “{name}” and its {n} ingredients from the shopping list?', { name: r.name, n: r.ingredients.length })))) return;
+        api('DELETE', `/shopping/recipes/${encodeURIComponent(r.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(L('Removed {name}', { name: r.name })); }).catch(fail);
       } else if (t.dataset.del) {
         const it = state.shopping.additional.find((x) => x.id === t.dataset.del);
         if (!it) return;
-        if (!(await confirmAsk(`Delete “${it.name}” from additional purchases?`))) return;
-        api('DELETE', `/shopping/items/${encodeURIComponent(it.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(`Deleted ${it.name}`); }).catch(fail);
+        if (!(await confirmAsk(L('Delete “{name}” from additional purchases?', { name: it.name })))) return;
+        api('DELETE', `/shopping/items/${encodeURIComponent(it.id)}`).then((sh) => { state.shopping = sh; renderList(); snack(L('Deleted {name}', { name: it.name })); }).catch(fail);
       }
     });
 
@@ -702,12 +719,12 @@
       const name = $('newItem').value.trim();
       if (!name) return;
       $('newItem').value = '';
-      api('POST', '/shopping/items', { name }).then((sh) => { state.shopping = sh; renderList(); snack(`Added ${name}`); }).catch((err) => { $('newItem').value = name; fail(err); });
+      api('POST', '/shopping/items', { name }).then((sh) => { state.shopping = sh; renderList(); snack(L('Added {name}', { name })); }).catch((err) => { $('newItem').value = name; fail(err); });
     });
 
     $('clearBtn').addEventListener('click', async () => {
-      if (!(await confirmAsk(`Clear the whole shopping list (${state.remaining} items left)? This also removes the recipes from it.`))) return;
-      api('DELETE', '/shopping').then(() => refresh()).then(() => snack('Shopping list cleared')).catch(fail);
+      if (!(await confirmAsk(L('Clear the whole shopping list ({n} items left)? This also removes the recipes from it.', { n: state.remaining })))) return;
+      api('DELETE', '/shopping').then(() => refresh()).then(() => snack(L('Shopping list cleared'))).catch(fail);
     });
 
     document.addEventListener('click', (e) => {
@@ -720,31 +737,31 @@
     ['pPoll', 'pNight', 'pMeal', 'pSep', 'pQty', 'pWarn'].forEach((id) => $(id).addEventListener('change', savePrefsSoon));
 
     const syncNow = () => {
-      setChip('', 'Syncing…');
+      setChip('', L('Syncing…'));
       api('POST', '/sync').then(() => refresh({ flash: true })).catch((err) => { refresh(); fail(err); });
     };
     $('syncChip').addEventListener('click', () => { if (state && state.account.signedIn) syncNow(); });
     $('syncChip').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && state && state.account.signedIn) { e.preventDefault(); syncNow(); } });
     $('syncBtn').addEventListener('click', () => {
-      setChip('', 'Syncing…');
+      setChip('', L('Syncing…'));
       api('POST', '/sync').then(() => refresh({ flash: true })).catch((err) => { refresh(); fail(err); });
     });
-    $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(() => { snack('Reconnecting live status…'); return refresh(); }).catch(fail));
+    $('pushBtn').addEventListener('click', () => api('POST', '/push/register').then(() => { snack(L('Reconnecting live status…')); return refresh(); }).catch(fail));
     $('reloginBtn').addEventListener('click', () => showLogin(state.account));
     $('cancelLogin').addEventListener('click', () => { editingLogin = false; render(state); });
     $('logoutBtn').addEventListener('click', async () => {
-      if (!(await confirmAsk('Log out of Cookidoo? Your Thermomix stays in Homey but stops updating until you sign in again.'))) return;
+      if (!(await confirmAsk(L('Log out of Cookidoo? Your Thermomix stays in Homey but stops updating until you sign in again.')))) return;
       api('POST', '/account/logout').then(() => { editingLogin = false; return refresh(); }).catch(fail);
     });
     $('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
       $('loginBtn').disabled = true;
-      $('loginBtn').textContent = 'Signing in…';
+      $('loginBtn').textContent = L('Signing in…');
       api('POST', '/account/login', {
         email: $('email').value.trim(), password: $('password').value, country_code: $('country').value, language: $('language').value,
       }).then(() => { $('password').value = ''; editingLogin = false; showTab('today'); return refresh({ flash: true }); })
         .catch(fail)
-        .finally(() => { $('loginBtn').disabled = false; $('loginBtn').textContent = 'Sign in'; });
+        .finally(() => { $('loginBtn').disabled = false; $('loginBtn').textContent = L('Sign in'); });
     });
 
     // Live updates from the app: patch in place, never reload the page.
@@ -760,7 +777,9 @@
 
     setInterval(() => { if (!document.hidden) api('POST', '/viewing').catch(() => null); }, 60 * 1000);
 
-    refresh().catch((err) => { $('sub').textContent = err.message || String(err); }).finally(() => Homey.ready());
+    api('GET', '/i18n').then((i) => { DICT = (i && i.dict) || {}; document.documentElement.lang = (i && i.lang) || 'en'; translateDom(document.body); })
+      .catch(() => null)
+      .finally(() => refresh().catch((err) => { $('sub').textContent = err.message || String(err); }).finally(() => Homey.ready()));
   }
 </script>
 </body>

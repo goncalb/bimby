@@ -1,6 +1,6 @@
 {
   "id": "com.gb.bimby",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -10,7 +10,12 @@
     "en": "Cookidoo"
   },
   "description": {
-    "en": "Your Thermomix shopping list, meal plan and live TM7 cooking status in Homey."
+    "en": "Your Thermomix shopping list, meal plan and live TM7 cooking status in Homey.",
+    "de": "Deine Thermomix-Einkaufsliste, dein Wochenplan und der Live-Kochstatus des TM7 in Homey.",
+    "fr": "Votre liste de courses Thermomix, votre planning des repas et l’état de cuisson du TM7 en direct dans Homey.",
+    "it": "La lista della spesa Bimby, il piano dei pasti e lo stato di cottura del TM7 in tempo reale in Homey.",
+    "nl": "Je Thermomix-boodschappenlijst, maaltijdplan en live kookstatus van de TM7 in Homey.",
+    "es": "Tu lista de la compra de Thermomix, tu plan de comidas y el estado de cocción del TM7 en directo en Homey."
   },
   "category": [
     "appliances"
@@ -26,6 +31,61 @@
       "shopping list",
       "meal plan",
       "recipes"
+    ],
+    "de": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "Einkaufsliste",
+      "Wochenplan",
+      "Rezepte"
+    ],
+    "fr": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "liste de courses",
+      "planning des repas",
+      "recettes"
+    ],
+    "it": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "lista della spesa",
+      "piano dei pasti",
+      "ricette"
+    ],
+    "nl": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "boodschappenlijst",
+      "maaltijdplan",
+      "recepten"
+    ],
+    "es": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "lista de la compra",
+      "plan de comidas",
+      "recetas"
     ]
   },
   "permissions": [],
@@ -110,6 +170,11 @@
     "viewing": {
       "method": "POST",
       "path": "/viewing"
+    },
+    "i18n": {
+      "method": "GET",
+      "path": "/i18n"
     }
-  }
+  },
+  "homeyCommunityTopicId": 162496
 }

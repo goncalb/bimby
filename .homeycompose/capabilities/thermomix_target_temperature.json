@@ -1,7 +1,12 @@
 {
   "type": "number",
   "title": {
-    "en": "Target temperature"
+    "en": "Target temperature",
+    "de": "Zieltemperatur",
+    "fr": "Température cible",
+    "it": "Temperatura impostata",
+    "nl": "Doeltemperatuur",
+    "es": "Temperatura objetivo"
   },
   "getable": true,
   "setable": false,
@@ -9,6 +14,6 @@
   "icon": "/assets/capabilities/target_temp.svg",
   "decimals": 0,
   "units": {
-    "en": "\u00b0C"
+    "en": "°C"
   }
 }

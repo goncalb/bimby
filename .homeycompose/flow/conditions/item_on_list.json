@@ -1,17 +1,32 @@
 {
   "id": "item_on_list",
   "title": {
-    "en": "Item !{{is|isn't}} on the shopping list"
+    "en": "Item !{{is|isn't}} on the shopping list",
+    "de": "Artikel !{{ist|ist nicht}} auf der Einkaufsliste",
+    "fr": "L’article !{{est|n’est pas}} sur la liste de courses",
+    "it": "L’articolo !{{è|non è}} nella lista della spesa",
+    "nl": "Item !{{staat|staat niet}} op de boodschappenlijst",
+    "es": "El artículo !{{está|no está}} en la lista de la compra"
   },
   "titleFormatted": {
-    "en": "[[item]] !{{is|isn't}} on the shopping list"
+    "en": "[[item]] !{{is|isn't}} on the shopping list",
+    "de": "[[item]] !{{ist|ist nicht}} auf der Einkaufsliste",
+    "fr": "[[item]] !{{est|n’est pas}} sur la liste de courses",
+    "it": "[[item]] !{{è|non è}} nella lista della spesa",
+    "nl": "[[item]] !{{staat|staat niet}} op de boodschappenlijst",
+    "es": "[[item]] !{{está|no está}} en la lista de la compra"
   },
   "args": [
     {
       "type": "text",
       "name": "item",
       "placeholder": {
-        "en": "Coffee"
+        "en": "Coffee",
+        "de": "Kaffee",
+        "fr": "Café",
+        "it": "Caffè",
+        "nl": "Koffie",
+        "es": "Café"
       }
     }
   ]

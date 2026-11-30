@@ -1,14 +1,24 @@
 {
   "id": "item_added",
   "title": {
-    "en": "An item was added to the shopping list"
+    "en": "An item was added to the shopping list",
+    "de": "Ein Artikel wurde zur Einkaufsliste hinzugefügt",
+    "fr": "Un article a été ajouté à la liste de courses",
+    "it": "Un articolo è stato aggiunto alla lista della spesa",
+    "nl": "Er is een item aan de boodschappenlijst toegevoegd",
+    "es": "Se añadió un artículo a la lista de la compra"
   },
   "tokens": [
     {
       "name": "item",
       "type": "string",
       "title": {
-        "en": "Item"
+        "en": "Item",
+        "de": "Artikel",
+        "fr": "Article",
+        "it": "Articolo",
+        "nl": "Item",
+        "es": "Artículo"
       },
       "example": "Coffee beans"
     },
@@ -16,7 +26,12 @@
       "name": "source",
       "type": "string",
       "title": {
-        "en": "Source (recipe or manual)"
+        "en": "Source (recipe or manual)",
+        "de": "Quelle (Rezept oder manuell)",
+        "fr": "Source (recette ou manuel)",
+        "it": "Origine (ricetta o manuale)",
+        "nl": "Bron (recept of handmatig)",
+        "es": "Origen (receta o manual)"
       },
       "example": "manual"
     },
@@ -24,7 +39,12 @@
       "name": "count",
       "type": "number",
       "title": {
-        "en": "Items left"
+        "en": "Items left",
+        "de": "Verbleibende Artikel",
+        "fr": "Articles restants",
+        "it": "Articoli rimanenti",
+        "nl": "Resterende items",
+        "es": "Artículos restantes"
       },
       "example": 9
     }

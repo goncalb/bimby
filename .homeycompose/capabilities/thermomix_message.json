@@ -1,7 +1,12 @@
 {
   "type": "string",
   "title": {
-    "en": "Appliance message"
+    "en": "Appliance message",
+    "de": "Gerätemeldung",
+    "fr": "Message de l’appareil",
+    "it": "Messaggio dell’apparecchio",
+    "nl": "Apparaatmelding",
+    "es": "Mensaje del aparato"
   },
   "getable": true,
   "setable": false,

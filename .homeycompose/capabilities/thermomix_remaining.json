@@ -1,7 +1,12 @@
 {
   "type": "number",
   "title": {
-    "en": "Remaining"
+    "en": "Remaining",
+    "de": "Restzeit",
+    "fr": "Restant",
+    "it": "Rimanente",
+    "nl": "Resterend",
+    "es": "Restante"
   },
   "getable": true,
   "setable": false,

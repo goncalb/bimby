@@ -1,7 +1,12 @@
 {
   "type": "boolean",
   "title": {
-    "en": "Online"
+    "en": "Online",
+    "de": "Online",
+    "fr": "En ligne",
+    "it": "Online",
+    "nl": "Online",
+    "es": "En línea"
   },
   "getable": true,
   "setable": false,
@@ -9,9 +14,19 @@
   "icon": "/assets/capabilities/tm_online.svg",
   "insights": true,
   "insightsTitleTrue": {
-    "en": "Online"
+    "en": "Online",
+    "de": "Online",
+    "fr": "En ligne",
+    "it": "Online",
+    "nl": "Online",
+    "es": "En línea"
   },
   "insightsTitleFalse": {
-    "en": "Offline"
+    "en": "Offline",
+    "de": "Offline",
+    "fr": "Hors ligne",
+    "it": "Offline",
+    "nl": "Offline",
+    "es": "Sin conexión"
   }
 }

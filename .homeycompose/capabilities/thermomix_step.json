@@ -1,7 +1,12 @@
 {
   "type": "string",
   "title": {
-    "en": "Step"
+    "en": "Step",
+    "de": "Schritt",
+    "fr": "Étape",
+    "it": "Passaggio",
+    "nl": "Stap",
+    "es": "Paso"
   },
   "getable": true,
   "setable": false,

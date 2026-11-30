@@ -1,6 +1,11 @@
 {
   "id": "list_empty",
   "title": {
-    "en": "The shopping list became empty"
+    "en": "The shopping list became empty",
+    "de": "Die Einkaufsliste ist leer",
+    "fr": "La liste de courses est vide",
+    "it": "La lista della spesa è vuota",
+    "nl": "De boodschappenlijst is leeg",
+    "es": "La lista de la compra se ha vaciado"
   }
 }

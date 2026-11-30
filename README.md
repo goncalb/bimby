@@ -1,8 +1,33 @@
-# Cookidoo for Homey (`bimby`)
+<p align="center">
+  <img src="assets/images/xlarge.jpg" alt="Cookidoo for Homey" width="100%">
+</p>
+
+<h1 align="center">Cookidoo for Homey</h1>
+
+<p align="center">
+  <a href="https://homey.app/a/com.gb.bimby/test/"><img src="https://img.shields.io/badge/Homey-Test%20release-2E9E6A?logo=homey&logoColor=white" alt="Homey App Store (test)"></a>
+  <a href="https://community.homey.app/t/162496"><img src="https://img.shields.io/badge/Community-topic-E8743B" alt="Homey Community topic"></a>
+  <img src="https://img.shields.io/badge/version-0.2.0-blue" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/SDK-3-555" alt="Homey SDK3">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <b>Available in</b><br>
+  🇬🇧 English · 🇩🇪 Deutsch · 🇫🇷 Français · 🇮🇹 Italiano · 🇳🇱 Nederlands · 🇪🇸 Español
+</p>
+
+<p align="center">
+  <sub>The app follows your Homey language. Your Cookidoo country and recipe language are chosen separately when you sign in, so any Cookidoo country works.</sub>
+</p>
+
+---
+
+## About (`bimby`)
 
 A Homey Pro app (SDK3) that brings **Cookidoo**, the Thermomix recipe platform, into Homey: the shopping list, the weekly meal plan, subscription status and, for the **Thermomix TM7**, live cooking status (state, recipe, step, time left, bowl temperature and appliance messages).
 
-> **Status: early alpha (0.1.0).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is experimental and not yet verified end to end from a Homey.
+> **Status: test release (0.2.0).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is experimental and not yet verified end to end from a Homey.
 > Not affiliated with, endorsed by or supported by Vorwerk. Cookidoo, Thermomix and Bimby are trademarks of Vorwerk.
 
 App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) · Homey Pro only (`platforms: ["local"]`).
@@ -22,6 +47,7 @@ App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) ·
 - [Project structure](#project-structure)
 - [Security and privacy notes](#security-and-privacy-notes)
 - [Known limitations and risks](#known-limitations-and-risks)
+- [Translations](#translations)
 - [Roadmap](#roadmap)
 - [Sources of inspiration and information](#sources-of-inspiration-and-information)
 - [Credits and licences](#credits-and-licences)
@@ -186,13 +212,26 @@ third_party/          Licences of ported code
 - Recipe search isn't wired up yet. Plan and add actions take recipes from your plan or list, or a raw id.
 - One Cookidoo account per Homey.
 
+## Translations
+
+| Language | Flow cards & device | Settings page & widgets | App Store text |
+|---|---|---|---|
+| 🇬🇧 English | ✅ | ✅ | `README.txt` |
+| 🇩🇪 Deutsch | ✅ | ✅ | `README.de.txt` |
+| 🇫🇷 Français | ✅ | ✅ | `README.fr.txt` |
+| 🇮🇹 Italiano (Bimby) | ✅ | ✅ | `README.it.txt` |
+| 🇳🇱 Nederlands | ✅ | ✅ | `README.nl.txt` |
+| 🇪🇸 Español | ✅ | ✅ | `README.es.txt` |
+
+Where the strings live: flow cards, capabilities and settings in `.homeycompose/` and `drivers/*/` (translation objects); pairing, error messages and global tokens in `locales/<lang>.json`; the settings page and widgets in `locales/ui/<lang>.json` (English text is the key, served by the `GET /i18n` API route). A missing string falls back to English. Corrections from native speakers are welcome as issues or pull requests.
+
 ## Roadmap
 
 - [ ] Verify TM7 push end to end, and log real payloads to confirm field names
-- [ ] A real photo for the app image (the current one is AI-generated) and a licence-clean TM7 driver photo
 - [ ] Recipe search autocomplete (`search/{locale}`) for the plan and add actions
 - [ ] Collections (save a recipe to a collection)
-- [ ] Translations: de, fr, it, nl, pt
+- [x] Translations: de, fr, it, nl, es
+- [ ] Portuguese, once Homey supports it as an app language
 - [ ] More unit tests with recorded API responses
 
 ## Sources of inspiration and information

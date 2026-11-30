@@ -1,24 +1,44 @@
 {
   "id": "plan_recipe",
   "title": {
-    "en": "Plan a recipe"
+    "en": "Plan a recipe",
+    "de": "Ein Rezept planen",
+    "fr": "Prévoir une recette",
+    "it": "Pianifica una ricetta",
+    "nl": "Een recept plannen",
+    "es": "Planificar una receta"
   },
   "titleFormatted": {
-    "en": "Plan [[recipe]] on [[day]]"
+    "en": "Plan [[recipe]] on [[day]]",
+    "de": "[[recipe]] für [[day]] planen",
+    "fr": "Prévoir [[recipe]] le [[day]]",
+    "it": "Pianifica [[recipe]] il [[day]]",
+    "nl": "[[recipe]] plannen op [[day]]",
+    "es": "Planificar [[recipe]] el [[day]]"
   },
   "args": [
     {
       "type": "autocomplete",
       "name": "recipe",
       "placeholder": {
-        "en": "Recipe ID or a recipe from your plan"
+        "en": "Recipe ID or a recipe from your plan",
+        "de": "Rezept-ID oder ein Rezept aus deinem Plan",
+        "fr": "ID de recette ou une recette de votre planning",
+        "it": "ID ricetta o una ricetta del tuo piano",
+        "nl": "Recept-ID of een recept uit je plan",
+        "es": "ID de receta o una receta de tu plan"
       }
     },
     {
       "type": "date",
       "name": "day",
       "placeholder": {
-        "en": "Day"
+        "en": "Day",
+        "de": "Tag",
+        "fr": "Jour",
+        "it": "Giorno",
+        "nl": "Dag",
+        "es": "Día"
       }
     }
   ]

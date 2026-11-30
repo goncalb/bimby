@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.gb.bimby",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -11,7 +11,12 @@
     "en": "Cookidoo"
   },
   "description": {
-    "en": "Your Thermomix shopping list, meal plan and live TM7 cooking status in Homey."
+    "en": "Your Thermomix shopping list, meal plan and live TM7 cooking status in Homey.",
+    "de": "Deine Thermomix-Einkaufsliste, dein Wochenplan und der Live-Kochstatus des TM7 in Homey.",
+    "fr": "Votre liste de courses Thermomix, votre planning des repas et l’état de cuisson du TM7 en direct dans Homey.",
+    "it": "La lista della spesa Bimby, il piano dei pasti e lo stato di cottura del TM7 in tempo reale in Homey.",
+    "nl": "Je Thermomix-boodschappenlijst, maaltijdplan en live kookstatus van de TM7 in Homey.",
+    "es": "Tu lista de la compra de Thermomix, tu plan de comidas y el estado de cocción del TM7 en directo en Homey."
   },
   "category": [
     "appliances"
@@ -27,6 +32,61 @@
       "shopping list",
       "meal plan",
       "recipes"
+    ],
+    "de": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "Einkaufsliste",
+      "Wochenplan",
+      "Rezepte"
+    ],
+    "fr": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "liste de courses",
+      "planning des repas",
+      "recettes"
+    ],
+    "it": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "lista della spesa",
+      "piano dei pasti",
+      "ricette"
+    ],
+    "nl": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "boodschappenlijst",
+      "maaltijdplan",
+      "recepten"
+    ],
+    "es": [
+      "cookidoo",
+      "thermomix",
+      "bimby",
+      "vorwerk",
+      "tm7",
+      "tm6",
+      "lista de la compra",
+      "plan de comidas",
+      "recetas"
     ]
   },
   "permissions": [],
@@ -111,24 +171,44 @@
     "viewing": {
       "method": "POST",
       "path": "/viewing"
+    },
+    "i18n": {
+      "method": "GET",
+      "path": "/i18n"
     }
   },
+  "homeyCommunityTopicId": 162496,
   "flow": {
     "triggers": [
       {
         "id": "auth_problem",
         "title": {
-          "en": "Cookidoo sign-in failed"
+          "en": "Cookidoo sign-in failed",
+          "de": "Cookidoo-Anmeldung fehlgeschlagen",
+          "fr": "Échec de la connexion à Cookidoo",
+          "it": "Accesso a Cookidoo non riuscito",
+          "nl": "Aanmelden bij Cookidoo mislukt",
+          "es": "Error al iniciar sesión en Cookidoo"
         },
         "hint": {
-          "en": "Sign in again from the app settings page."
+          "en": "Sign in again from the app settings page.",
+          "de": "Melde dich in den App-Einstellungen erneut an.",
+          "fr": "Reconnectez-vous depuis les réglages de l’app.",
+          "it": "Accedi di nuovo dalle impostazioni dell’app.",
+          "nl": "Meld je opnieuw aan via de app-instellingen.",
+          "es": "Vuelve a iniciar sesión desde los ajustes de la app."
         },
         "tokens": [
           {
             "name": "error",
             "type": "string",
             "title": {
-              "en": "Error"
+              "en": "Error",
+              "de": "Fehler",
+              "fr": "Erreur",
+              "it": "Errore",
+              "nl": "Fout",
+              "es": "Error"
             }
           }
         ]
@@ -136,14 +216,24 @@
       {
         "id": "item_added",
         "title": {
-          "en": "An item was added to the shopping list"
+          "en": "An item was added to the shopping list",
+          "de": "Ein Artikel wurde zur Einkaufsliste hinzugefügt",
+          "fr": "Un article a été ajouté à la liste de courses",
+          "it": "Un articolo è stato aggiunto alla lista della spesa",
+          "nl": "Er is een item aan de boodschappenlijst toegevoegd",
+          "es": "Se añadió un artículo a la lista de la compra"
         },
         "tokens": [
           {
             "name": "item",
             "type": "string",
             "title": {
-              "en": "Item"
+              "en": "Item",
+              "de": "Artikel",
+              "fr": "Article",
+              "it": "Articolo",
+              "nl": "Item",
+              "es": "Artículo"
             },
             "example": "Coffee beans"
           },
@@ -151,7 +241,12 @@
             "name": "source",
             "type": "string",
             "title": {
-              "en": "Source (recipe or manual)"
+              "en": "Source (recipe or manual)",
+              "de": "Quelle (Rezept oder manuell)",
+              "fr": "Source (recette ou manuel)",
+              "it": "Origine (ricetta o manuale)",
+              "nl": "Bron (recept of handmatig)",
+              "es": "Origen (receta o manual)"
             },
             "example": "manual"
           },
@@ -159,7 +254,12 @@
             "name": "count",
             "type": "number",
             "title": {
-              "en": "Items left"
+              "en": "Items left",
+              "de": "Verbleibende Artikel",
+              "fr": "Articles restants",
+              "it": "Articoli rimanenti",
+              "nl": "Resterende items",
+              "es": "Artículos restantes"
             },
             "example": 9
           }
@@ -168,14 +268,24 @@
       {
         "id": "item_checked",
         "title": {
-          "en": "An item was checked off"
+          "en": "An item was checked off",
+          "de": "Ein Artikel wurde abgehakt",
+          "fr": "Un article a été coché",
+          "it": "Un articolo è stato spuntato",
+          "nl": "Er is een item afgevinkt",
+          "es": "Se marcó un artículo"
         },
         "tokens": [
           {
             "name": "item",
             "type": "string",
             "title": {
-              "en": "Item"
+              "en": "Item",
+              "de": "Artikel",
+              "fr": "Article",
+              "it": "Articolo",
+              "nl": "Item",
+              "es": "Artículo"
             },
             "example": "Onion"
           },
@@ -183,7 +293,12 @@
             "name": "remaining",
             "type": "number",
             "title": {
-              "en": "Items left"
+              "en": "Items left",
+              "de": "Verbleibende Artikel",
+              "fr": "Articles restants",
+              "it": "Articoli rimanenti",
+              "nl": "Resterende items",
+              "es": "Artículos restantes"
             },
             "example": 8
           }
@@ -192,20 +307,35 @@
       {
         "id": "list_empty",
         "title": {
-          "en": "The shopping list became empty"
+          "en": "The shopping list became empty",
+          "de": "Die Einkaufsliste ist leer",
+          "fr": "La liste de courses est vide",
+          "it": "La lista della spesa è vuota",
+          "nl": "De boodschappenlijst is leeg",
+          "es": "La lista de la compra se ha vaciado"
         }
       },
       {
         "id": "meal_plan_changed",
         "title": {
-          "en": "The meal plan changed"
+          "en": "The meal plan changed",
+          "de": "Der Wochenplan wurde geändert",
+          "fr": "Le planning des repas a changé",
+          "it": "Il piano dei pasti è cambiato",
+          "nl": "Het maaltijdplan is gewijzigd",
+          "es": "El plan de comidas ha cambiado"
         },
         "tokens": [
           {
             "name": "summary",
             "type": "string",
             "title": {
-              "en": "Week summary"
+              "en": "Week summary",
+              "de": "Wochenübersicht",
+              "fr": "Résumé de la semaine",
+              "it": "Riepilogo della settimana",
+              "nl": "Weekoverzicht",
+              "es": "Resumen de la semana"
             },
             "example": "2026-11-20: Mushroom risotto"
           }
@@ -214,17 +344,32 @@
       {
         "id": "meal_today",
         "title": {
-          "en": "Meal planned for today (at the set time)"
+          "en": "Meal planned for today (at the set time)",
+          "de": "Mahlzeit für heute geplant (zur gewählten Zeit)",
+          "fr": "Repas prévu aujourd’hui (à l’heure choisie)",
+          "it": "Pasto pianificato per oggi (all’ora impostata)",
+          "nl": "Maaltijd gepland voor vandaag (op de ingestelde tijd)",
+          "es": "Comida planificada para hoy (a la hora elegida)"
         },
         "hint": {
-          "en": "Fires once a day at the time set in the app settings, if a meal is planned."
+          "en": "Fires once a day at the time set in the app settings, if a meal is planned.",
+          "de": "Wird einmal täglich zur in den App-Einstellungen gewählten Zeit ausgelöst, wenn eine Mahlzeit geplant ist.",
+          "fr": "Se déclenche une fois par jour à l’heure choisie dans les réglages de l’app, si un repas est prévu.",
+          "it": "Si attiva una volta al giorno all’ora impostata nelle impostazioni dell’app, se è pianificato un pasto.",
+          "nl": "Wordt één keer per dag geactiveerd op de tijd uit de app-instellingen, als er een maaltijd gepland is.",
+          "es": "Se activa una vez al día a la hora elegida en los ajustes de la app, si hay una comida planificada."
         },
         "tokens": [
           {
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             },
             "example": "Mushroom risotto"
           },
@@ -232,14 +377,24 @@
             "name": "url",
             "type": "string",
             "title": {
-              "en": "Recipe link"
+              "en": "Recipe link",
+              "de": "Rezept-Link",
+              "fr": "Lien de la recette",
+              "it": "Link alla ricetta",
+              "nl": "Receptlink",
+              "es": "Enlace a la receta"
             }
           },
           {
             "name": "tomorrow",
             "type": "string",
             "title": {
-              "en": "Tomorrow's recipe"
+              "en": "Tomorrow's recipe",
+              "de": "Rezept für morgen",
+              "fr": "Recette de demain",
+              "it": "Ricetta di domani",
+              "nl": "Recept voor morgen",
+              "es": "Receta de mañana"
             },
             "example": "Lentil soup"
           }
@@ -248,17 +403,32 @@
       {
         "id": "subscription_ending",
         "title": {
-          "en": "Cookidoo subscription ends soon"
+          "en": "Cookidoo subscription ends soon",
+          "de": "Cookidoo-Abo endet bald",
+          "fr": "L’abonnement Cookidoo se termine bientôt",
+          "it": "L’abbonamento Cookidoo scade a breve",
+          "nl": "Cookidoo-abonnement verloopt binnenkort",
+          "es": "La suscripción a Cookidoo termina pronto"
         },
         "hint": {
-          "en": "Fires once a day within the warning period set in the app settings."
+          "en": "Fires once a day within the warning period set in the app settings.",
+          "de": "Wird innerhalb der in den App-Einstellungen gewählten Frist einmal täglich ausgelöst.",
+          "fr": "Se déclenche une fois par jour pendant la période d’avertissement choisie dans les réglages de l’app.",
+          "it": "Si attiva una volta al giorno nel periodo di avviso impostato nelle impostazioni dell’app.",
+          "nl": "Wordt één keer per dag geactiveerd binnen de waarschuwingsperiode uit de app-instellingen.",
+          "es": "Se activa una vez al día dentro del periodo de aviso elegido en los ajustes de la app."
         },
         "tokens": [
           {
             "name": "type",
             "type": "string",
             "title": {
-              "en": "Subscription"
+              "en": "Subscription",
+              "de": "Abo",
+              "fr": "Abonnement",
+              "it": "Abbonamento",
+              "nl": "Abonnement",
+              "es": "Suscripción"
             },
             "example": "premium"
           },
@@ -266,7 +436,12 @@
             "name": "days",
             "type": "number",
             "title": {
-              "en": "Days left"
+              "en": "Days left",
+              "de": "Verbleibende Tage",
+              "fr": "Jours restants",
+              "it": "Giorni rimanenti",
+              "nl": "Resterende dagen",
+              "es": "Días restantes"
             },
             "example": 14
           }
@@ -275,14 +450,24 @@
       {
         "id": "cooking_started",
         "title": {
-          "en": "Cooking started"
+          "en": "Cooking started",
+          "de": "Kochen gestartet",
+          "fr": "Cuisson démarrée",
+          "it": "Cottura avviata",
+          "nl": "Koken gestart",
+          "es": "Cocción iniciada"
         },
         "tokens": [
           {
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             },
             "example": "Mushroom risotto"
           }
@@ -298,14 +483,24 @@
       {
         "id": "cooking_paused",
         "title": {
-          "en": "Cooking paused"
+          "en": "Cooking paused",
+          "de": "Kochen pausiert",
+          "fr": "Cuisson en pause",
+          "it": "Cottura in pausa",
+          "nl": "Koken gepauzeerd",
+          "es": "Cocción en pausa"
         },
         "tokens": [
           {
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             }
           }
         ],
@@ -320,14 +515,24 @@
       {
         "id": "cooking_resumed",
         "title": {
-          "en": "Cooking resumed"
+          "en": "Cooking resumed",
+          "de": "Kochen fortgesetzt",
+          "fr": "Cuisson reprise",
+          "it": "Cottura ripresa",
+          "nl": "Koken hervat",
+          "es": "Cocción reanudada"
         },
         "tokens": [
           {
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             }
           }
         ],
@@ -342,14 +547,24 @@
       {
         "id": "step_changed",
         "title": {
-          "en": "Step changed"
+          "en": "Step changed",
+          "de": "Schritt geändert",
+          "fr": "Étape changée",
+          "it": "Passaggio cambiato",
+          "nl": "Stap gewijzigd",
+          "es": "Paso cambiado"
         },
         "tokens": [
           {
             "name": "step",
             "type": "string",
             "title": {
-              "en": "Step"
+              "en": "Step",
+              "de": "Schritt",
+              "fr": "Étape",
+              "it": "Passaggio",
+              "nl": "Stap",
+              "es": "Paso"
             },
             "example": "7 of 12"
           },
@@ -357,7 +572,12 @@
             "name": "remaining",
             "type": "number",
             "title": {
-              "en": "Minutes remaining"
+              "en": "Minutes remaining",
+              "de": "Verbleibende Minuten",
+              "fr": "Minutes restantes",
+              "it": "Minuti rimanenti",
+              "nl": "Resterende minuten",
+              "es": "Minutos restantes"
             },
             "example": 12
           },
@@ -365,7 +585,12 @@
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             }
           }
         ],
@@ -380,24 +605,44 @@
       {
         "id": "almost_done",
         "title": {
-          "en": "Almost done"
+          "en": "Almost done",
+          "de": "Fast fertig",
+          "fr": "Presque terminé",
+          "it": "Quasi pronto",
+          "nl": "Bijna klaar",
+          "es": "Casi listo"
         },
         "hint": {
-          "en": "Fires once per cook when the remaining time drops below the threshold in the device settings."
+          "en": "Fires once per cook when the remaining time drops below the threshold in the device settings.",
+          "de": "Wird einmal pro Kochvorgang ausgelöst, wenn die Restzeit unter die Schwelle in den Geräteeinstellungen fällt.",
+          "fr": "Se déclenche une fois par cuisson quand le temps restant passe sous le seuil des réglages de l’appareil.",
+          "it": "Si attiva una volta per cottura quando il tempo rimanente scende sotto la soglia nelle impostazioni del dispositivo.",
+          "nl": "Wordt één keer per kookbeurt geactiveerd als de resterende tijd onder de drempel uit de apparaatinstellingen komt.",
+          "es": "Se activa una vez por cocción cuando el tiempo restante baja del umbral de los ajustes del dispositivo."
         },
         "tokens": [
           {
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             }
           },
           {
             "name": "remaining",
             "type": "number",
             "title": {
-              "en": "Minutes remaining"
+              "en": "Minutes remaining",
+              "de": "Verbleibende Minuten",
+              "fr": "Minutes restantes",
+              "it": "Minuti rimanenti",
+              "nl": "Resterende minuten",
+              "es": "Minutos restantes"
             },
             "example": 5
           }
@@ -413,21 +658,36 @@
       {
         "id": "cooking_finished",
         "title": {
-          "en": "Cooking finished"
+          "en": "Cooking finished",
+          "de": "Kochen beendet",
+          "fr": "Cuisson terminée",
+          "it": "Cottura terminata",
+          "nl": "Koken klaar",
+          "es": "Cocción terminada"
         },
         "tokens": [
           {
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             }
           },
           {
             "name": "duration",
             "type": "number",
             "title": {
-              "en": "Duration (min)"
+              "en": "Duration (min)",
+              "de": "Dauer (min)",
+              "fr": "Durée (min)",
+              "it": "Durata (min)",
+              "nl": "Duur (min)",
+              "es": "Duración (min)"
             },
             "example": 32
           }
@@ -443,21 +703,36 @@
       {
         "id": "message_received",
         "title": {
-          "en": "Appliance message received"
+          "en": "Appliance message received",
+          "de": "Gerätemeldung empfangen",
+          "fr": "Message de l’appareil reçu",
+          "it": "Messaggio dell’apparecchio ricevuto",
+          "nl": "Apparaatmelding ontvangen",
+          "es": "Mensaje del aparato recibido"
         },
         "tokens": [
           {
             "name": "title",
             "type": "string",
             "title": {
-              "en": "Title"
+              "en": "Title",
+              "de": "Titel",
+              "fr": "Titre",
+              "it": "Titolo",
+              "nl": "Titel",
+              "es": "Título"
             }
           },
           {
             "name": "body",
             "type": "string",
             "title": {
-              "en": "Message"
+              "en": "Message",
+              "de": "Meldung",
+              "fr": "Message",
+              "it": "Messaggio",
+              "nl": "Melding",
+              "es": "Mensaje"
             },
             "example": "Add the parmesan"
           },
@@ -465,7 +740,12 @@
             "name": "criticality",
             "type": "string",
             "title": {
-              "en": "Criticality"
+              "en": "Criticality",
+              "de": "Dringlichkeit",
+              "fr": "Criticité",
+              "it": "Criticità",
+              "nl": "Urgentie",
+              "es": "Criticidad"
             },
             "example": "WARNING"
           }
@@ -483,17 +763,32 @@
       {
         "id": "item_on_list",
         "title": {
-          "en": "Item !{{is|isn't}} on the shopping list"
+          "en": "Item !{{is|isn't}} on the shopping list",
+          "de": "Artikel !{{ist|ist nicht}} auf der Einkaufsliste",
+          "fr": "L’article !{{est|n’est pas}} sur la liste de courses",
+          "it": "L’articolo !{{è|non è}} nella lista della spesa",
+          "nl": "Item !{{staat|staat niet}} op de boodschappenlijst",
+          "es": "El artículo !{{está|no está}} en la lista de la compra"
         },
         "titleFormatted": {
-          "en": "[[item]] !{{is|isn't}} on the shopping list"
+          "en": "[[item]] !{{is|isn't}} on the shopping list",
+          "de": "[[item]] !{{ist|ist nicht}} auf der Einkaufsliste",
+          "fr": "[[item]] !{{est|n’est pas}} sur la liste de courses",
+          "it": "[[item]] !{{è|non è}} nella lista della spesa",
+          "nl": "[[item]] !{{staat|staat niet}} op de boodschappenlijst",
+          "es": "[[item]] !{{está|no está}} en la lista de la compra"
         },
         "args": [
           {
             "type": "text",
             "name": "item",
             "placeholder": {
-              "en": "Coffee"
+              "en": "Coffee",
+              "de": "Kaffee",
+              "fr": "Café",
+              "it": "Caffè",
+              "nl": "Koffie",
+              "es": "Café"
             }
           }
         ]
@@ -501,10 +796,20 @@
       {
         "id": "list_more_than",
         "title": {
-          "en": "Shopping list !{{has|doesn't have}} more than…"
+          "en": "Shopping list !{{has|doesn't have}} more than…",
+          "de": "Einkaufsliste !{{hat|hat nicht}} mehr als…",
+          "fr": "La liste de courses !{{a|n’a pas}} plus de…",
+          "it": "La lista della spesa !{{ha|non ha}} più di…",
+          "nl": "Boodschappenlijst !{{heeft|heeft niet}} meer dan…",
+          "es": "La lista de la compra !{{tiene|no tiene}} más de…"
         },
         "titleFormatted": {
-          "en": "Shopping list !{{has|doesn't have}} more than [[count]] items left"
+          "en": "Shopping list !{{has|doesn't have}} more than [[count]] items left",
+          "de": "Einkaufsliste !{{hat|hat nicht}} mehr als [[count]] offene Artikel",
+          "fr": "La liste de courses !{{a|n’a pas}} plus de [[count]] articles restants",
+          "it": "La lista della spesa !{{ha|non ha}} più di [[count]] articoli rimanenti",
+          "nl": "Boodschappenlijst !{{heeft|heeft niet}} meer dan [[count]] resterende items",
+          "es": "La lista de la compra !{{tiene|no tiene}} más de [[count]] artículos restantes"
         },
         "args": [
           {
@@ -521,10 +826,20 @@
       {
         "id": "meal_planned",
         "title": {
-          "en": "A meal !{{is|isn't}} planned"
+          "en": "A meal !{{is|isn't}} planned",
+          "de": "Eine Mahlzeit !{{ist|ist nicht}} geplant",
+          "fr": "Un repas !{{est|n’est pas}} prévu",
+          "it": "Un pasto !{{è|non è}} pianificato",
+          "nl": "Er !{{is|is geen}} maaltijd gepland",
+          "es": "Una comida !{{está|no está}} planificada"
         },
         "titleFormatted": {
-          "en": "A meal !{{is|isn't}} planned for [[when]]"
+          "en": "A meal !{{is|isn't}} planned for [[when]]",
+          "de": "Für [[when]] !{{ist|ist keine}} Mahlzeit geplant",
+          "fr": "Un repas !{{est|n’est pas}} prévu pour [[when]]",
+          "it": "Un pasto !{{è|non è}} pianificato per [[when]]",
+          "nl": "Er !{{is|is geen}} maaltijd gepland voor [[when]]",
+          "es": "Una comida !{{está|no está}} planificada para [[when]]"
         },
         "args": [
           {
@@ -534,13 +849,23 @@
               {
                 "id": "today",
                 "label": {
-                  "en": "today"
+                  "en": "today",
+                  "de": "heute",
+                  "fr": "aujourd’hui",
+                  "it": "oggi",
+                  "nl": "vandaag",
+                  "es": "hoy"
                 }
               },
               {
                 "id": "tomorrow",
                 "label": {
-                  "en": "tomorrow"
+                  "en": "tomorrow",
+                  "de": "morgen",
+                  "fr": "demain",
+                  "it": "domani",
+                  "nl": "morgen",
+                  "es": "mañana"
                 }
               }
             ]
@@ -550,16 +875,31 @@
       {
         "id": "signed_in",
         "title": {
-          "en": "Cookidoo !{{is|isn't}} signed in"
+          "en": "Cookidoo !{{is|isn't}} signed in",
+          "de": "Cookidoo !{{ist|ist nicht}} angemeldet",
+          "fr": "Cookidoo !{{est|n’est pas}} connecté",
+          "it": "Cookidoo !{{è|non è}} connesso",
+          "nl": "Cookidoo !{{is|is niet}} aangemeld",
+          "es": "Cookidoo !{{tiene|no tiene}} la sesión iniciada"
         }
       },
       {
         "id": "subscription_is",
         "title": {
-          "en": "Cookidoo subscription !{{is|isn't}}…"
+          "en": "Cookidoo subscription !{{is|isn't}}…",
+          "de": "Cookidoo-Abo !{{ist|ist nicht}}…",
+          "fr": "L’abonnement Cookidoo !{{est|n’est pas}}…",
+          "it": "L’abbonamento Cookidoo !{{è|non è}}…",
+          "nl": "Cookidoo-abonnement !{{is|is niet}}…",
+          "es": "La suscripción a Cookidoo !{{es|no es}}…"
         },
         "titleFormatted": {
-          "en": "Cookidoo subscription !{{is|isn't}} [[type]]"
+          "en": "Cookidoo subscription !{{is|isn't}} [[type]]",
+          "de": "Cookidoo-Abo !{{ist|ist nicht}} [[type]]",
+          "fr": "L’abonnement Cookidoo !{{est|n’est pas}} [[type]]",
+          "it": "L’abbonamento Cookidoo !{{è|non è}} [[type]]",
+          "nl": "Cookidoo-abonnement !{{is|is niet}} [[type]]",
+          "es": "La suscripción a Cookidoo !{{es|no es}} [[type]]"
         },
         "args": [
           {
@@ -575,13 +915,23 @@
               {
                 "id": "trial",
                 "label": {
-                  "en": "Trial"
+                  "en": "Trial",
+                  "de": "Testabo",
+                  "fr": "Essai",
+                  "it": "Prova",
+                  "nl": "Proefperiode",
+                  "es": "Prueba"
                 }
               },
               {
                 "id": "free",
                 "label": {
-                  "en": "Free"
+                  "en": "Free",
+                  "de": "Kostenlos",
+                  "fr": "Gratuit",
+                  "it": "Gratuito",
+                  "nl": "Gratis",
+                  "es": "Gratis"
                 }
               }
             ]
@@ -591,7 +941,12 @@
       {
         "id": "is_cooking",
         "title": {
-          "en": "Thermomix !{{is|isn't}} cooking"
+          "en": "Thermomix !{{is|isn't}} cooking",
+          "de": "Thermomix !{{kocht|kocht nicht}}",
+          "fr": "Le Thermomix !{{cuisine|ne cuisine pas}}",
+          "it": "Il Bimby !{{sta|non sta}} cucinando",
+          "nl": "Thermomix !{{is|is niet}} aan het koken",
+          "es": "Thermomix !{{está|no está}} cocinando"
         },
         "args": [
           {
@@ -604,10 +959,20 @@
       {
         "id": "remaining_less_than",
         "title": {
-          "en": "Remaining time !{{is|isn't}} less than…"
+          "en": "Remaining time !{{is|isn't}} less than…",
+          "de": "Restzeit !{{ist|ist nicht}} weniger als…",
+          "fr": "Le temps restant !{{est|n’est pas}} inférieur à…",
+          "it": "Il tempo rimanente !{{è|non è}} inferiore a…",
+          "nl": "Resterende tijd !{{is|is niet}} minder dan…",
+          "es": "El tiempo restante !{{es|no es}} inferior a…"
         },
         "titleFormatted": {
-          "en": "Remaining time !{{is|isn't}} less than [[minutes]] min"
+          "en": "Remaining time !{{is|isn't}} less than [[minutes]] min",
+          "de": "Restzeit !{{ist|ist nicht}} weniger als [[minutes]] min",
+          "fr": "Le temps restant !{{est|n’est pas}} inférieur à [[minutes]] min",
+          "it": "Il tempo rimanente !{{è|non è}} inferiore a [[minutes]] min",
+          "nl": "Resterende tijd !{{is|is niet}} minder dan [[minutes]] min",
+          "es": "El tiempo restante !{{es|no es}} inferior a [[minutes]] min"
         },
         "args": [
           {
@@ -631,17 +996,32 @@
       {
         "id": "add_item",
         "title": {
-          "en": "Add to additional purchases"
+          "en": "Add to additional purchases",
+          "de": "Zu zusätzlichen Einkäufen hinzufügen",
+          "fr": "Ajouter aux achats supplémentaires",
+          "it": "Aggiungi agli acquisti aggiuntivi",
+          "nl": "Toevoegen aan extra boodschappen",
+          "es": "Añadir a compras adicionales"
         },
         "titleFormatted": {
-          "en": "Add [[item]] to additional purchases"
+          "en": "Add [[item]] to additional purchases",
+          "de": "[[item]] zu zusätzlichen Einkäufen hinzufügen",
+          "fr": "Ajouter [[item]] aux achats supplémentaires",
+          "it": "Aggiungi [[item]] agli acquisti aggiuntivi",
+          "nl": "[[item]] toevoegen aan extra boodschappen",
+          "es": "Añadir [[item]] a compras adicionales"
         },
         "args": [
           {
             "type": "text",
             "name": "item",
             "placeholder": {
-              "en": "Coffee beans"
+              "en": "Coffee beans",
+              "de": "Kaffeebohnen",
+              "fr": "Café en grains",
+              "it": "Caffè in grani",
+              "nl": "Koffiebonen",
+              "es": "Café en grano"
             }
           }
         ]
@@ -649,17 +1029,32 @@
       {
         "id": "add_recipe_ingredients",
         "title": {
-          "en": "Add a recipe's ingredients to the list"
+          "en": "Add a recipe's ingredients to the list",
+          "de": "Zutaten eines Rezepts zur Liste hinzufügen",
+          "fr": "Ajouter les ingrédients d’une recette à la liste",
+          "it": "Aggiungi gli ingredienti di una ricetta alla lista",
+          "nl": "Ingrediënten van een recept aan de lijst toevoegen",
+          "es": "Añadir los ingredientes de una receta a la lista"
         },
         "titleFormatted": {
-          "en": "Add ingredients of [[recipe]] to the list"
+          "en": "Add ingredients of [[recipe]] to the list",
+          "de": "Zutaten von [[recipe]] zur Liste hinzufügen",
+          "fr": "Ajouter les ingrédients de [[recipe]] à la liste",
+          "it": "Aggiungi gli ingredienti di [[recipe]] alla lista",
+          "nl": "Ingrediënten van [[recipe]] aan de lijst toevoegen",
+          "es": "Añadir los ingredientes de [[recipe]] a la lista"
         },
         "args": [
           {
             "type": "autocomplete",
             "name": "recipe",
             "placeholder": {
-              "en": "Recipe from your plan, or a recipe ID"
+              "en": "Recipe from your plan, or a recipe ID",
+              "de": "Rezept aus deinem Plan oder eine Rezept-ID",
+              "fr": "Recette de votre planning, ou un ID de recette",
+              "it": "Ricetta del tuo piano o un ID ricetta",
+              "nl": "Recept uit je plan of een recept-ID",
+              "es": "Receta de tu plan o un ID de receta"
             }
           }
         ]
@@ -667,17 +1062,32 @@
       {
         "id": "check_item",
         "title": {
-          "en": "Check off an item"
+          "en": "Check off an item",
+          "de": "Einen Artikel abhaken",
+          "fr": "Cocher un article",
+          "it": "Spunta un articolo",
+          "nl": "Een item afvinken",
+          "es": "Marcar un artículo"
         },
         "titleFormatted": {
-          "en": "Check off [[item]]"
+          "en": "Check off [[item]]",
+          "de": "[[item]] abhaken",
+          "fr": "Cocher [[item]]",
+          "it": "Spunta [[item]]",
+          "nl": "[[item]] afvinken",
+          "es": "Marcar [[item]]"
         },
         "args": [
           {
             "type": "autocomplete",
             "name": "item",
             "placeholder": {
-              "en": "Search the list"
+              "en": "Search the list",
+              "de": "Liste durchsuchen",
+              "fr": "Rechercher dans la liste",
+              "it": "Cerca nella lista",
+              "nl": "Lijst doorzoeken",
+              "es": "Buscar en la lista"
             }
           }
         ]
@@ -685,13 +1095,23 @@
       {
         "id": "clear_list",
         "title": {
-          "en": "Clear the shopping list"
+          "en": "Clear the shopping list",
+          "de": "Einkaufsliste leeren",
+          "fr": "Vider la liste de courses",
+          "it": "Svuota la lista della spesa",
+          "nl": "Boodschappenlijst leegmaken",
+          "es": "Vaciar la lista de la compra"
         }
       },
       {
         "id": "get_list_text",
         "title": {
-          "en": "Get the shopping list as text"
+          "en": "Get the shopping list as text",
+          "de": "Einkaufsliste als Text abrufen",
+          "fr": "Obtenir la liste de courses en texte",
+          "it": "Ottieni la lista della spesa come testo",
+          "nl": "Boodschappenlijst als tekst ophalen",
+          "es": "Obtener la lista de la compra como texto"
         },
         "advanced": true,
         "tokens": [
@@ -699,7 +1119,12 @@
             "name": "text",
             "type": "string",
             "title": {
-              "en": "List text"
+              "en": "List text",
+              "de": "Listentext",
+              "fr": "Texte de la liste",
+              "it": "Testo della lista",
+              "nl": "Lijsttekst",
+              "es": "Texto de la lista"
             },
             "example": "320 g arborio rice, Coffee beans"
           },
@@ -707,7 +1132,12 @@
             "name": "count",
             "type": "number",
             "title": {
-              "en": "Items left"
+              "en": "Items left",
+              "de": "Verbleibende Artikel",
+              "fr": "Articles restants",
+              "it": "Articoli rimanenti",
+              "nl": "Resterende items",
+              "es": "Artículos restantes"
             },
             "example": 9
           }
@@ -716,10 +1146,20 @@
       {
         "id": "get_meal",
         "title": {
-          "en": "Get the planned meal"
+          "en": "Get the planned meal",
+          "de": "Geplante Mahlzeit abrufen",
+          "fr": "Obtenir le repas prévu",
+          "it": "Ottieni il pasto pianificato",
+          "nl": "Geplande maaltijd ophalen",
+          "es": "Obtener la comida planificada"
         },
         "titleFormatted": {
-          "en": "Get the planned meal for [[when]]"
+          "en": "Get the planned meal for [[when]]",
+          "de": "Geplante Mahlzeit für [[when]] abrufen",
+          "fr": "Obtenir le repas prévu pour [[when]]",
+          "it": "Ottieni il pasto pianificato per [[when]]",
+          "nl": "Geplande maaltijd voor [[when]] ophalen",
+          "es": "Obtener la comida planificada para [[when]]"
         },
         "advanced": true,
         "args": [
@@ -730,13 +1170,23 @@
               {
                 "id": "today",
                 "label": {
-                  "en": "today"
+                  "en": "today",
+                  "de": "heute",
+                  "fr": "aujourd’hui",
+                  "it": "oggi",
+                  "nl": "vandaag",
+                  "es": "hoy"
                 }
               },
               {
                 "id": "tomorrow",
                 "label": {
-                  "en": "tomorrow"
+                  "en": "tomorrow",
+                  "de": "morgen",
+                  "fr": "demain",
+                  "it": "domani",
+                  "nl": "morgen",
+                  "es": "mañana"
                 }
               }
             ]
@@ -747,7 +1197,12 @@
             "name": "recipe",
             "type": "string",
             "title": {
-              "en": "Recipe"
+              "en": "Recipe",
+              "de": "Rezept",
+              "fr": "Recette",
+              "it": "Ricetta",
+              "nl": "Recept",
+              "es": "Receta"
             },
             "example": "Mushroom risotto"
           },
@@ -755,7 +1210,12 @@
             "name": "url",
             "type": "string",
             "title": {
-              "en": "Recipe link"
+              "en": "Recipe link",
+              "de": "Rezept-Link",
+              "fr": "Lien de la recette",
+              "it": "Link alla ricetta",
+              "nl": "Receptlink",
+              "es": "Enlace a la receta"
             }
           }
         ]
@@ -763,24 +1223,44 @@
       {
         "id": "plan_recipe",
         "title": {
-          "en": "Plan a recipe"
+          "en": "Plan a recipe",
+          "de": "Ein Rezept planen",
+          "fr": "Prévoir une recette",
+          "it": "Pianifica una ricetta",
+          "nl": "Een recept plannen",
+          "es": "Planificar una receta"
         },
         "titleFormatted": {
-          "en": "Plan [[recipe]] on [[day]]"
+          "en": "Plan [[recipe]] on [[day]]",
+          "de": "[[recipe]] für [[day]] planen",
+          "fr": "Prévoir [[recipe]] le [[day]]",
+          "it": "Pianifica [[recipe]] il [[day]]",
+          "nl": "[[recipe]] plannen op [[day]]",
+          "es": "Planificar [[recipe]] el [[day]]"
         },
         "args": [
           {
             "type": "autocomplete",
             "name": "recipe",
             "placeholder": {
-              "en": "Recipe ID or a recipe from your plan"
+              "en": "Recipe ID or a recipe from your plan",
+              "de": "Rezept-ID oder ein Rezept aus deinem Plan",
+              "fr": "ID de recette ou une recette de votre planning",
+              "it": "ID ricetta o una ricetta del tuo piano",
+              "nl": "Recept-ID of een recept uit je plan",
+              "es": "ID de receta o una receta de tu plan"
             }
           },
           {
             "type": "date",
             "name": "day",
             "placeholder": {
-              "en": "Day"
+              "en": "Day",
+              "de": "Tag",
+              "fr": "Jour",
+              "it": "Giorno",
+              "nl": "Dag",
+              "es": "Día"
             }
           }
         ]
@@ -788,17 +1268,32 @@
       {
         "id": "remove_item",
         "title": {
-          "en": "Remove an additional purchase"
+          "en": "Remove an additional purchase",
+          "de": "Einen zusätzlichen Einkauf entfernen",
+          "fr": "Supprimer un achat supplémentaire",
+          "it": "Rimuovi un acquisto aggiuntivo",
+          "nl": "Een extra boodschap verwijderen",
+          "es": "Eliminar una compra adicional"
         },
         "titleFormatted": {
-          "en": "Remove [[item]]"
+          "en": "Remove [[item]]",
+          "de": "[[item]] entfernen",
+          "fr": "Supprimer [[item]]",
+          "it": "Rimuovi [[item]]",
+          "nl": "[[item]] verwijderen",
+          "es": "Eliminar [[item]]"
         },
         "args": [
           {
             "type": "autocomplete",
             "name": "item",
             "placeholder": {
-              "en": "Search additional purchases"
+              "en": "Search additional purchases",
+              "de": "Zusätzliche Einkäufe durchsuchen",
+              "fr": "Rechercher dans les achats supplémentaires",
+              "it": "Cerca negli acquisti aggiuntivi",
+              "nl": "Extra boodschappen doorzoeken",
+              "es": "Buscar en compras adicionales"
             }
           }
         ]
@@ -806,17 +1301,32 @@
       {
         "id": "remove_recipe_ingredients",
         "title": {
-          "en": "Remove a recipe from the list"
+          "en": "Remove a recipe from the list",
+          "de": "Ein Rezept von der Liste entfernen",
+          "fr": "Retirer une recette de la liste",
+          "it": "Rimuovi una ricetta dalla lista",
+          "nl": "Een recept van de lijst verwijderen",
+          "es": "Quitar una receta de la lista"
         },
         "titleFormatted": {
-          "en": "Remove [[recipe]] from the list"
+          "en": "Remove [[recipe]] from the list",
+          "de": "[[recipe]] von der Liste entfernen",
+          "fr": "Retirer [[recipe]] de la liste",
+          "it": "Rimuovi [[recipe]] dalla lista",
+          "nl": "[[recipe]] van de lijst verwijderen",
+          "es": "Quitar [[recipe]] de la lista"
         },
         "args": [
           {
             "type": "autocomplete",
             "name": "recipe",
             "placeholder": {
-              "en": "Recipe on the list"
+              "en": "Recipe on the list",
+              "de": "Rezept auf der Liste",
+              "fr": "Recette sur la liste",
+              "it": "Ricetta nella lista",
+              "nl": "Recept op de lijst",
+              "es": "Receta de la lista"
             }
           }
         ]
@@ -824,7 +1334,12 @@
       {
         "id": "sync_now",
         "title": {
-          "en": "Sync Cookidoo now"
+          "en": "Sync Cookidoo now",
+          "de": "Cookidoo jetzt synchronisieren",
+          "fr": "Synchroniser Cookidoo maintenant",
+          "it": "Sincronizza Cookidoo ora",
+          "nl": "Cookidoo nu synchroniseren",
+          "es": "Sincronizar Cookidoo ahora"
         }
       }
     ]
@@ -857,15 +1372,30 @@
       "capabilitiesOptions": {
         "measure_temperature": {
           "title": {
-            "en": "Bowl temperature"
+            "en": "Bowl temperature",
+            "de": "Temperatur im Mixtopf",
+            "fr": "Température du bol",
+            "it": "Temperatura del boccale",
+            "nl": "Temperatuur mengkom",
+            "es": "Temperatura del vaso"
           }
         },
         "button.reregister": {
           "title": {
-            "en": "Reconnect live status"
+            "en": "Reconnect live status",
+            "de": "Live-Status neu verbinden",
+            "fr": "Reconnecter le statut en direct",
+            "it": "Riconnetti lo stato in tempo reale",
+            "nl": "Live-status opnieuw verbinden",
+            "es": "Reconectar el estado en directo"
           },
           "desc": {
-            "en": "Registers a new push connection with Cookidoo remote monitoring."
+            "en": "Registers a new push connection with Cookidoo remote monitoring.",
+            "de": "Registriert eine neue Push-Verbindung bei der Cookidoo-Fernüberwachung.",
+            "fr": "Enregistre une nouvelle connexion push auprès de la surveillance à distance Cookidoo.",
+            "it": "Registra una nuova connessione push con il monitoraggio remoto di Cookidoo.",
+            "nl": "Registreert een nieuwe pushverbinding bij Cookidoo-bewaking op afstand.",
+            "es": "Registra una nueva conexión push con la supervisión remota de Cookidoo."
           },
           "maintenanceAction": true
         }
@@ -890,10 +1420,20 @@
           "template": "login_credentials",
           "options": {
             "usernameLabel": {
-              "en": "Cookidoo email"
+              "en": "Cookidoo email",
+              "de": "Cookidoo-E-Mail",
+              "fr": "E-mail Cookidoo",
+              "it": "E-mail Cookidoo",
+              "nl": "Cookidoo-e-mail",
+              "es": "Correo de Cookidoo"
             },
             "usernamePlaceholder": {
-              "en": "you@example.com"
+              "en": "you@example.com",
+              "de": "du@beispiel.ch",
+              "fr": "vous@exemple.ch",
+              "it": "tu@esempio.it",
+              "nl": "jij@voorbeeld.nl",
+              "es": "tu@ejemplo.es"
             }
           },
           "navigation": {
@@ -917,14 +1457,24 @@
         {
           "type": "group",
           "label": {
-            "en": "Monitoring"
+            "en": "Monitoring",
+            "de": "Überwachung",
+            "fr": "Surveillance",
+            "it": "Monitoraggio",
+            "nl": "Bewaking",
+            "es": "Supervisión"
           },
           "children": [
             {
               "id": "almost_done_minutes",
               "type": "number",
               "label": {
-                "en": "\"Almost done\" threshold"
+                "en": "\"Almost done\" threshold",
+                "de": "Schwelle „Fast fertig“",
+                "fr": "Seuil « Presque terminé »",
+                "it": "Soglia «Quasi pronto»",
+                "nl": "Drempel \"Bijna klaar\"",
+                "es": "Umbral «Casi listo»"
               },
               "value": 5,
               "min": 1,
@@ -937,7 +1487,12 @@
               "id": "done_alarm_minutes",
               "type": "number",
               "label": {
-                "en": "Clear finished alarm after"
+                "en": "Clear finished alarm after",
+                "de": "Fertig-Alarm zurücksetzen nach",
+                "fr": "Effacer l’alarme « terminé » après",
+                "it": "Cancella l’allarme «finito» dopo",
+                "nl": "\"Klaar\"-alarm wissen na",
+                "es": "Borrar la alarma «terminado» tras"
               },
               "value": 10,
               "min": 1,
@@ -951,7 +1506,12 @@
         {
           "type": "group",
           "label": {
-            "en": "Status"
+            "en": "Status",
+            "de": "Status",
+            "fr": "Statut",
+            "it": "Stato",
+            "nl": "Status",
+            "es": "Estado"
           },
           "children": [
             {
@@ -971,7 +1531,12 @@
   "widgets": {
     "shopping-list": {
       "name": {
-        "en": "Shopping list"
+        "en": "Shopping list",
+        "de": "Einkaufsliste",
+        "fr": "Liste de courses",
+        "it": "Lista della spesa",
+        "nl": "Boodschappenlijst",
+        "es": "Lista de la compra"
       },
       "height": 380,
       "api": {
@@ -990,6 +1555,10 @@
         "viewing": {
           "method": "POST",
           "path": "/viewing"
+        },
+        "i18n": {
+          "method": "GET",
+          "path": "/i18n"
         }
       },
       "settings": [],
@@ -998,7 +1567,12 @@
     },
     "thermomix": {
       "name": {
-        "en": "Thermomix live"
+        "en": "Thermomix live",
+        "de": "Thermomix live",
+        "fr": "Thermomix en direct",
+        "it": "Bimby in tempo reale",
+        "nl": "Thermomix live",
+        "es": "Thermomix en directo"
       },
       "height": 300,
       "api": {
@@ -1009,6 +1583,10 @@
         "viewing": {
           "method": "POST",
           "path": "/viewing"
+        },
+        "i18n": {
+          "method": "GET",
+          "path": "/i18n"
         }
       },
       "settings": [],
@@ -1017,7 +1595,12 @@
     },
     "week-plan": {
       "name": {
-        "en": "Meal plan"
+        "en": "Meal plan",
+        "de": "Wochenplan",
+        "fr": "Planning des repas",
+        "it": "Piano dei pasti",
+        "nl": "Maaltijdplan",
+        "es": "Plan de comidas"
       },
       "height": 400,
       "api": {
@@ -1028,6 +1611,10 @@
         "viewing": {
           "method": "POST",
           "path": "/viewing"
+        },
+        "i18n": {
+          "method": "GET",
+          "path": "/i18n"
         }
       },
       "settings": [],
@@ -1039,7 +1626,12 @@
     "alarm_thermomix_attention": {
       "type": "boolean",
       "title": {
-        "en": "Needs attention"
+        "en": "Needs attention",
+        "de": "Braucht Aufmerksamkeit",
+        "fr": "Requiert votre attention",
+        "it": "Richiede attenzione",
+        "nl": "Vraagt aandacht",
+        "es": "Requiere atención"
       },
       "getable": true,
       "setable": false,
@@ -1047,7 +1639,12 @@
       "icon": "/assets/capabilities/tm_message.svg",
       "insights": true,
       "insightsTitleTrue": {
-        "en": "Needs attention"
+        "en": "Needs attention",
+        "de": "Braucht Aufmerksamkeit",
+        "fr": "Requiert votre attention",
+        "it": "Richiede attenzione",
+        "nl": "Vraagt aandacht",
+        "es": "Requiere atención"
       },
       "insightsTitleFalse": {
         "en": "OK"
@@ -1056,7 +1653,12 @@
     "alarm_thermomix_done": {
       "type": "boolean",
       "title": {
-        "en": "Cooking finished"
+        "en": "Cooking finished",
+        "de": "Kochen beendet",
+        "fr": "Cuisson terminée",
+        "it": "Cottura terminata",
+        "nl": "Koken klaar",
+        "es": "Cocción terminada"
       },
       "getable": true,
       "setable": false,
@@ -1064,16 +1666,31 @@
       "icon": "/assets/capabilities/alarm_done.svg",
       "insights": true,
       "insightsTitleTrue": {
-        "en": "Finished"
+        "en": "Finished",
+        "de": "Fertig",
+        "fr": "Terminé",
+        "it": "Finito",
+        "nl": "Klaar",
+        "es": "Terminado"
       },
       "insightsTitleFalse": {
-        "en": "Not finished"
+        "en": "Not finished",
+        "de": "Nicht fertig",
+        "fr": "Pas terminé",
+        "it": "Non finito",
+        "nl": "Niet klaar",
+        "es": "Sin terminar"
       }
     },
     "thermomix_message": {
       "type": "string",
       "title": {
-        "en": "Appliance message"
+        "en": "Appliance message",
+        "de": "Gerätemeldung",
+        "fr": "Message de l’appareil",
+        "it": "Messaggio dell’apparecchio",
+        "nl": "Apparaatmelding",
+        "es": "Mensaje del aparato"
       },
       "getable": true,
       "setable": false,
@@ -1083,7 +1700,12 @@
     "thermomix_online": {
       "type": "boolean",
       "title": {
-        "en": "Online"
+        "en": "Online",
+        "de": "Online",
+        "fr": "En ligne",
+        "it": "Online",
+        "nl": "Online",
+        "es": "En línea"
       },
       "getable": true,
       "setable": false,
@@ -1091,16 +1713,31 @@
       "icon": "/assets/capabilities/tm_online.svg",
       "insights": true,
       "insightsTitleTrue": {
-        "en": "Online"
+        "en": "Online",
+        "de": "Online",
+        "fr": "En ligne",
+        "it": "Online",
+        "nl": "Online",
+        "es": "En línea"
       },
       "insightsTitleFalse": {
-        "en": "Offline"
+        "en": "Offline",
+        "de": "Offline",
+        "fr": "Hors ligne",
+        "it": "Offline",
+        "nl": "Offline",
+        "es": "Sin conexión"
       }
     },
     "thermomix_recipe": {
       "type": "string",
       "title": {
-        "en": "Recipe"
+        "en": "Recipe",
+        "de": "Rezept",
+        "fr": "Recette",
+        "it": "Ricetta",
+        "nl": "Recept",
+        "es": "Receta"
       },
       "getable": true,
       "setable": false,
@@ -1110,7 +1747,12 @@
     "thermomix_remaining": {
       "type": "number",
       "title": {
-        "en": "Remaining"
+        "en": "Remaining",
+        "de": "Restzeit",
+        "fr": "Restant",
+        "it": "Rimanente",
+        "nl": "Resterend",
+        "es": "Restante"
       },
       "getable": true,
       "setable": false,
@@ -1125,7 +1767,12 @@
     "thermomix_state": {
       "type": "enum",
       "title": {
-        "en": "Status"
+        "en": "Status",
+        "de": "Status",
+        "fr": "Statut",
+        "it": "Stato",
+        "nl": "Status",
+        "es": "Estado"
       },
       "getable": true,
       "setable": false,
@@ -1135,37 +1782,67 @@
         {
           "id": "idle",
           "title": {
-            "en": "Idle"
+            "en": "Idle",
+            "de": "Bereit",
+            "fr": "Inactif",
+            "it": "Inattivo",
+            "nl": "Inactief",
+            "es": "Inactivo"
           }
         },
         {
           "id": "running",
           "title": {
-            "en": "Running"
+            "en": "Running",
+            "de": "Läuft",
+            "fr": "En cours",
+            "it": "In corso",
+            "nl": "Bezig",
+            "es": "En marcha"
           }
         },
         {
           "id": "paused",
           "title": {
-            "en": "Paused"
+            "en": "Paused",
+            "de": "Pausiert",
+            "fr": "En pause",
+            "it": "In pausa",
+            "nl": "Gepauzeerd",
+            "es": "En pausa"
           }
         },
         {
           "id": "done",
           "title": {
-            "en": "Done"
+            "en": "Done",
+            "de": "Fertig",
+            "fr": "Terminé",
+            "it": "Finito",
+            "nl": "Klaar",
+            "es": "Terminado"
           }
         },
         {
           "id": "acknowledged",
           "title": {
-            "en": "Acknowledged"
+            "en": "Acknowledged",
+            "de": "Bestätigt",
+            "fr": "Acquitté",
+            "it": "Confermato",
+            "nl": "Bevestigd",
+            "es": "Confirmado"
           }
         },
         {
           "id": "stale",
           "title": {
-            "en": "No update"
+            "en": "No update",
+            "de": "Keine Aktualisierung",
+            "fr": "Pas de mise à jour",
+            "it": "Nessun aggiornamento",
+            "nl": "Geen update",
+            "es": "Sin actualización"
           }
         }
       ]
@@ -1173,7 +1850,12 @@
     "thermomix_step": {
       "type": "string",
       "title": {
-        "en": "Step"
+        "en": "Step",
+        "de": "Schritt",
+        "fr": "Étape",
+        "it": "Passaggio",
+        "nl": "Stap",
+        "es": "Paso"
       },
       "getable": true,
       "setable": false,
@@ -1183,7 +1865,12 @@
     "thermomix_target_temperature": {
       "type": "number",
       "title": {
-        "en": "Target temperature"
+        "en": "Target temperature",
+        "de": "Zieltemperatur",
+        "fr": "Température cible",
+        "it": "Temperatura impostata",
+        "nl": "Doeltemperatuur",
+        "es": "Temperatura objetivo"
       },
       "getable": true,
       "setable": false,

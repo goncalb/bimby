@@ -1,17 +1,32 @@
 {
   "id": "remove_item",
   "title": {
-    "en": "Remove an additional purchase"
+    "en": "Remove an additional purchase",
+    "de": "Einen zusätzlichen Einkauf entfernen",
+    "fr": "Supprimer un achat supplémentaire",
+    "it": "Rimuovi un acquisto aggiuntivo",
+    "nl": "Een extra boodschap verwijderen",
+    "es": "Eliminar una compra adicional"
   },
   "titleFormatted": {
-    "en": "Remove [[item]]"
+    "en": "Remove [[item]]",
+    "de": "[[item]] entfernen",
+    "fr": "Supprimer [[item]]",
+    "it": "Rimuovi [[item]]",
+    "nl": "[[item]] verwijderen",
+    "es": "Eliminar [[item]]"
   },
   "args": [
     {
       "type": "autocomplete",
       "name": "item",
       "placeholder": {
-        "en": "Search additional purchases"
+        "en": "Search additional purchases",
+        "de": "Zusätzliche Einkäufe durchsuchen",
+        "fr": "Rechercher dans les achats supplémentaires",
+        "it": "Cerca negli acquisti aggiuntivi",
+        "nl": "Extra boodschappen doorzoeken",
+        "es": "Buscar en compras adicionales"
       }
     }
   ]

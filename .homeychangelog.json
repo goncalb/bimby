@@ -1,4 +1,12 @@
 {
+  "0.2.0": {
+    "en": "Now in German, French, Italian, Dutch and Spanish: flow cards, the app settings page, widgets and pairing follow your Homey language.",
+    "de": "Jetzt auf Deutsch, Französisch, Italienisch, Niederländisch und Spanisch: Flow-Karten, die App-Einstellungen, Widgets und das Hinzufügen folgen der Sprache deines Homey.",
+    "fr": "Désormais en allemand, français, italien, néerlandais et espagnol : cartes flow, réglages de l’app, widgets et ajout d’appareil suivent la langue de votre Homey.",
+    "it": "Ora in tedesco, francese, italiano, olandese e spagnolo: schede flow, impostazioni dell’app, widget e abbinamento seguono la lingua del tuo Homey.",
+    "nl": "Nu in het Duits, Frans, Italiaans, Nederlands en Spaans: flowkaarten, de app-instellingen, widgets en koppelen volgen de taal van je Homey.",
+    "es": "Ahora en alemán, francés, italiano, neerlandés y español: tarjetas de flow, ajustes de la app, widgets y emparejamiento siguen el idioma de tu Homey."
+  },
   "0.1.0": {
     "en": "First test release: Cookidoo shopping list, meal plan and subscription with flow cards and global tokens; Thermomix TM7 device (live status experimental); redesigned app settings page; three dashboard widgets."
   }

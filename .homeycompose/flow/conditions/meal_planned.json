@@ -1,10 +1,20 @@
 {
   "id": "meal_planned",
   "title": {
-    "en": "A meal !{{is|isn't}} planned"
+    "en": "A meal !{{is|isn't}} planned",
+    "de": "Eine Mahlzeit !{{ist|ist nicht}} geplant",
+    "fr": "Un repas !{{est|n’est pas}} prévu",
+    "it": "Un pasto !{{è|non è}} pianificato",
+    "nl": "Er !{{is|is geen}} maaltijd gepland",
+    "es": "Una comida !{{está|no está}} planificada"
   },
   "titleFormatted": {
-    "en": "A meal !{{is|isn't}} planned for [[when]]"
+    "en": "A meal !{{is|isn't}} planned for [[when]]",
+    "de": "Für [[when]] !{{ist|ist keine}} Mahlzeit geplant",
+    "fr": "Un repas !{{est|n’est pas}} prévu pour [[when]]",
+    "it": "Un pasto !{{è|non è}} pianificato per [[when]]",
+    "nl": "Er !{{is|is geen}} maaltijd gepland voor [[when]]",
+    "es": "Una comida !{{está|no está}} planificada para [[when]]"
   },
   "args": [
     {
@@ -14,13 +24,23 @@
         {
           "id": "today",
           "label": {
-            "en": "today"
+            "en": "today",
+            "de": "heute",
+            "fr": "aujourd’hui",
+            "it": "oggi",
+            "nl": "vandaag",
+            "es": "hoy"
           }
         },
         {
           "id": "tomorrow",
           "label": {
-            "en": "tomorrow"
+            "en": "tomorrow",
+            "de": "morgen",
+            "fr": "demain",
+            "it": "domani",
+            "nl": "morgen",
+            "es": "mañana"
           }
         }
       ]

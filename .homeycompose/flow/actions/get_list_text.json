@@ -1,7 +1,12 @@
 {
   "id": "get_list_text",
   "title": {
-    "en": "Get the shopping list as text"
+    "en": "Get the shopping list as text",
+    "de": "Einkaufsliste als Text abrufen",
+    "fr": "Obtenir la liste de courses en texte",
+    "it": "Ottieni la lista della spesa come testo",
+    "nl": "Boodschappenlijst als tekst ophalen",
+    "es": "Obtener la lista de la compra como texto"
   },
   "advanced": true,
   "tokens": [
@@ -9,7 +14,12 @@
       "name": "text",
       "type": "string",
       "title": {
-        "en": "List text"
+        "en": "List text",
+        "de": "Listentext",
+        "fr": "Texte de la liste",
+        "it": "Testo della lista",
+        "nl": "Lijsttekst",
+        "es": "Texto de la lista"
       },
       "example": "320 g arborio rice, Coffee beans"
     },
@@ -17,7 +27,12 @@
       "name": "count",
       "type": "number",
       "title": {
-        "en": "Items left"
+        "en": "Items left",
+        "de": "Verbleibende Artikel",
+        "fr": "Articles restants",
+        "it": "Articoli rimanenti",
+        "nl": "Resterende items",
+        "es": "Artículos restantes"
       },
       "example": 9
     }
