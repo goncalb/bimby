@@ -18,6 +18,10 @@
 </p>
 
 <p align="center">
+  <a href="https://homey.app/en-ch/app/com.gb.bimby/test/"><b>Install on Homey Pro (test version) →</b></a>
+</p>
+
+<p align="center">
   <sub>The app follows your Homey language. Your Cookidoo country and recipe language are chosen separately when you sign in, so any Cookidoo country works.</sub>
 </p>
 
@@ -43,7 +47,7 @@ App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) ·
 - [Settings](#settings)
 - [App settings page](#app-settings-page)
 - [Dashboard widgets](#dashboard-widgets)
-- [Getting started (development)](#getting-started-development)
+- [Install](#install)
 - [Project structure](#project-structure)
 - [Security and privacy notes](#security-and-privacy-notes)
 - [Known limitations and risks](#known-limitations-and-risks)
@@ -163,7 +167,18 @@ Country and language come from the same 373 country/language pairs that Home Ass
 | `week-plan` | The seven days with today highlighted |
 | `thermomix` | A remaining-time ring with recipe, step and temperatures |
 
-## Getting started (development)
+## Install
+
+**👉 [Install the test version from the Homey App Store](https://homey.app/en-ch/app/com.gb.bimby/test/)**. No npm or command line needed. Open the link, sign in with your Homey account and press **Install**.
+
+1. Open the app settings and sign in on the **Account** tab, or go straight to *Add device › Cookidoo › Thermomix TM7*, which signs you in on the way.
+2. Pick your TM7 from the list (only needed for live cooking status).
+3. Add the widgets to a dashboard and build flows with the Cookidoo cards.
+
+Questions and feedback: [Homey Community topic](https://community.homey.app/t/162496) · bugs: [GitHub issues](https://github.com/goncalb/bimby/issues).
+
+<details>
+<summary>For developers: run from source</summary>
 
 ```bash
 npm i -g homey          # Homey CLI
@@ -173,11 +188,9 @@ homey app run           # runs on your Homey Pro, logs in this terminal
 npm test                # unit tests for the API and push parsing
 ```
 
-1. Either open the app settings and sign in on the Account tab, or go straight to *Add device › Cookidoo › Thermomix TM7*, which signs you in on the way.
-2. Pick your TM7 from the list.
-3. Add the widgets to a dashboard, and build flows with the Cookidoo app cards.
-
 `app.json` is generated from `.homeycompose/` by the Homey CLI. Edit the compose files, not `app.json`.
+
+</details>
 
 ## Project structure
 
