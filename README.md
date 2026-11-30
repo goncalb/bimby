@@ -5,7 +5,7 @@
 <h1 align="center">Cookidoo for Homey</h1>
 
 <p align="center">
-  <a href="https://homey.app/a/com.gb.bimby/test/"><img src="https://img.shields.io/badge/Homey-Test%20release-2E9E6A?logo=homey&logoColor=white" alt="Homey App Store (test)"></a>
+  <a href="https://homey.app/en-ch/app/com.gb.bimby/test/"><img src="https://img.shields.io/badge/Homey-Test%20release-2E9E6A?logo=homey&logoColor=white" alt="Homey App Store (test)"></a>
   <a href="https://community.homey.app/t/162496"><img src="https://img.shields.io/badge/Community-topic-E8743B" alt="Homey Community topic"></a>
   <img src="https://img.shields.io/badge/version-0.2.0-blue" alt="Version 0.2.0">
   <img src="https://img.shields.io/badge/SDK-3-555" alt="Homey SDK3">
