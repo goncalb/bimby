@@ -7,9 +7,9 @@
 <p align="center">
   <a href="https://homey.app/en-ch/app/com.gb.bimby/test/"><img src="https://img.shields.io/badge/Homey-Test%20release-2E9E6A?logo=homey&logoColor=white" alt="Homey App Store (test)"></a>
   <a href="https://community.homey.app/t/162496"><img src="https://img.shields.io/badge/Community-topic-E8743B" alt="Homey Community topic"></a>
-  <img src="https://img.shields.io/badge/version-0.2.1-blue" alt="Version 0.2.1">
+  <img src="https://img.shields.io/badge/version-0.2.2-blue" alt="Version 0.2.2">
   <img src="https://img.shields.io/badge/SDK-3-555" alt="Homey SDK3">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-0.2.1-lightgrey" alt="Changelog"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-0.2.2-lightgrey" alt="Changelog"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
 </p>
 
@@ -34,7 +34,7 @@
 
 A Homey Pro app (SDK3) that brings **Cookidoo**, the Thermomix recipe platform, into Homey: the shopping list, the weekly meal plan, subscription status and, for the **Thermomix TM7**, live cooking status (state, recipe, step, time left, bowl temperature and appliance messages).
 
-> **Status: test release (0.2.1).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is confirmed working on real machines.
+> **Status: test release (0.2.2).** The Cookidoo side uses an unofficial, reverse-engineered API. TM7 live status is confirmed working on real machines.
 > Not affiliated with, endorsed by or supported by Vorwerk. Cookidoo, Thermomix and Bimby are trademarks of Vorwerk.
 
 App id: `com.gb.bimby` · Homey compatibility `>=12.3.0` (needed for widgets) · Homey Pro only (`platforms: ["local"]`).

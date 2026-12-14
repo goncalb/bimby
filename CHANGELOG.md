@@ -5,6 +5,15 @@ The App Store shows the short version of each entry from `.homeychangelog.json`,
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] – 2026-12-14
+
+Fixes from the first App Store certification review.
+
+### Changed
+- App Store text (`README*.txt`) shortened to two plain paragraphs in every language, without setup steps or technical detail.
+- App description (`app.json`) is now a one-line tagline: “Bring your Thermomix kitchen into your smart home.”
+- App image: removed the black bar along the bottom edge so it fills the full frame.
+
 ## [0.2.1] – 2026-11-30
 
 ### Changed
@@ -45,6 +54,7 @@ First test release on the Homey App Store.
 - **2026-11-19:** initial SDK3 scaffold, ported from the Python [`cookidoo-api`](https://github.com/miaucl/cookidoo-api) (MIT) behind Home Assistant's Cookidoo integration; app id renamed to `com.gb.bimby`.
 - **2026-11-20:** recropped app image; non-blocking account start-up so pairing finishes; account moved from a device into the app with one-step TM7 pairing (only TM7s listed); fixed subscription mapping (`REGULAR` = premium); full 7-day week view; settings page styles made robust against Homey's own CSS; ingredient icons built from the `ingredient_ref` number so every recipe (including your own) shows them; push registration done once.
 
+[0.2.2]: https://github.com/goncalb/bimby/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/goncalb/bimby/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/goncalb/bimby/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/goncalb/bimby/releases/tag/v0.1.0
