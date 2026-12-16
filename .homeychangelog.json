@@ -1,4 +1,12 @@
 {
+  "0.2.2": {
+    "en": "Shorter App Store description and a full-frame app image.",
+    "de": "Kürzere App-Store-Beschreibung und ein randloses App-Bild.",
+    "fr": "Description plus courte sur l’App Store et image de l’app sans bordure.",
+    "it": "Descrizione più breve nell’App Store e immagine dell’app a pieno formato.",
+    "nl": "Kortere App Store-beschrijving en een app-afbeelding zonder rand.",
+    "es": "Descripción más corta en la App Store e imagen de la app sin bordes."
+  },
   "0.2.1": {
     "en": "Thermomix TM7 live status is no longer experimental. Quieter diagnostics log.",
     "de": "Der Live-Status des Thermomix TM7 ist nicht mehr experimentell. Weniger Einträge im Diagnoseprotokoll.",
